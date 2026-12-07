@@ -112,6 +112,8 @@
   function getCurrentPageKey_() {
     const path = window.location.pathname || '';
     const file = path.split('/').pop() || 'deckmaker.html';
+    // 自己紹介カードは情報タブから開く補助ページとして扱う。
+    if (file === 'profile-card.html') return 'info.html';
     return file === '' ? 'deckmaker.html' : file;
   }
 

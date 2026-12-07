@@ -2,9 +2,9 @@
   'use strict';
 
   var config = {
-    version: '2026-09-25-002',
-    staticCacheName: 'mesorogia-static-2026-09-25-002',
-    runtimeCacheName: 'mesorogia-runtime-2026-09-25-002',
+    version: '2026-12-08-card-adjustment-filter-001',
+    staticCacheName: 'mesorogia-static-2026-12-08-card-adjustment-filter-001',
+    runtimeCacheName: 'mesorogia-runtime-2026-12-08-card-adjustment-filter-001',
     navigationNetworkTimeoutMs: 4000,
     assetNetworkTimeoutMs: 4000,
     appShell: [
@@ -17,13 +17,17 @@
       './tier.html',
       './info.html',
       './glossary.html',
+      './profile-card.html',
+      './img/profile-emblem.svg',
       './img/header_icon_6.webp',
+      './img/header_icon_7.webp',
       './img/appicon_1024.webp',
       './img/appicon_192.webp',
       './img/appicon_512.webp',
       './public/cards_latest.json',
       './public/cards_latest.meta.json',
       './public/cards_versions.json',
+      './public/card_adjustments.json',
       './public/cv.json',
       './public/environments.json',
       './public/home-data.json',

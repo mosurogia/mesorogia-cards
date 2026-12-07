@@ -179,6 +179,7 @@
 
     root.querySelectorAll('.view-btn').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.view === mode);
+      btn.setAttribute('aria-pressed', String(btn.dataset.view === mode));
     });
   }
 
@@ -219,8 +220,8 @@
   function initCardsViewMode_() {
     bindViewToggle_();
 
-    try { localStorage.setItem(VIEW_KEY, 'grid'); } catch {}
-    setActiveBtn_('grid');
+    // 読み込み完了イベントが重なっても、保存済みの表示形式を復元する。
+    window.applyCardsViewMode();
   }
 
   window.addEventListener('DOMContentLoaded', initCardsViewMode_);
@@ -236,7 +237,7 @@
       }
     }
 
-    applyViewMode_(nextMode);
+    applyViewMode_(nextMode === 'list' ? 'list' : 'grid');
   };
 
   window.syncListRowVisibility_ = syncListRowVisibility_;

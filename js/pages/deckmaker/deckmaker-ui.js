@@ -157,7 +157,7 @@
       const pA = (+A.power || 0), pB = (+B.power || 0);
       if (pA !== pB) return pA - pB;
 
-      return String(cdA).localeCompare(String(cdB));
+      return window.compareCardDisplayOrder?.(A, B) ?? String(cdA).localeCompare(String(cdB));
     });
 
     for (const [cdRaw] of entries) {
@@ -571,7 +571,7 @@
       const powerB = Number(cardB.power || 0);
       if (powerA !== powerB) return powerA - powerB;
 
-      return String(cdA).localeCompare(String(cdB));
+      return window.compareCardDisplayOrder?.(cardA, cardB) ?? String(cdA).localeCompare(String(cdB));
     });
 
     if (emptyMessage) emptyMessage.style.display = entries.length === 0 ? 'flex' : 'none';
@@ -940,7 +940,7 @@
       const pB = (parseInt(B.power, 10) || 0);
       if (pA !== pB) return pA - pB;
 
-      return normCd5(a).localeCompare(normCd5(b));
+      return window.compareCardDisplayOrder?.(A, B) ?? normCd5(a).localeCompare(normCd5(b));
     });
     return cds.map(normCd5);
   }

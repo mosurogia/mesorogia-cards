@@ -19,6 +19,8 @@
     'deckmaker-ui.js',
     'deckmaker-shortage-ui.js',
     'deckmaker-mulligan.js',
+    // 投稿画面と同じ通信処理を候補取得にも使う。
+    '../deck-post/deck-post-api.js',
     'deckmaker-post.js',
     'deckmaker-campaign.js',
     'deckmaker-tabs.js',
@@ -30,7 +32,7 @@
 
   function buildScriptUrl_(file, retry) {
     const params = new URLSearchParams();
-    params.set('v', getAssetVersion_());
+    params.set('v', ['deckmaker-ui.js', 'deckmaker-shortage-ui.js', 'deckmaker-post.js'].includes(file) ? '2026-11-01-row-display-order-001' : getAssetVersion_());
     if (retry) {
       params.set('retry', String(retry));
       params.set('t', String(Date.now()));

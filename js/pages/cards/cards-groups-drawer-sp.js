@@ -192,6 +192,7 @@
   // FABの表示・ラベルを CardGroups 状態に同期する
   function syncDoneFab_() {
     const btn = ensureDoneFab_();
+    if (pcRoot.closest('.top-bar')) { btn.style.display = 'none'; return; }
 
     const st = window.CardGroups?.getState?.();
     const editingId = st?.editingId || '';

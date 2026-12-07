@@ -191,44 +191,11 @@ window.buildShareText = window.buildShareText || function buildShareText({
   // - nodeList から所持率・コンプ率を計算
   // =====================================================
   function calcSummary(nodeList){
-    let owned = 0;
-    let ownedTypes = 0;
-    let total = 0;
-    let totalTypes = 0;
-
     const includeUnobtainable = getIncludeUnobtainable_();
-
-    nodeList.forEach(card => {
-      if (card?.dataset?.summarySkip === '1') return;
-      if (!includeUnobtainable && isUnobtainableCard_(card)) return;
-
-      totalTypes++;
-
-      const cd = card.dataset.cd;
-      const cnt = cd ? ownedTotalByCd_(cd) : 0;
-
-      owned += cnt;
-      if (cnt > 0) ownedTypes++;
-
-      total += (card.dataset.race === '旧神') ? 1 : 3;
-    });
-
-    const percentRaw = total ? (owned / total) * 100 : 0;
-    const typePercentRaw = totalTypes ? (ownedTypes / totalTypes) * 100 : 0;
-
-    const percent = Math.round(percentRaw * 10) / 10;
-    const typePercent = Math.round(typePercentRaw * 10) / 10;
-
-    return {
-      owned,
-      ownedTypes,
-      total,
-      totalTypes,
-      percent,
-      typePercent,
-      percentText: percent.toFixed(1),
-      typePercentText: typePercent.toFixed(1),
-    };
+    const entries = Array.from(nodeList)
+      .filter(card => card?.dataset?.summarySkip !== '1' && (includeUnobtainable || !isUnobtainableCard_(card)))
+      .map(card => ({ cd: card.dataset.cd, race: card.dataset.race }));
+    return window.calculateOwnedSummary(entries, cd => cd ? ownedTotalByCd_(cd) : 0);
   }
 
   // =====================================================
@@ -1299,7 +1266,7 @@ window.buildShareText = window.buildShareText || function buildShareText({
 
         const ad = Number.isFinite(+a.cd) ? +a.cd : Number.MAX_SAFE_INTEGER;
         const bd = Number.isFinite(+b.cd) ? +b.cd : Number.MAX_SAFE_INTEGER;
-        return ad - bd;
+        return window.compareCardDisplayOrder?.(a, b) ?? (ad - bd);
       });
 
       return items;
@@ -1345,6 +1312,7 @@ window.buildShareText = window.buildShareText || function buildShareText({
         const need = Math.max(0, max - own);
         return {
           cd,
+          display_order: card.dataset.displayOrder ?? info.display_order,
           need,
           name: card.dataset.name || '不明なカード',
           rarity: normalizeRarity_(card.dataset.rarity || '不明'),

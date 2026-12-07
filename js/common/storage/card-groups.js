@@ -2,7 +2,7 @@
  * js/common/storage/card-groups.js
  * - カードグループのデータ/保存（localStorage）
  * - ユーザー作成グループは最大10個
- * - 初期：お気に入り / メタカード / 生成したいカード
+ * - 初期：お気に入り / 生成したいカード（既存メタカードは保持）
  * - 複数所属OK
  */
 (function () {
@@ -15,41 +15,8 @@
   const INNOCENT_OLDGOD_MISSING_GROUP_ID = 'missing_innocent_oldgod';
   const INNOCENT_OLDGOD_MISSING_GROUP_NAME = '【期間限定】未コンプイノセント旧神カード';
   const INNOCENT_OLDGOD_RACES = new Set(['イノセント', '旧神']);
-  const DEFAULT_GROUP_IDS = new Set(['fav', INNOCENT_OLDGOD_MISSING_GROUP_ID, 'meta', GENERATED_GROUP_ID]);
+  const DEFAULT_GROUP_IDS = new Set(['fav', INNOCENT_OLDGOD_MISSING_GROUP_ID, GENERATED_GROUP_ID]);
   let persistLocal = true;
-
-    // ========================================
-  // 公式メタ（ここだけ日々更新する想定）
-  // ver を上げたら「未編集ユーザー」にだけ反映される
-  // ========================================
-  const OFFICIAL_META = {
-    ver: 1, // ←更新したら +1
-    cards: [
-      '90003',//アルテミス
-      '30111',//トラベス
-      '40104',//カロス
-      '80301',//クロノス
-      '90005',//タナトス
-      '90007',//アマテラス
-      '40106',//団長
-      '80015',//ラファエル
-      '80102',//月マディ
-      '80202',//火トゥリテ
-      '80302',//水メルクル
-      '80401',//木ヨーウィス
-      '80203',//ビギナーマジシャン
-      '20027',//義眼
-      '30024',//ヴァンテージ
-      '30304',//木霊
-      '80105',//薬師
-      '80206',//メアリー
-      '10029',//リザード
-      '20030',//結晶体
-      '30029',//親衛隊
-      '40024',//ガードナー
-      '50030',//スケスケルトン
-    ],
-  };
 
   // sys（編集/削除などの“痕跡”管理）
   function ensureSys_(st){
@@ -90,11 +57,11 @@
   function countUserGroups_(st) {
     const order = Array.isArray(st?.order) ? st.order : [];
     const groups = st?.groups || {};
-    return order.filter(id => groups[id] && !isDefaultGroupId_(id)).length;
+    return order.filter(id => groups[id] && id !== 'meta' && !isDefaultGroupId_(id)).length;
   }
 
   function normalizeDefaultGroupOrder_(st) {
-    const defaults = ['fav', INNOCENT_OLDGOD_MISSING_GROUP_ID, GENERATED_GROUP_ID, 'meta'].filter(id => st.groups?.[id]);
+    const defaults = ['fav', INNOCENT_OLDGOD_MISSING_GROUP_ID, GENERATED_GROUP_ID].filter(id => st.groups?.[id]);
     const users = (Array.isArray(st?.order) ? st.order : [])
       .filter(id => st.groups?.[id] && !isDefaultGroupId_(id));
     st.order = defaults.concat(users);
@@ -274,7 +241,6 @@
     ensureSys_(st);
 
     st.sys.fav.deleted = false;
-    st.sys.meta.deleted = false;
 
     if (!st.groups.fav) {
       st.groups.fav = { id:'fav', name:'お気に入り', fixed:true, cards:{} };
@@ -284,14 +250,13 @@
       st.groups.fav.cards = normalizeCardsMap_(st.groups.fav.cards);
     }
 
-    if (!st.groups.meta) st.groups.meta = { id:'meta', name:'メタカード', fixed:true, cards:{} };
-    st.groups.meta.name = 'メタカード';
-    st.groups.meta.fixed = true;
-    if (!st.sys.meta.touched && st.sys.meta.ver !== OFFICIAL_META.ver) {
-      const cardsObj = {};
-      OFFICIAL_META.cards.forEach(cd => { cardsObj[window.normCd5 ? window.normCd5(cd) : String(cd).padStart(5,'0')] = 1; });
-      st.groups.meta.cards = cardsObj;
-      st.sys.meta.ver = OFFICIAL_META.ver;
+    // 既存メタは通常操作を許可する。未作成・削除済みのグループは補わない。
+    if (st.sys.meta.deleted || st.sys.meta.deletedAt) {
+      delete st.groups.meta;
+      st.order = st.order.filter(id => id !== 'meta');
+    } else if (st.groups.meta) {
+      st.groups.meta.fixed = false;
+      st.groups.meta.autoLocked = false;
     }
 
     if (!st.groups[GENERATED_GROUP_ID]) {
@@ -313,89 +278,11 @@
   }
 
   function ensureDefault_() {
-    let st = read_();
-    if (!st) {
-      st = {
-        v: 1,
-        order: [],
-        groups: {},
-        activeId: '',
-        editingId: '',
-        _editBase: null, // ★ 編集スナップショット（startEditingで入れる）
-      };
-
-      ensureSys_(st);
-
-      // 初回：固定グループを作る
-      st.groups.fav = { id:'fav', name:'お気に入り', fixed:true, cards:{} };
-      st.order.push('fav');
-      st.groups[GENERATED_GROUP_ID] = { id:GENERATED_GROUP_ID, name:'生成したいカード', fixed:true, cards:{} };
-      st.order.push(GENERATED_GROUP_ID);
-      applyInnocentOldgodMissingGroup_(st);
-      const cardsObj = {};
-      OFFICIAL_META.cards.forEach(cd => { cardsObj[window.normCd5 ? window.normCd5(cd) : String(cd).padStart(5,'0')] = 1; });
-      st.groups.meta = { id:'meta', name:'メタカード', fixed:true, cards:cardsObj };
-      st.order.push('meta');
-      st.sys.meta.ver = OFFICIAL_META.ver;
-
-      write_(st);
-      return st;
-    }
-
-
-    // 固定グループが消えてたら復旧
-    st.groups = st.groups || {};
-    st.order = Array.isArray(st.order) ? st.order : [];
-    ensureSys_(st);
-
-    st.sys.fav.deleted = false;
-    st.sys.meta.deleted = false;
-
-    // fav
-    if (!st.groups.fav) st.groups.fav = { id:'fav', name:'お気に入り', fixed:true, cards:{} };
-    st.groups.fav.name = 'お気に入り';
-    st.groups.fav.fixed = true;
-    st.groups.fav.cards = normalizeCardsMap_(st.groups.fav.cards);
-    if (!st.order.includes('fav')) st.order.unshift('fav');
-
-    // meta
-    if (!st.groups.meta) st.groups.meta = { id:'meta', name:'メタカード', fixed:true, cards:{} };
-    st.groups.meta.name = 'メタカード';
-    st.groups.meta.fixed = true;
-    if (!st.order.includes('meta')) st.order.unshift('meta');
-
-    // ★ “未編集ユーザー”にだけ公式メタを反映
-    if (!st.sys.meta.touched && st.sys.meta.ver !== OFFICIAL_META.ver) {
-      const cardsObj = {};
-      OFFICIAL_META.cards.forEach(cd => { cardsObj[window.normCd5 ? window.normCd5(cd) : String(cd).padStart(5,'0')] = 1; });
-      st.groups.meta.cards = cardsObj;
-      st.sys.meta.ver = OFFICIAL_META.ver;
-    }
-
-    // 生成したいカード（既存ユーザーにも配布し、名前編集/削除は不可）
-    if (!st.groups[GENERATED_GROUP_ID]) {
-      st.groups[GENERATED_GROUP_ID] = { id:GENERATED_GROUP_ID, name:'生成したいカード', fixed:true, cards:{} };
-    } else {
-      st.groups[GENERATED_GROUP_ID].name = '生成したいカード';
-      st.groups[GENERATED_GROUP_ID].fixed = true;
-      st.groups[GENERATED_GROUP_ID].cards = normalizeCardsMap_(st.groups[GENERATED_GROUP_ID].cards);
-    }
-    applyInnocentOldgodMissingGroup_(st);
-    normalizeDefaultGroupOrder_(st);
-
-
-    // 余計なIDを order から掃除
-    st.order = st.order.filter(id => st.groups[id]);
-
-    // ユーザー作成グループだけを上限対象にする
-    while (countUserGroups_(st) > MAX_GROUPS) {
-      const dropIndex = st.order.map(id => !!(!isDefaultGroupId_(id) && st.groups[id])).lastIndexOf(true);
-      if (dropIndex < 0) break;
-      const [dropId] = st.order.splice(dropIndex, 1);
-      if (dropId) delete st.groups[dropId];
-    }
-
-    write_(st);
+    const existing = read_();
+    const st = existing || { v: 1, order: [], groups: {}, activeId: '', editingId: '', _editBase: null };
+    applyDefaultGroups_(st);
+    // 作成数の制限は新規作成時に判定し、既存データを上限のために削除しない。
+    if (!existing) write_(st);
     return st;
   }
 
@@ -528,7 +415,7 @@ function uniqueName_(base, st, exceptId = '') {
   return `${raw}（${Date.now()}）`;
 }
 
-  function createGroup(name = '新しいグループ') {
+  function createGroup(name = '新しいグループ', initialCards = []) {
     const locked = guardEdit_();
     if (locked) return locked;
 
@@ -540,7 +427,13 @@ function uniqueName_(base, st, exceptId = '') {
     // ✅ 同名回避（（2）（3）…）＋空防止
     const safeName = uniqueName_(name, st);
 
-    st.groups[id] = { id, name: safeName, fixed: false, cards: {} };
+    // 検索結果からの作成も、既存の上限・命名・保存通知で一度に確定する。
+    const cards = {};
+    initialCards.forEach(raw => {
+      const cd = window.normCd5 ? window.normCd5(raw) : String(raw || '').trim().padStart(5, '0');
+      if (/^\d{5}$/.test(cd)) cards[cd] = 1;
+    });
+    st.groups[id] = { id, name: safeName, fixed: false, cards };
     st.order.push(id);
     setState_(st);
     return { ok: true, id };
@@ -562,6 +455,7 @@ function uniqueName_(base, st, exceptId = '') {
     const safeName = uniqueName_(String(name || '').trim() || fallback, st, id);
 
     g.name = safeName;
+    if (id === 'meta') ensureSys_(st).sys.meta.touched = true;
 
     setState_(st);
     return { ok: true };
@@ -578,6 +472,11 @@ function uniqueName_(base, st, exceptId = '') {
     if (isDefaultGroupId_(id)) return { ok: false, reason: 'fixed' };
     if (g.fixed) return { ok: false, reason: 'fixed' };
 
+    if (id === 'meta') {
+      ensureSys_(st).sys.meta.deleted = true;
+      st.sys.meta.deletedAt = new Date().toISOString();
+      st.sys.meta.touched = true;
+    }
     delete st.groups[id];
     st.order = st.order.filter(x => x !== id);
     if (st.activeId === id) st.activeId = '';
@@ -596,7 +495,7 @@ function uniqueName_(base, st, exceptId = '') {
     const from = st.order.indexOf(id);
     if (from < 0) return { ok: false };
 
-    const fixedCount = ['fav', INNOCENT_OLDGOD_MISSING_GROUP_ID, GENERATED_GROUP_ID, 'meta'].filter(x => st.groups[x]).length;
+    const fixedCount = ['fav', INNOCENT_OLDGOD_MISSING_GROUP_ID, GENERATED_GROUP_ID].filter(x => st.groups[x]).length;
     const userOrder = st.order.filter(x => st.groups[x] && !isDefaultGroupId_(x));
     const fromUserIndex = userOrder.indexOf(id);
     const toUserIndex = Math.max(0, Math.min(userOrder.length - 1, toIndex - fixedCount));
@@ -605,7 +504,41 @@ function uniqueName_(base, st, exceptId = '') {
 
     userOrder.splice(fromUserIndex, 1);
     userOrder.splice(toUserIndex, 0, id);
-    st.order = ['fav', INNOCENT_OLDGOD_MISSING_GROUP_ID, GENERATED_GROUP_ID, 'meta'].filter(x => st.groups[x]).concat(userOrder);
+    st.order = ['fav', INNOCENT_OLDGOD_MISSING_GROUP_ID, GENERATED_GROUP_ID].filter(x => st.groups[x]).concat(userOrder);
+    setState_(st);
+    return { ok: true };
+  }
+
+  // 一括並び替えは保存時だけ確定し、途中の追加・削除や同期変更を上書きしない。
+  function reorderGroups(userIds, expectedOrder, deletedIds = []) {
+    const locked = guardEdit_();
+    if (locked) return locked;
+    const st = getState();
+    if (st.editingId) return { ok: false, reason: 'editing' };
+    if (!Array.isArray(expectedOrder) || expectedOrder.length !== st.order.length || expectedOrder.some((id, index) => id !== st.order[index])) {
+      return { ok: false, reason: 'changed' };
+    }
+    // 削除と並び替えを検証してから、一度の保存で確定する。
+    if (!Array.isArray(deletedIds) || new Set(deletedIds).size !== deletedIds.length || deletedIds.some(id => !st.groups[id] || isDefaultGroupId_(id) || st.groups[id].fixed || st.groups[id].autoLocked)) {
+      return { ok: false, reason: 'fixed' };
+    }
+    const currentUsers = st.order.filter(id => st.groups[id] && !isDefaultGroupId_(id) && !deletedIds.includes(id));
+    if (!Array.isArray(userIds) || userIds.length !== currentUsers.length || new Set(userIds).size !== userIds.length || userIds.some(id => !currentUsers.includes(id))) {
+      return { ok: false, reason: 'changed' };
+    }
+    const fixedIds = st.order.filter(id => isDefaultGroupId_(id));
+    const nextOrder = fixedIds.concat(userIds);
+    if (!deletedIds.length && nextOrder.every((id, index) => id === st.order[index])) return { ok: true };
+    deletedIds.forEach(id => {
+      if (id === 'meta') {
+        ensureSys_(st).sys.meta.deleted = true;
+        st.sys.meta.deletedAt = new Date().toISOString();
+        st.sys.meta.touched = true;
+      }
+      delete st.groups[id];
+      if (st.activeId === id) st.activeId = '';
+    });
+    st.order = nextOrder;
     setState_(st);
     return { ok: true };
   }
@@ -739,6 +672,9 @@ function uniqueName_(base, st, exceptId = '') {
     if (g.cards[cd]) delete g.cards[cd];
     else g.cards[cd] = 1;
 
+    // 詳細から直接変更した履歴も、空に戻したときまで既存の保存判定へ残す。
+    if ((groupId === 'fav' || groupId === 'meta') && st.editingId !== groupId) ensureSys_(st).sys[groupId].touched = true;
+
     setState_(st);
     return { ok: true };
   }
@@ -831,6 +767,7 @@ function uniqueName_(base, st, exceptId = '') {
     renameGroup,
     deleteGroup,
     moveGroup,
+    reorderGroups,
     setActive,
     toggleActive,
     startEditing,

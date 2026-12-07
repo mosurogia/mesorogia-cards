@@ -151,7 +151,7 @@
           if (!plans.length) { body?.remove(); label.remove(); }
         } else if (plans.length) {
           root.querySelector('.post-detail-summary')?.insertAdjacentHTML('beforeend',
-            `<dt class="lethal-plan-label">リーサルプラン<span class="lethal-planner__title-badge">ベータ版</span></dt><dd>${window.DeckPostDetail.buildLethalPlansHtml_(item)}</dd>`);
+            `<dt class="lethal-plan-label">リーサルプラン</dt><dd>${window.DeckPostDetail.buildLethalPlansHtml_(item)}</dd>`);
         }
       });
       window.showMiniToast_?.('リーサルプランを保存しました');

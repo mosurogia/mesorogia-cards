@@ -20,6 +20,128 @@
   // 1) 基本ユーティリティ
   // =========================
 
+  // お気に入りは既存グループだけを参照し、同期や編集からの変更にも追従する。
+  let favoriteGroupsSource_ = null;
+
+  let favoriteGuideButton_ = null;
+  let favoriteGuideTimer_ = 0;
+
+  function hideFavoriteGuide_() {
+    window.clearTimeout(favoriteGuideTimer_);
+    document.getElementById('card-detail-favorite-guide')?.remove();
+    favoriteGuideButton_ = null;
+  }
+
+  function validateFavoriteGuide_() {
+    if (!favoriteGuideButton_) return;
+    if (!favoriteGuideButton_.isConnected || !favoriteGuideButton_.getClientRects().length ||
+        favoriteGuideButton_.getAttribute('aria-pressed') !== 'true') hideFavoriteGuide_();
+  }
+
+  function positionFavoriteGuide_() {
+    validateFavoriteGuide_();
+    const guide = document.getElementById('card-detail-favorite-guide');
+    if (!guide || !favoriteGuideButton_) return;
+    const rect = favoriteGuideButton_.getBoundingClientRect();
+    const width = guide.getBoundingClientRect().width;
+    const left = Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8));
+    guide.style.left = left + 'px';
+    // 長い名前が複数行になっても、タイトル行の下に案内を置く。
+    const titleRow = favoriteGuideButton_.closest('.card-title-row, .card-detail-modal-title-row');
+    const titleBottom = titleRow?.getBoundingClientRect().bottom || rect.bottom;
+    guide.style.top = (Math.max(rect.bottom, titleBottom) + 10) + 'px';
+    guide.style.setProperty('--favorite-guide-arrow', Math.max(12, Math.min(width - 12, rect.left + rect.width / 2 - left)) + 'px');
+  }
+
+  function showFavoriteGuide_(button) {
+    hideFavoriteGuide_();
+    const guide = document.createElement('div');
+    guide.id = 'card-detail-favorite-guide';
+    guide.setAttribute('role', 'status');
+    guide.setAttribute('aria-live', 'polite');
+    guide.setAttribute('data-html2canvas-ignore', 'true');
+    guide.innerHTML = 'お気に入りに登録しました<br>カードグループで確認できます';
+    document.body.appendChild(guide);
+    favoriteGuideButton_ = button;
+    positionFavoriteGuide_();
+    favoriteGuideTimer_ = window.setTimeout(hideFavoriteGuide_, 10000);
+  }
+
+  window.addEventListener('resize', positionFavoriteGuide_);
+  window.addEventListener('scroll', positionFavoriteGuide_, true);
+
+  function refreshCardDetailFavorite_() {
+    const groups = window.CardGroups;
+    let snapshot = null;
+    let editable = false;
+    try {
+      snapshot = groups?.getState?.();
+      editable = groups?.canEdit?.() !== false;
+    } catch {}
+    document.querySelectorAll('.card-detail-favorite').forEach(button => {
+      const cd = button.dataset.cd || cardDetailModalCurrentCd_;
+      const selected = !!snapshot?.groups?.fav?.cards?.[cd];
+      const available = !!(cd && groups?.toggleCardInGroup && snapshot?.groups?.fav && editable);
+      button.setAttribute('aria-pressed', String(selected));
+      const label = selected ? 'お気に入りから解除' : 'お気に入りに追加';
+      button.setAttribute('aria-label', label);
+      button.title = available ? label : '同期確認中などのため、お気に入りを変更できません';
+      button.disabled = !available;
+    });
+  }
+
+  function bindCardDetailFavorite_() {
+    const groups = window.CardGroups;
+    if (groups?.onChange && favoriteGroupsSource_ !== groups) {
+      favoriteGroupsSource_ = groups;
+      groups.onChange(refreshCardDetailFavorite_);
+    }
+    refreshCardDetailFavorite_();
+  }
+
+  function toggleCardDetailFavorite_(button) {
+    hideFavoriteGuide_();
+    const cd = button.dataset.cd || cardDetailModalCurrentCd_;
+    if (!cd) return;
+    let status = button.parentElement.querySelector('.card-detail-favorite-status');
+    if (!status) {
+      status = document.createElement('div');
+      status.className = 'card-detail-favorite-status';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      status.setAttribute('data-html2canvas-ignore', 'true');
+      button.parentElement.appendChild(status);
+    }
+    let registered = false;
+    let message = 'お気に入りを変更できませんでした。';
+    try {
+      const previous = !!window.CardGroups?.hasCard?.('fav', cd);
+      const result = window.CardGroups?.toggleCardInGroup?.('fav', cd);
+      const selected = !!window.CardGroups?.hasCard?.('fav', cd);
+      if (result?.ok && selected !== previous) {
+        message = selected ? '' : 'お気に入りから解除しました。';
+        registered = selected;
+      } else if (result?.reason === 'syncing') {
+        message = '同期の確認が完了してから操作してください。';
+      }
+    } catch {}
+    refreshCardDetailFavorite_();
+    status.textContent = message;
+    if (registered) showFavoriteGuide_(button);
+  }
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest?.('.card-detail-favorite');
+    if (!button || button.disabled) return;
+    event.preventDefault();
+    event.stopPropagation();
+    toggleCardDetailFavorite_(button);
+  });
+
+  ['account-owned-sync:status', 'account-owned-sync:ready', 'card-groups:data-replaced'].forEach(name => {
+    window.addEventListener(name, bindCardDetailFavorite_);
+  });
+
   /**
    * 属性値用エスケープ
    * - data-* / id / title などへ安全に埋め込む用
@@ -406,7 +528,7 @@
            data-name="${escapeAttr_(name)}"
            data-race="${escapeAttr_(race)}"
            style="display: none;">
-        <div class="card-name">${escapeHtml_(name)}</div>
+        <div class="card-title-row card-detail-favorite-title"><div class="card-name">${escapeHtml_(name)}</div><button type="button" class="card-detail-favorite" data-cd="${escapeAttr_(cd)}" aria-label="お気に入りに追加" aria-pressed="false" title="お気に入りに追加"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3L12 17.4l-5.6 3 1.1-6.3-4.6-4.5 6.3-.9Z"/></svg></button></div>
         <div class="card-meta card-pack">
           ${escapeHtml_(packName)}
         </div>
@@ -486,6 +608,7 @@
     if (grid.classList.contains('is-list')) return;
 
     // すでに開いている詳細を確認
+    hideFavoriteGuide_();
     const existing = document.querySelector('.card-detail.active');
 
     // 同じカードならトグルで閉じる
@@ -963,6 +1086,7 @@
    * 既存 / 後追加の .card-detail に自動で拡大ボタンを付与する
    */
   function observeCardDetailsForZoomBtn_() {
+    bindCardDetailFavorite_();
     // 初期DOMへ反映
     document.querySelectorAll('.card-detail').forEach((el) => {
       attachZoomBtnToDetail_(el, el.getAttribute('data-cd'));
@@ -970,6 +1094,7 @@
 
     // 後から追加される要素も監視
     const observer = new MutationObserver((mutations) => {
+      validateFavoriteGuide_();
       for (const mutation of mutations) {
         for (const node of mutation.addedNodes) {
           if (!(node instanceof HTMLElement)) continue;
@@ -988,6 +1113,7 @@
           }
         }
       }
+      if (mutations.some(mutation => Array.from(mutation.addedNodes).some(node => node instanceof HTMLElement && (node.matches('.card-detail') || node.querySelector('.card-detail'))))) bindCardDetailFavorite_();
     });
 
     observer.observe(document.body, {
@@ -1119,6 +1245,11 @@
               <div class="card-detail-modal-title-row">
                 <h3 id="cardDetailModalTitle" class="card-detail-modal-title"></h3>
 
+                <button type="button" class="card-detail-favorite card-detail-modal-favorite" id="cardDetailModalFavorite"
+                  aria-label="お気に入りに追加" aria-pressed="false" title="お気に入りに追加">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3L12 17.4l-5.6 3 1.1-6.3-4.6-4.5 6.3-.9Z"/></svg>
+                </button>
+
                 <button
                   type="button"
                   class="card-detail-modal-move-hint"
@@ -1161,6 +1292,13 @@
         </div>
       `;
       document.body.appendChild(modal);
+      const favoriteStatus = document.createElement('div');
+      favoriteStatus.id = 'cardDetailModalFavoriteStatus';
+      favoriteStatus.className = 'card-detail-favorite-status';
+      favoriteStatus.setAttribute('role', 'status');
+      favoriteStatus.setAttribute('aria-live', 'polite');
+      favoriteStatus.setAttribute('data-html2canvas-ignore', 'true');
+      modal.querySelector('.card-detail-modal-title-row').appendChild(favoriteStatus);
     }
 
     bindCardDetailModalEvents_();
@@ -1213,6 +1351,7 @@
    * モーダルを閉じる
    */
   function closeCardDetailModal_() {
+    hideFavoriteGuide_();
     const { modal, box, help } = getCardDetailModalEls_();
     if (!modal) return;
 
@@ -1309,6 +1448,8 @@
         const titleRow = doc.querySelector('#cardDetailModalContent .card-detail-modal-title-row');
         titleRow?.querySelectorAll('button').forEach((button) => button.remove());
         if (titleRow) titleRow.style.gridTemplateColumns = 'minmax(0, 1fr)';
+        const title = titleRow?.querySelector('.card-detail-modal-title');
+        if (title) title.style.gridColumn = '1 / -1';
         if (modalContent && !modalContent.querySelector('.card-detail-modal-export-footer')) {
           const footer = doc.createElement('div');
           footer.className = 'card-detail-modal-export-footer';
@@ -1517,6 +1658,7 @@
    * - card object / cd 両対応
    */
   function openCardDetailModal_(cardOrCd, options = {}) {
+    hideFavoriteGuide_();
     const { cd, info } = getCardDetailInfo_(cardOrCd, options);
     if (!info) return;
 
@@ -1587,6 +1729,8 @@
     }
 
     renderCardDetailModalEffects_(info);
+    document.getElementById('cardDetailModalFavoriteStatus').textContent = '';
+    bindCardDetailFavorite_();
 
     if (box) {
       box.style.pointerEvents = '';

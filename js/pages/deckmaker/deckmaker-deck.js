@@ -1275,6 +1275,31 @@
     return payload;
   }
 
+  // 確認後のリセットを先に永続化し、次回起動で投稿用入力が復活するのを防ぐ。
+  window.persistDeckmakerPostReset = () => {
+    const keys = [AUTOSAVE_KEY, LEGACY_AUTOSAVE_KEY, RESCUE_KEY];
+    let previous = null;
+    try {
+      previous = keys.map(key => [key, localStorage.getItem(key)]);
+      if (window.backupDeckmakerNow() === false) return false;
+      const rescue = readStorageJson_(RESCUE_KEY);
+      if (rescue) archiveState_(rescue, true);
+      const next = { ...buildAutosavePayload_(), note: '', cardNotes: [], selectTags: [], userTags: [], lethalPlans: [], shareCode: '' };
+      localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(next));
+      localStorage.removeItem(LEGACY_AUTOSAVE_KEY);
+      localStorage.removeItem(RESCUE_KEY);
+      if (__autosaveTimer) clearTimeout(__autosaveTimer);
+      __autosaveTimer = 0;
+      __autosaveDirty = false;
+      return true;
+    } catch (_) {
+      if (previous) previous.forEach(([key, value]) => {
+        try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); } catch (_) {}
+      });
+      return false;
+    }
+  };
+
   function readPostDraftMeta_() {
     try {
       const raw = localStorage.getItem(POST_DRAFT_KEY);
@@ -1693,7 +1718,7 @@
         </div>
       ` : ''}
     `.trim();
-    const deckName = String(restoreData.name || '').trim() || '未入力';
+    const deckName = String(restoreData.name || '').trim();
     const raceName = getRestoreMainRace_(restoreData);
     const lastAddedName = getRestoreLastAddedName_(restoreData);
     const count = getRestoreDeckCount_(restoreData);
@@ -1708,7 +1733,7 @@
         <h2 class="dm-restore-modal__title" id="dmRestoreTitle">⚠ 前回の編集データがあります</h2>
         <p class="dm-restore-modal__desc" id="dmRestoreDesc">作成途中だったのデッキデータを復元できます。</p>
         <dl class="dm-restore-modal__meta">
-          <div><dt>デッキ名</dt><dd>${escapeText_(deckName)}</dd></div>
+          ${deckName ? `<div><dt>デッキ名</dt><dd>${escapeText_(deckName)}</dd></div>` : ''}
           <div><dt>種族</dt><dd>${escapeText_(raceName)}</dd></div>
           ${lastAddedName ? `<div class="dm-restore-modal__meta-last"><dt>最後に追加</dt><dd>${escapeText_(lastAddedName)}</dd></div>` : ''}
           <div><dt>枚数</dt><dd>${count}枚</dd></div>

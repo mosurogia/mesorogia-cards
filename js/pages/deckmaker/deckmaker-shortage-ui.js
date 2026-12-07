@@ -499,7 +499,7 @@ function wireShortagePreviewOnce() {
       const pB = (parseInt(B.power, 10) || 0);
       if (pA !== pB) return pA - pB;
 
-      return String(a.cd).localeCompare(String(b.cd));
+      return window.compareCardDisplayOrder?.(A, B) ?? String(a.cd).localeCompare(String(b.cd));
     });
 
     for (const it of sorted) {

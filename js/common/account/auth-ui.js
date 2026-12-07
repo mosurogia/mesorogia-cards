@@ -13,12 +13,43 @@
 const Auth = window.Auth;
 let authModalMode = 'login';
 let authUiLoading = false;
+let authLoadingMessage = '';
 
 function getAuthModeLabel(mode){
     return mode === 'signup' ? '新規登録' : 'ログイン';
 }
 
+function renderAuthSubmitButton(){
+    const button = document.getElementById('auth-login-btn-submit');
+    if (!button) return;
+    const showSpinner = authUiLoading && authLoadingMessage !== 'ログアウト中…';
+    button.disabled = authUiLoading;
+    button.setAttribute('aria-busy', String(authUiLoading));
+    button.classList.toggle('is-auth-loading', showSpinner);
+    if (showSpinner) {
+        const spinner = document.createElement('span');
+        spinner.className = 'auth-button-spinner';
+        spinner.setAttribute('aria-hidden', 'true');
+        const label = document.createElement('span');
+        label.textContent = authLoadingMessage;
+        button.replaceChildren(spinner, label);
+    } else {
+        button.textContent = getAuthModeLabel(authModalMode);
+    }
+}
+
+// パスワードの案内は認証エラーと別の領域に展開する
+function setForgotPasswordGuide(open){
+    const guide = document.getElementById('auth-forgot-guide');
+    const button = document.getElementById('auth-forgot-password');
+    if (guide) guide.hidden = !open;
+    button?.setAttribute('aria-expanded', String(open));
+}
+
 function setAuthModalMode(mode = 'login'){
+    setForgotPasswordGuide(false);
+    // 通信中にモードやボタン表示を戻して重複送信させない
+    if (authUiLoading) { renderAuthSubmitButton(); return; }
     authModalMode = mode === 'signup' ? 'signup' : 'login';
 
     const isSignup = authModalMode === 'signup';
@@ -51,6 +82,7 @@ function setAuthModalMode(mode = 'login'){
     }
 
     if (status) status.textContent = '';
+    renderAuthSubmitButton();
 }
 
 function openAuthModal(mode = 'login'){
@@ -67,6 +99,49 @@ function openAuthModal(mode = 'login'){
 
 window.setAuthModalMode = setAuthModalMode;
 window.openAuthModal = openAuthModal;
+
+// 自動入力と手入力を区別し、同じアカウントの手入力（空欄への削除も含む）は保持する。
+const postProfileFields = new WeakMap();
+function getPostProfileOwner_(){
+    const user = Auth?.user;
+    return user && Auth?.token && Auth?.verified
+        ? String(user.userId || user.uid || user.username || '') : '';
+}
+function syncPostProfileInput_(id, value, owner){
+    const input = document.getElementById(id);
+    if (!input) return;
+    let state = postProfileFields.get(input);
+    if (!state) {
+        state = { owner, autoValue: null, manual: !!input.value };
+        postProfileFields.set(input, state);
+    }
+    // ログアウト・別アカウントへの切替では前の利用者の入力を持ち越さない。
+    if (state.owner && state.owner !== owner) {
+        input.value = '';
+        state.manual = false;
+        state.autoValue = null;
+    } else if (state.autoValue !== null && input.value !== state.autoValue) {
+        // 投稿準備による前後空白・Xの@付与は手入力への変更とみなさない。
+        const normalize = id === 'auth-x'
+            ? value => window.normalizeHandle(value)
+            : value => String(value).trim();
+        if (normalize(input.value) !== normalize(state.autoValue)) state.manual = true;
+    }
+    state.owner = owner;
+    if (owner && !state.manual) {
+        input.value = value;
+        state.autoValue = value;
+    }
+}
+function markPostProfileInputManual_(event){
+    const input = event.target;
+    if (!input?.matches?.('#auth-display-name, #auth-x')) return;
+    const state = postProfileFields.get(input) || { owner: getPostProfileOwner_(), autoValue: null };
+    state.manual = true;
+    postProfileFields.set(input, state);
+}
+document.addEventListener('input', markPostProfileInputManual_);
+document.addEventListener('change', markPostProfileInputManual_);
 
 // ===== UI（グローバル公開版）====
 window.reflectLoginUI = function reflectLoginUI(){
@@ -124,21 +199,15 @@ window.reflectLoginUI = function reflectLoginUI(){
         : '未ログイン';
     }
 
-    // デッキ投稿フォームの既定値（未入力時のみ自動入力）
-    const $dispInput = document.getElementById('auth-display-name');
-    if (loggedIn && $dispInput && !$dispInput.value){
-    $dispInput.value = user.displayName || user.username || '';
-    }
-
-    const $xInput = document.getElementById('auth-x');
-    if (loggedIn && $xInput && !$xInput.value){
-    $xInput.value = user.x || '';
-    }
+    const postProfileOwner = getPostProfileOwner_();
+    syncPostProfileInput_('auth-display-name', loggedIn ? String(user.displayName || '').trim() : '', postProfileOwner);
+    syncPostProfileInput_('auth-x', loggedIn ? (user.x || '') : '', postProfileOwner);
 };
 
 // ===== 認証UIフィードバック =====
 function setAuthLoading(on, msg){
     authUiLoading = !!on;
+    authLoadingMessage = on ? (msg || 'ログイン中…') : '';
     const loginBtn  = document.getElementById('auth-login-btn-submit');
     const signupBtn = document.getElementById('auth-signup-btn');
     if (loginBtn)  loginBtn.disabled  = !!on;
@@ -147,7 +216,8 @@ function setAuthLoading(on, msg){
     if (typeof window.setAuthChecking === 'function') window.setAuthChecking(!!on);
 
     const st = document.getElementById('auth-inline-status');
-    if (st) st.textContent = msg || '';
+    if (st) st.textContent = on && authLoadingMessage !== 'ログアウト中…' ? '' : (msg || '');
+    renderAuthSubmitButton();
 }
 
 function showAuthOK(msg){
@@ -158,13 +228,6 @@ function showAuthOK(msg){
 function showAuthError(msg){
     const st = document.getElementById('auth-inline-status');
     if (st) st.textContent = msg || 'エラーが発生しました';
-}
-
-function showForgotPasswordGuide(){
-    const st = document.getElementById('auth-inline-status');
-    if (!st) return;
-
-    st.textContent = 'ブラウザに保存されたパスワードをご確認ください。再設定が必要な場合は、ユーザー名・投稿者名・Xアカウント・投稿したデッキURLなど、本人確認に使える情報を添えて管理者へお問い合わせください。';
 }
 
 function startSlowTimer(ms = 5000) {
@@ -213,6 +276,7 @@ function triggerPasswordSave(username, password){
 }
 
 async function doSignup(){
+    if (authUiLoading) return;
     const username  = (document.getElementById('auth-username')?.value || '').trim().toLowerCase();
     const password  = (document.getElementById('auth-password')?.value || '');
     const password2 = (document.getElementById('auth-password-confirm')?.value || '');
@@ -260,7 +324,10 @@ async function doSignup(){
     }
 }
 
+let loginAttemptSequence = 0;
+
 async function doLogin(){
+    if (authUiLoading) return;
     const username = (document.getElementById('auth-username')?.value || '').trim().toLowerCase();
     const password = (document.getElementById('auth-password')?.value || '');
     if (!username || !password){
@@ -268,6 +335,8 @@ async function doLogin(){
     return;
     }
 
+    const attemptId = ++loginAttemptSequence;
+    window.dispatchEvent(new CustomEvent('auth:login-start', { detail: { attemptId } }));
     setAuthLoading(true, 'ログイン中…');
     const stopSlow = startSlowTimer(5000);
     try{
@@ -281,21 +350,30 @@ async function doLogin(){
     const modal = document.getElementById('authLoginModal');
     if (modal) modal.style.display = 'none';
 
-    setTimeout(() => {
-        alert('ログインしました');
-        location.hash = '#logged-in';
-    }, 100);
-
     triggerPasswordSave(username, password);
+
+    // ページ専用の完了表示がある場合は、共通の通知を置き換える
+    const useDefaultNotice = window.dispatchEvent(new CustomEvent('auth:login-success', {
+        cancelable: true,
+        detail: { attemptId, user: { ...(Auth.user || {}) } }
+    }));
+    if (useDefaultNotice) {
+        setTimeout(() => {
+            alert('ログインしました');
+            location.hash = '#logged-in';
+        }, 100);
+    }
 
     }catch(e){
     stopSlow();
     setAuthLoading(false, '');
+    window.dispatchEvent(new CustomEvent('auth:login-failed', { detail: { attemptId } }));
     showAuthError('ログイン失敗：' + (e?.message || 'unknown'));
     }
 }
 
 async function doLogout(){
+    if (authUiLoading) return;
     const logoutBtn = document.getElementById('auth-logout-btn');
     const prevLabel = logoutBtn ? logoutBtn.textContent : '';
 
@@ -354,7 +432,13 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     document.getElementById('auth-logout-btn')?.addEventListener('click', doLogout);
-    document.getElementById('auth-forgot-password')?.addEventListener('click', showForgotPasswordGuide);
+    document.getElementById('auth-forgot-password')?.addEventListener('click', () => {
+        const guide = document.getElementById('auth-forgot-guide');
+        setForgotPasswordGuide(!!guide?.hidden);
+    });
+    document.addEventListener('click', (event) => {
+        if (event.target.closest('[data-close="authLoginModal"]')) setForgotPasswordGuide(false);
+    });
 
     // 認証状態の初期化
     Auth?.init?.();

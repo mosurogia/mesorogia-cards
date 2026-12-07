@@ -159,7 +159,7 @@ async function loadCards() {
     try { sortCards(); } catch {}
     try { window.rebuildCardMap?.(); } catch {}
     try { window.onCardsLoaded?.(); } catch {}
-    try { window.applyCardsViewMode?.('grid'); } catch {}
+    try { window.applyCardsViewMode?.(); } catch {}
     try { window.OwnedUI?.bind?.("#grid"); } catch {}
   });
 }

@@ -18,7 +18,7 @@
   'use strict';
 
   const BASE = 'js/pages/cards/';
-  const ASSET_VERSION = '2026-09-19-001';
+  const ASSET_VERSION = '2026-12-07-cards-release-001';
 
   const BASE_FILES = [
     'cards-list.js',
@@ -40,6 +40,110 @@
 
     button.dataset.bound = '1';
 
+    const pcButton = document.getElementById('cards-group-toggle');
+    const topBar = document.querySelector('#cards .top-bar');
+    const originalParent = topBar?.parentNode;
+    const originalNext = topBar?.nextSibling;
+    const groupBlock = document.getElementById('cards-groups-block');
+    const mobileControls = document.createElement('div');
+    mobileControls.className = 'cards-mobile-controls';
+    const viewToggle = document.getElementById('viewToggle');
+    const exportButton = document.createElement('button');
+    exportButton.type = 'button';
+    exportButton.className = 'cards-result-export';
+    exportButton.id = 'cards-result-export';
+    exportButton.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 17H3V2h11v2"/><rect x="6" y="5" width="14" height="17" rx="1.3"/><circle cx="15.5" cy="9.5" r="1" fill="currentColor" stroke="none"/><path d="m7 18 4-5 3 3 2-2 3 4"/></svg><span class="export-label-full">画像にまとめる</span><span class="export-label-compact" aria-hidden="true">画像保存</span>';
+    let isExportingResults = false;
+    const syncExportButton = () => {
+      const count = new Set(window.__visibleCardCds || []).size;
+      const description = count === 0
+        ? '画像にまとめるカードがありません。検索条件やフィルターを変更してください。'
+        : count > 70
+          ? `現在${count}枚。70枚以下に絞り込むと画像にまとめることができます。`
+          : `現在${count}枚の絞り込み結果全体を画像にまとめる（70枚まで）。`;
+      const isUnavailable = count === 0 || count > 70;
+      // 対象外でも押して理由を確認できるようにし、生成中だけクリックを止める。
+      exportButton.disabled = isExportingResults;
+      exportButton.classList.toggle('is-unavailable', isUnavailable);
+      exportButton.title = isExportingResults ? '画像にまとめる処理中です。' : description;
+      exportButton.setAttribute('aria-label', isExportingResults ? '画像にまとめる処理中です。' : description);
+    };
+    window.addEventListener('cards-filter:updated', syncExportButton);
+    syncExportButton();
+    exportButton.addEventListener('click', async () => {
+      if (exportButton.disabled) return;
+      isExportingResults = true;
+      syncExportButton();
+      exportButton.setAttribute('aria-busy', 'true');
+      try {
+        // 全カードのDOMを対象とする既存フィルター結果を使う。画像の遅延読み込みや画面位置には依存しない。
+        if (typeof window.applyFilters !== 'function' || typeof window.exportGroupImage !== 'function') {
+          return alert('画像生成機能が読み込まれていません。ページを再読み込みしてください。');
+        }
+        window.applyFilters();
+        const cards = Array.from(new Set(window.__visibleCardCds || []));
+        if (!cards.length) return alert('保存するカードがありません。検索条件やフィルターを変更してください。');
+        if (cards.length > 70) return alert(`画像化は70枚以下に対応しています。\n（現在：${cards.length}枚）\n70枚以下に絞り込んでください。`);
+        const imageHeader = window.getCardsImageFilterSummary?.();
+        await window.exportGroupImage({ groupName: 'カード検索結果', cards, imageHeader });
+      } catch (error) {
+        console.error('[cards] 検索結果の画像生成に失敗しました', error);
+        alert('画像生成に失敗しました。もう一度お試しください。');
+      } finally {
+        isExportingResults = false;
+        syncExportButton();
+        exportButton.removeAttribute('aria-busy');
+      }
+    });
+    let mobileOpen = false;
+    const pcMedia = window.matchMedia('(min-width: 901px)');
+    const PC_GROUP_COLLAPSED_KEY = 'cards_pc_group_collapsed';
+    // スマホの開閉とは分け、PC用の最後の状態だけを復元する。
+    try {
+      const savedCollapsed = localStorage.getItem(PC_GROUP_COLLAPSED_KEY);
+      if (savedCollapsed === 'true' || savedCollapsed === 'false') {
+        panel.classList.toggle('is-collapsed', savedCollapsed === 'true');
+      }
+    } catch (_) {}
+    const syncGroupButton = () => {
+      const open = pcMedia.matches ? !panel.classList.contains('is-collapsed') : mobileOpen;
+      pcButton.textContent = pcMedia.matches
+        ? '📁 ' + (window.matchMedia('(max-width: 1130px)').matches ? (open ? 'グループを非表示' : 'グループを表示') : (open ? 'カードグループを非表示' : 'カードグループを表示'))
+        : '🗂️ カードグループ' + (open ? '▲' : '▼');
+      pcButton.setAttribute('aria-expanded', String(open));
+      pcButton.setAttribute('aria-label', open ? 'カードグループを閉じる' : 'カードグループを開く');
+      pcButton.setAttribute('aria-controls', pcMedia.matches ? 'cards-summary-panel' : 'cards-groups-block');
+    };
+    // 操作DOMとグループDOMを流用し、PCのサイド欄とスマホの横一覧へ配置する。
+    const updateTopBarLayout = () => {
+      if (!topBar || !originalParent) return;
+      if (pcMedia.matches) {
+        document.getElementById('cards').prepend(topBar);
+        topBar.prepend(pcButton, viewToggle, exportButton);
+        panel.appendChild(groupBlock);
+        groupBlock.hidden = false;
+      } else {
+        if (originalNext?.parentNode === originalParent) originalParent.insertBefore(topBar, originalNext);
+        else originalParent.prepend(topBar);
+        topBar.querySelector('.search-bar').after(mobileControls);
+        mobileControls.append(pcButton, viewToggle, exportButton);
+        mobileControls.after(groupBlock);
+        groupBlock.hidden = !mobileOpen;
+      }
+      syncGroupButton();
+      const emptyState = document.getElementById('cards-empty-state');
+      if (emptyState) {
+        document.getElementById('grid')?.before(emptyState);
+      }
+      window.dispatchEvent(new Event('cards-group-layout:changed'));
+      document.getElementById('cards').style.setProperty('--cards-toolbar-height', `${topBar.offsetHeight}px`);
+    };
+    pcMedia.addEventListener('change', updateTopBarLayout);
+    new ResizeObserver(() => {
+      document.getElementById('cards').style.setProperty('--cards-toolbar-height', `${topBar.offsetHeight}px`);
+    }).observe(topBar);
+    updateTopBarLayout();
+
     let positionRaf = 0;
 
     const updateTogglePosition = () => {
@@ -59,22 +163,30 @@
       positionRaf = requestAnimationFrame(updateTogglePosition);
     };
 
-    const setCollapsed = (collapsed) => {
-      const label = collapsed ? 'カードグループを開く' : 'カードグループを閉じる';
+    const setCollapsed = (collapsed, persist = false) => {
+      const label = collapsed ? 'カードグループを表示' : 'カードグループを非表示';
       panel.classList.toggle('is-collapsed', collapsed);
       button.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
       button.setAttribute('aria-label', label);
       button.dataset.tooltip = label;
       button.innerHTML = collapsed ? '&#9654;' : '&#9664;';
+      if (persist && pcMedia.matches) {
+        try { localStorage.setItem(PC_GROUP_COLLAPSED_KEY, String(collapsed)); } catch (_) {}
+      }
+      syncGroupButton();
       scheduleTogglePosition();
     };
 
     setCollapsed(panel.classList.contains('is-collapsed'));
     button.addEventListener('click', () => {
-      setCollapsed(!panel.classList.contains('is-collapsed'));
+      if (pcMedia.matches) setCollapsed(!panel.classList.contains('is-collapsed'), true);
+    });
+    pcButton?.addEventListener('click', () => {
+      if (pcMedia.matches) setCollapsed(!panel.classList.contains('is-collapsed'), true);
+      else { mobileOpen = !mobileOpen; groupBlock.hidden = !mobileOpen; syncGroupButton(); }
     });
     window.addEventListener('scroll', scheduleTogglePosition, { passive: true });
-    window.addEventListener('resize', scheduleTogglePosition);
+    window.addEventListener('resize', () => { syncGroupButton(); scheduleTogglePosition(); });
     panel.addEventListener('scroll', scheduleTogglePosition, { passive: true });
     scheduleTogglePosition();
   }

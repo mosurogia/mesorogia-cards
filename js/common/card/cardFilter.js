@@ -648,6 +648,12 @@
     // ヘルプ文言（必要に応じて追記/調整OK）
     // ==============================
     const FILTER_HELP = {
+    'カード調整': `
+        <ul>
+            <li>選んだ時期に調整されたカードを現在の内容で表示します。</li>
+            <li>複数選択できます。新規追加カードは含みません。</li>
+        </ul>
+    `,
     '所持フィルター': `
         <ul>
             <li>サイトに入力した所持情報から絞り込み</li>
@@ -1422,6 +1428,46 @@
     // ==============================
     // フィルターUI生成
     // ==============================
+    const adjustmentCardsByDate_ = new Map();
+
+    function formatAdjustmentMonth_(date) {
+        const [year, month] = date.split('-');
+        return `${year}年${Number(month)}月`;
+    }
+
+    async function createAdjustmentFilterBlock_() {
+        const { wrapper } = createFilterBlock_('カード調整');
+        try {
+            const response = await fetch('./public/card_adjustments.json');
+            if (!response.ok) throw new Error(String(response.status));
+            const data = await response.json();
+            const group = document.createElement('div');
+            group.className = 'filter-group';
+            group.dataset.key = 'カード調整';
+            adjustmentCardsByDate_.clear();
+            for (const entry of [...data.adjustments].sort((a, b) => a.date.localeCompare(b.date))) {
+                adjustmentCardsByDate_.set(entry.date, new Set(entry.cards));
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'filter-btn';
+                button.dataset.adjustment = entry.date;
+                // 告知バナーから開いた場合は対象の調整日を選択する。
+                if (isCardsPage_() && new URLSearchParams(window.location.search).get('adjustment') === entry.date) {
+                    button.classList.add('selected');
+                }
+                button.textContent = `${formatAdjustmentMonth_(entry.date)}（${entry.cards.length}枚）`;
+                group.appendChild(button);
+            }
+            wrapper.appendChild(group);
+        } catch (error) {
+            const description = document.createElement('p');
+            description.textContent = 'カード調整のデータを読み込めませんでした。ページを再読み込みしてください。';
+            wrapper.appendChild(description);
+            console.warn('カード調整日の読み込みに失敗しました:', error);
+        }
+        return wrapper;
+    }
+
     async function generateFilterUI() {
         const cards = await window.fetchLatestCards?.();
         if (!Array.isArray(cards)) return;
@@ -1569,6 +1615,7 @@
 
 
         detailFilters.appendChild(createLethalFilterBlock_(cards));
+        detailFilters.appendChild(await createAdjustmentFilterBlock_());
 
         // その他（複合条件）を1ブロックに統合
         const { wrapper: otherWrap } = createFilterBlock_('その他');
@@ -1607,25 +1654,8 @@
     // チップバー
     // ==============================
 
-    // アクティブチップ表示
-    function renderActiveFilterChips() {
-        const grid = document.getElementById('grid');
-        if (!grid) return;
-
-        const FilterChipBar = window.FilterChipBar;
-        if (!FilterChipBar?.render) return;
-
-        const bar = FilterChipBar.ensure('active-chips-bar');
-        if (!bar) return;
-
-        // ✅ 表示枚数（フィルター結果）
-        let visible = 0;
-        grid.querySelectorAll('.card').forEach(el => {
-            if (el.hidden) return;
-            if (el.style.display === 'none') return;
-            visible++;
-        });
-
+    // 画面と生成画像で、同じ条件名・表示名を使う。
+    function buildActiveFilterChips_() {
         const chips = [];
 
         // --- カードグループフィルター（チップバー表示＆解除） ---
@@ -1640,6 +1670,8 @@
 
                 chips.push({
                     label: `グループ:${gName}`,
+                    imageKey: 'group',
+                    imageLabel: gName,
                     onRemove: () => {
                         try { window.CardGroups?.setActive?.(''); } catch {}
                         try { syncGroupFilterUIFromState_(); } catch {}
@@ -1658,7 +1690,7 @@
                 onRemove: () => applyFilters(),
             });
 
-            if (chip) chips.push(chip);
+            if (chip) chips.push({ ...chip, imageKey: 'keyword' });
         }
 
         // CV検索
@@ -1667,6 +1699,7 @@
             if (cv) {
                 chips.push({
                     label: `CV:${cv}`,
+                    imageKey: 'cv',
                     className: 'chip-cv',
                     onRemove: () => {
                         const input = document.getElementById('cv-filter');
@@ -1694,6 +1727,7 @@
             if (!isDefault) {
                 chips.push({
                     label: `コスト:${cmin}–${cmax === '上限なし' ? '∞' : cmax}`,
+                    imageKey: 'cost',
                     onRemove: () => {
                         cminEl.selectedIndex = 0;
                         cmaxEl.selectedIndex = cmaxEl.options.length - 1;
@@ -1708,6 +1742,7 @@
             if (!isDefault) {
                 chips.push({
                     label: `パワー:${pmin}–${pmax === '上限なし' ? '∞' : pmax}`,
+                    imageKey: 'power',
                     onRemove: () => {
                         pminEl.selectedIndex = 0;
                         pmaxEl.selectedIndex = pmaxEl.options.length - 1;
@@ -1725,6 +1760,7 @@
 
             chips.push({
                 label: setting.label || 'ピックアップパック',
+                imageKey: 'pickup',
                 className: 'chip-pack',
                 onRemove: () => {
                     btn.classList.remove('selected');
@@ -1739,6 +1775,7 @@
             ['カテゴリ', 'category'],
             ['レア', 'rarity'],
             ['パック', 'pack'],
+            ['カード調整', 'adjustment'],
             ['効果名', 'effect'],
             ['フィールド', 'field'],
             ['BP', 'bp'],
@@ -1759,6 +1796,8 @@
                 } else if (key === 'pack') {
                     const jp = (window.__PACK_EN_TO_JP && window.__PACK_EN_TO_JP[val]) || '';
                     labelText = jp ? `${val} / ${jp}` : val;
+                } else if (key === 'adjustment') {
+                    labelText = formatAdjustmentMonth_(val);
                 } else if (key === 'misc') {
                     const def = MISC_FILTERS.find(d => d.key === val);
                     labelText = def?.label || val;
@@ -1771,6 +1810,8 @@
 
                 chips.push({
                     label: key === 'lethal' ? labelText : `${title}:${labelText}`,
+                    imageKey: key,
+                    imageLabel: labelText,
                     onRemove: () => {
                         btn.classList.remove('selected');
                         applyFilters();
@@ -1779,21 +1820,179 @@
             });
         });
 
+        return chips;
+    }
+
+    // モーダルの専用枠だけを参照し、選択背景や新しい配色は画像へ持ち込まない。
+    function getImageChipBorder_(key) {
+        if (!['type', 'rarity', 'pack', 'race', 'category'].includes(key)) return null;
+        const buttons = Array.from(document.querySelectorAll(`.filter-group .filter-btn.selected[data-${key}]`));
+        if (!buttons.length) return null;
+        const borders = buttons.map(button => {
+            const style = getComputedStyle(button);
+            const gradient = style.getPropertyValue('--_filter-border').trim() || (style.borderImageSource !== 'none' ? style.borderImageSource : '');
+            const ring = style.getPropertyValue('--ring').trim();
+            const paint = gradient || ring;
+            // 拡大縮小時の使用値（2.4px等）ではなく、既存CSSの基準幅を使う。
+            const width = ['type', 'rarity'].includes(key) ? 2 : (parseFloat(style.getPropertyValue('--ring-w')) || 3);
+            if (!paint || ![2, 3].includes(width) || /url\s*\(|var\s*\(|[;{}<>]/i.test(paint)) return null;
+            const kind = gradient ? 'gradient' : 'solid';
+            if (!CSS.supports(gradient ? 'background-image' : 'color', paint)) return null;
+            return { kind, paint, width };
+        });
+        // まとめた値に異なる専用枠がある場合は、既存の画像用共通枠を維持する。
+        if (!borders[0] || !borders.every(border => JSON.stringify(border) === JSON.stringify(borders[0]))) return null;
+        return borders[0];
+    }
+
+    // 表示対象を確定した直後に呼び出し、非同期の画像読込中に条件を参照し直さない。
+    window.getCardsImageFilterSummary = function () {
+        const chips = buildActiveFilterChips_();
+        const group = chips.find(chip => chip.imageKey === 'group');
+        const grouped = new Map();
+        const types = getSelectedFilterValues('type');
+        if (types.length) grouped.set('type', types);
+        chips.forEach(chip => {
+            if (chip.imageKey === 'group') return;
+            const key = chip.imageKey;
+            const values = grouped.get(key) || [];
+            values.push(chip.imageLabel || chip.label);
+            grouped.set(key, values);
+        });
+        const conditions = Array.from(grouped, ([key, values]) => {
+            const text = values.join('・');
+            return key === 'lethal' ? `打点:${text}` : text;
+        });
+        const chipBorders = Array.from(grouped.keys(), key => getImageChipBorder_(key));
+        return { title: group?.imageLabel || (conditions.length ? '' : 'カード一覧'), chips: conditions, chipBorders };
+    };
+
+    // アクティブチップ表示
+    function renderActiveFilterChips() {
+        const grid = document.getElementById('grid');
+        if (!grid || !window.FilterChipBar?.render) return;
+        const FilterChipBar = window.FilterChipBar;
+        if (!FilterChipBar.ensure('active-chips-bar')) return;
+        let visible = 0;
+        const typeCounts = new Map();
+        grid.querySelectorAll('.card').forEach(el => {
+            if (el.hidden || el.style.display === 'none') return;
+            visible++;
+            const type = el.dataset.type;
+            typeCounts.set(type, (typeCounts.get(type) || 0) + 1);
+        });
+        // 編集中は絞り込み結果ではなく、グループに登録されている全カードを集計する。
+        const groupState = grid.closest('#cards') ? window.CardGroups?.getState?.() : null;
+        const editingGroup = groupState?.editingId ? groupState.groups[groupState.editingId] : null;
+        let groupTotal = 0;
+        if (editingGroup) {
+            typeCounts.clear();
+            const typesByCode = new Map(Array.from(grid.querySelectorAll('.card'), card => [
+                window.normCd5 ? window.normCd5(card.dataset.cd) : String(card.dataset.cd || '').padStart(5, '0'),
+                card.dataset.type,
+            ]));
+            Object.entries(editingGroup.cards || {}).forEach(([code, value]) => {
+                const count = typeof value === 'number' ? Math.max(0, value | 0) : (value ? 1 : 0);
+                if (!count) return;
+                const normalizedCode = window.normCd5 ? window.normCd5(code) : String(code).padStart(5, '0');
+                const type = window.cardMap?.[normalizedCode]?.type || typesByCode.get(normalizedCode);
+                groupTotal += count;
+                typeCounts.set(type, (typeCounts.get(type) || 0) + count);
+            });
+        }
+        const chips = buildActiveFilterChips_();
+
         // ✅ 「タイプ絞り込み中」でも枚数だけは見せたい
         const hasTypeFilter =
             document.querySelectorAll('.filter-btn.selected[data-type]').length > 0;
 
-        const showBar = (chips.length > 0) || hasTypeFilter;
+        const showBar = (chips.length > 0) || hasTypeFilter || !!window.CardGroups?.getState?.().editingId;
 
+        const focusedResultAction = document.activeElement?.closest('#active-chips-bar button')?.dataset.resultAction;
         FilterChipBar.render({
             rootId: 'active-chips-bar',
-            countText: `${visible}枚表示`,
+            countText: editingGroup ? `グループ内${groupTotal}枚` : `${visible}枚表示`,
             show: showBar,
             showLeft: showBar,
             chips,
             clearLabel: 'すべて解除',
             onClearAll: () => resetFilters(),
         });
+        if (!grid.closest('#cards')) return;
+        const action = document.createElement('button');
+        action.type = 'button';
+        action.className = 'cards-group-results';
+        action.dataset.resultAction = 'create';
+        action.textContent = 'カードグループ化';
+        const groups = window.CardGroups;
+        const locked = groups?.canEdit?.() === false || !!groups?.getState?.().editingId;
+        const atLimit = groups?.canCreate?.() === false;
+        const groupOnly = !!groups?.getState?.().activeId && !hasTypeFilter && !chips.some(chip => chip.imageKey !== 'group');
+        const typeOnly = !groups?.getState?.().activeId && hasTypeFilter && !chips.some(chip => chip.imageKey !== 'type');
+        action.disabled = !visible || !groups || locked || atLimit || groupOnly;
+        action.title = groupOnly ? '追加の絞り込み条件を指定するとカードグループ化できます' : !visible ? 'グループ化するカードがありません' : locked ? '現在はグループを作成できません' : atLimit ? 'グループ数の上限です' : `検索結果${visible}枚からグループを作成`;
+        action.addEventListener('click', () => window.__CardGroupsUI?.createFromResults?.());
+        // 上段のボタンを置き換え、再描画時の重複を防ぐ。
+        const resultsRow = document.querySelector('#active-chips-bar .chips-left');
+        // 通常は表示結果、編集中はグループ内のタイプ内訳を同じ画像で示す。
+        resultsRow?.querySelector('.cards-type-counts')?.remove();
+        const breakdown = document.createElement('span');
+        breakdown.className = 'cards-type-counts';
+        const typeIcons = [
+            ['チャージャー', 'charger'],
+            ['アタッカー', 'attacker'],
+            ['ブロッカー', 'blocker'],
+        ];
+        typeIcons.forEach(([type, icon]) => {
+            const item = document.createElement('span');
+            item.className = 'cards-type-count';
+            const count = typeCounts.get(type) || 0;
+            item.setAttribute('aria-label', `${type}${count}枚`);
+            item.title = `${type}${count}枚`;
+            const image = document.createElement('img');
+            image.src = `img/type-${icon}.webp`;
+            image.alt = '';
+            item.append(image, document.createTextNode(String(count)));
+            breakdown.appendChild(item);
+        });
+        resultsRow?.querySelector('.chips-count')?.after(breakdown);
+        // 操作領域をまとめて置き換え、再描画でボタンが残らないようにする。
+        resultsRow?.querySelectorAll('.cards-group-results, .cards-result-edit-actions, .cards-result-actions').forEach(element => element.remove());
+        const resultActions = document.createElement('span');
+        resultActions.className = 'cards-result-actions';
+        const sourceEdit = document.getElementById('cg-op-edit');
+        if (window.matchMedia('(max-width: 900px)').matches && sourceEdit && (groups?.getState?.().activeId || groups?.getState?.().editingId)) {
+            const editActions = document.createElement('span');
+            editActions.className = 'cards-result-edit-actions';
+            const edit = document.createElement('button');
+            edit.type = 'button';
+            edit.className = 'cards-group-results cards-result-edit';
+            edit.dataset.resultAction = 'edit';
+            edit.classList.toggle('is-done', !!groups.getState().editingId);
+            edit.disabled = sourceEdit.disabled;
+            edit.innerHTML = groups.getState().editingId ? '✓ 完了' : `編集 ${sourceEdit.innerHTML}`;
+            edit.addEventListener('click', () => document.getElementById('cg-op-edit')?.click());
+            editActions.append(edit);
+            if (groups.getState().editingId) {
+                [['全選択', 'group-select-all-btn'], ['解除', 'group-reset-btn']].forEach(([label, id]) => {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'cards-group-results';
+                    button.textContent = label;
+                    button.dataset.resultAction = id;
+                    button.addEventListener('click', () => document.getElementById(id)?.click());
+                    editActions.append(button);
+                });
+            }
+            resultActions.append(editActions);
+        }
+        if (!groups?.getState?.().editingId && !groupOnly && !typeOnly) resultActions.append(action);
+        resultsRow?.append(resultActions);
+        // 閉じた直後の再描画でも、グループ化の入口に戻したフォーカスを保つ。
+        if (focusedResultAction) {
+            const target = Array.from(resultsRow?.querySelectorAll('button') || []).find(button => button.dataset.resultAction === focusedResultAction);
+            if (target && !target.disabled) target.focus({ preventScroll: true });
+        }
     }
 
     // =====================================================
@@ -1810,11 +2009,12 @@
         box = document.createElement('div');
         box.id = 'cards-empty-state';
         box.className = 'cards-empty-state';
-        // chips bar の下に置きたい（無ければ grid の直前）
-        const bar = document.getElementById('active-chips-bar');
-        if (bar && bar.parentNode) bar.insertAdjacentElement('afterend', box);
-        else grid.parentNode?.insertBefore(box, grid);
     }
+
+    // カード一覧の空案内は結果欄へ置き、PCの操作欄やサイドバーを押し下げない。
+    const bar = document.getElementById('active-chips-bar');
+    if (grid.closest('#cards') || window.matchMedia('(max-width: 900px)').matches || !bar?.parentNode) grid.parentNode?.insertBefore(box, grid);
+    else bar.insertAdjacentElement('afterend', box);
 
     // 0件じゃないなら隠す
     if (visibleCount > 0) {
@@ -1982,6 +2182,7 @@
         type: getSelectedFilterValues('type'),
         rarity: getSelectedFilterValues('rarity'),
         pack: getSelectedFilterValues('pack'),
+        adjustment: getSelectedFilterValues('adjustment'),
         pickup: getSelectedPackPickupValues_(),
         effect: getSelectedFilterValues('effect'),
         field: getSelectedFilterValues('field'),
@@ -2097,6 +2298,11 @@
 
         const matchesFilters = Object.entries(selectedFilters).every(([key, selectedValues]) => {
         if (!selectedValues || selectedValues.length === 0) return true;
+
+        if (key === 'adjustment') {
+            const cd = String(card.dataset.cd || '').padStart(5, '0');
+            return selectedValues.some(date => adjustmentCardsByDate_.get(date)?.has(cd));
+        }
 
         // pack：英名一致（カード側は "EN「仮名」" の可能性）
         if (key === 'pack') {
@@ -2215,6 +2421,7 @@
         closeOpenedDetailIfSourceHidden_(openedDetail, gridRoot);
 
         window.__visibleCardCds = visibleCardCds;
+        window.dispatchEvent(new Event('cards-filter:updated'));
 
         try { window.applyGrayscaleFilter?.(); } catch {}
         try { closeCgPreviewRow_(); } catch {} //フィルターが変わったらプレビューは閉じる

@@ -311,23 +311,107 @@ window.scrollToTop = window.scrollToTop || function scrollToTop() {
 // 画像プレビュー
 // ========================
 (function () {
-    function closeDeckImagePreviewModal() {
-        document.getElementById('deckimg-preview-modal')?.remove();
-        document.body.style.overflow = '';
+    let previewScrollSession = null;
+
+    function lockDeckImagePreviewScroll_(modal) {
+        if (previewScrollSession) {
+            previewScrollSession.preview = modal;
+            previewScrollSession.reconcile();
+            return () => {
+                if (previewScrollSession?.preview === modal) {
+                    previewScrollSession.preview = null;
+                    previewScrollSession.reconcile();
+                }
+            };
+        }
+        const html = document.documentElement;
+        const body = document.body;
+        const read = (element, property) => ({ value: element.style.getPropertyValue(property), priority: element.style.getPropertyPriority(property) });
+        const locks = [];
+        const add = (element, property, value) => locks.push({ element, property, value, previous: read(element, property) });
+        const gutter = Math.max(0, window.innerWidth - html.clientWidth);
+        if (gutter > 0) {
+            if (CSS.supports('scrollbar-gutter', 'stable')) {
+                add(html, 'scrollbar-gutter', getComputedStyle(html).scrollbarGutter.includes('both-edges') ? 'stable both-edges' : 'stable');
+            } else {
+                add(body, 'padding-right', `${(parseFloat(getComputedStyle(body).paddingRight) || 0) + gutter}px`);
+            }
+        }
+        [html, body].forEach(element => {
+            add(element, 'overflow-x', 'hidden');
+            add(element, 'overflow-y', 'hidden');
+        });
+        const session = { preview: modal, x: window.scrollX, y: window.scrollY, raf: 0, applied: false };
+        const otherModalIsOpen = () => Array.from(document.querySelectorAll('.modal, dialog[open], [role="dialog"], [aria-modal="true"]')).some(element => {
+            if (element.id === 'deckimg-preview-modal' || !element.getClientRects().length) return false;
+            const style = getComputedStyle(element);
+            return style.display !== 'none' && style.visibility !== 'hidden';
+        });
+        const observer = new MutationObserver(() => {
+            if (!session.raf) session.raf = requestAnimationFrame(session.reconcile);
+        });
+        session.reconcile = () => {
+            if (previewScrollSession !== session) return;
+            if (session.raf) cancelAnimationFrame(session.raf);
+            session.raf = 0;
+            // 他のモーダルが変更した復元先を記録し、そのロックを勝手に解除しない。
+            if (session.applied) locks.forEach(lock => {
+                const current = read(lock.element, lock.property);
+                if (current.value !== lock.value || current.priority !== 'important') lock.previous = current;
+            });
+            if (session.preview?.isConnected || otherModalIsOpen()) {
+                locks.forEach(lock => {
+                    const current = read(lock.element, lock.property);
+                    if (current.value !== lock.value || current.priority !== 'important') lock.element.style.setProperty(lock.property, lock.value, 'important');
+                });
+                session.applied = true;
+                return;
+            }
+            observer.disconnect();
+            if (session.raf) cancelAnimationFrame(session.raf);
+            previewScrollSession = null;
+            locks.forEach(lock => {
+                if (lock.previous.value) lock.element.style.setProperty(lock.property, lock.previous.value, lock.previous.priority);
+                else lock.element.style.removeProperty(lock.property);
+            });
+            window.scrollTo(session.x, session.y);
+        };
+        previewScrollSession = session;
+        session.reconcile();
+        observer.observe(html, { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class', 'open', 'hidden'] });
+        return () => {
+            if (previewScrollSession === session && session.preview === modal) {
+                session.preview = null;
+                session.reconcile();
+            }
+        };
     }
 
-    async function shareDeckImage_(dataUrl, fileName) {
-        const blob = await (await fetch(dataUrl)).blob();
-        const file = new File([blob], fileName, { type: 'image/png' });
+    function closeDeckImagePreviewModal() {
+        const modal = document.getElementById('deckimg-preview-modal');
+        if (!modal) return;
+        modal?.releasePreviewItems?.();
+        modal?.remove();
+        modal.releaseScrollLock?.();
+    }
+
+    async function shareDeckImage_(source, fileName) {
+        const file = source instanceof File ? source : new File([await (await fetch(source)).blob()], fileName, { type: 'image/png' });
         if (!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] }))) {
             throw new Error('share_not_supported');
         }
         await navigator.share({ files: [file] });
     }
 
+    // 案内と共有ボタンで同じ判定を使い、デスクトップ表示のiPadも含める。
+    function isIosImageDevice_() {
+        const ua = String(navigator.userAgent || '').toLowerCase();
+        return /iphone|ipad|ipod/.test(ua) || (ua.includes('macintosh') && (navigator.maxTouchPoints || 0) >= 2);
+    }
+
     function buildDeckImageHint_() {
         const ua = String(navigator.userAgent || '').toLowerCase();
-        if (/iphone|ipad|ipod/.test(ua)) return '長押しして「写真に保存」や「共有」から保存できます。';
+        if (isIosImageDevice_()) return '長押しして「写真に保存」や「共有」から保存できます。';
         if (/android/.test(ua)) return '長押しして「画像をダウンロード」や「共有」から保存できます。';
         return '画像を右クリックして「画像をコピー」を選ぶと、noteなどにそのまま貼り付けられます。保存する場合は「名前を付けて画像を保存」を選んでください。';
     }
@@ -337,12 +421,20 @@ window.scrollToTop = window.scrollToTop || function scrollToTop() {
         return sourceItems
             .map((item, index) => {
                 const canvas = item instanceof HTMLCanvasElement ? item : item?.canvas;
-                if (!(canvas instanceof HTMLCanvasElement)) return null;
+                const blob = item?.blob;
+                if (!(canvas instanceof HTMLCanvasElement) && !(blob instanceof Blob)) return null;
                 const currentFileName = item?.fileName || fileName || `image_${index + 1}.png`;
                 return {
-                    dataUrl: canvas.toDataURL('image/png'),
+                    // 既存のcanvas入力は維持し、グループ画像だけ同じPNG Blobを使い回す。
+                    dataUrl: blob instanceof Blob ? URL.createObjectURL(blob) : canvas.toDataURL('image/png'),
+                    file: blob instanceof Blob ? new File([blob], currentFileName, { type: 'image/png' }) : null,
+                    usesObjectUrl: blob instanceof Blob,
+                    sharePending: false,
+                    releaseRequested: false,
+                    releaseTimer: 0,
                     fileName: currentFileName,
                     label: item?.label || '',
+                    previewReferenceAspectRatio: Number(item?.previewReferenceAspectRatio) || 0,
                 };
             })
             .filter(Boolean);
@@ -360,6 +452,16 @@ window.scrollToTop = window.scrollToTop || function scrollToTop() {
 
         const modal = document.createElement('div');
         modal.id = 'deckimg-preview-modal';
+        const previewResizeCleanups = [];
+        // 長押しや保存に使う間は保持し、閉じた後も共有完了と猶予時間を待って解放する。
+        const releaseItem = (item) => {
+            if (!item.usesObjectUrl || !item.releaseRequested || item.sharePending || item.releaseTimer) return;
+            item.releaseTimer = setTimeout(() => URL.revokeObjectURL(item.dataUrl), 60000);
+        };
+        modal.releasePreviewItems = () => {
+            previewResizeCleanups.forEach(cleanup => cleanup());
+            previewItems.forEach((item) => { item.releaseRequested = true; releaseItem(item); });
+        };
         Object.assign(modal.style, {
             position: 'fixed',
             inset: '0',
@@ -370,11 +472,11 @@ window.scrollToTop = window.scrollToTop || function scrollToTop() {
             alignItems: 'center',
             justifyContent: 'flex-start',
             overflowY: 'auto',
+            overscrollBehavior: 'contain',
             padding: isDesktop ? '16px 0' : '40px 0',
             color: '#fff',
             fontFamily: 'system-ui, sans-serif',
         });
-        document.body.style.overflow = 'hidden';
 
         const closeButton = document.createElement('button');
         closeButton.type = 'button';
@@ -434,7 +536,7 @@ window.scrollToTop = window.scrollToTop || function scrollToTop() {
         modal.appendChild(hintBar);
 
         const ua = String(navigator.userAgent || '').toLowerCase();
-        const isIos = /iphone|ipad|ipod/.test(ua) || (ua.includes('macintosh') && (navigator.maxTouchPoints || 0) >= 2);
+        const isIos = isIosImageDevice_();
         const isAndroid = /android/.test(ua);
         const canShowShare = isIos || isAndroid;
 
@@ -473,10 +575,17 @@ window.scrollToTop = window.scrollToTop || function scrollToTop() {
                 shareButton.style.display = 'none';
             } else {
                 shareButton.onclick = async () => {
+                    if (item.sharePending) return;
+                    item.sharePending = true;
+                    shareButton.setAttribute('aria-disabled', 'true');
                     try {
-                        await shareDeckImage_(item.dataUrl, item.fileName);
-                    } catch (_) {
-                        alert('この端末では画像共有に対応していません。ダウンロードしてご利用ください。');
+                        await shareDeckImage_(item.file || item.dataUrl, item.fileName);
+                    } catch (error) {
+                        if (error?.name !== 'AbortError') alert('この端末では画像共有に対応していません。ダウンロードしてご利用ください。');
+                    } finally {
+                        item.sharePending = false;
+                        shareButton.removeAttribute('aria-disabled');
+                        releaseItem(item);
                     }
                 };
             }
@@ -496,6 +605,20 @@ window.scrollToTop = window.scrollToTop || function scrollToTop() {
                 boxShadow: '0 0 24px rgba(0,0,0,0.6)',
                 objectFit: 'contain',
             });
+            if (item.previewReferenceAspectRatio > 0) {
+                // カード一覧・グループ画像だけを制限し、スマホと他用途の倍率は変えない。
+                const updateGroupPreviewSize = () => {
+                    const desktop = window.matchMedia('(min-width: 769px)').matches;
+                    const pc = window.matchMedia('(min-width: 901px)').matches;
+                    image.style.maxWidth = pc
+                        ? `min(92vw, 1500px, calc((100vh - 180px) * ${item.previewReferenceAspectRatio}))`
+                        : desktop ? 'min(92vw, 1500px)' : 'min(80vw, 500px)';
+                    image.style.maxHeight = desktop ? 'calc(100vh - 180px)' : '';
+                };
+                updateGroupPreviewSize();
+                window.addEventListener('resize', updateGroupPreviewSize);
+                previewResizeCleanups.push(() => window.removeEventListener('resize', updateGroupPreviewSize));
+            }
             modal.appendChild(image);
         });
 
@@ -518,6 +641,16 @@ window.scrollToTop = window.scrollToTop || function scrollToTop() {
         });
 
         document.body.appendChild(modal);
+        modal.releaseScrollLock = lockDeckImagePreviewScroll_(modal);
+        const onEscape = event => {
+            if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+            const activeModal = document.activeElement?.closest('.modal, [role="dialog"], [aria-modal="true"]');
+            if (activeModal && Number(getComputedStyle(activeModal).zIndex) > 9999) return;
+            event.preventDefault();
+            closeDeckImagePreviewModal();
+        };
+        document.addEventListener('keydown', onEscape);
+        previewResizeCleanups.push(() => document.removeEventListener('keydown', onEscape));
     }
 
     window.showDeckImgPreviewModal = window.showDeckImgPreviewModal || showDeckImgPreviewModal;

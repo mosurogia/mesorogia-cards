@@ -4,10 +4,50 @@
  * - updateProfile をGASへ送る
  * 依存：
  *   - window.Auth / window.postJSON / window.API（auth-core.js）
- *   - window.normalizeHandle / window.isValidXHandle / window.isEmailLikeName_（auth-utils.js）
+ *   - window.normalizeHandle / window.isValidXHandle / window.validatePosterNameOrThrow_（auth-core.js）
  * ========================= */
 
 (function(){
+    const accountDraftIds = ['acct-login-name', 'acct-password', 'acct-poster-name', 'acct-x'];
+    let accountDraftBaseline = null;
+    function readAccountDraft_(){
+        return accountDraftIds.map(id => document.getElementById(id)?.value || '');
+    }
+    function rememberAccountDraft_(){ accountDraftBaseline = readAccountDraft_(); }
+    document.addEventListener('account-profile:saved', rememberAccountDraft_);
+    function canDiscardAccountDraft_(){
+        if (!accountDraftBaseline) return true;
+        const current = readAccountDraft_();
+        if (current.every((value, index) => value === accountDraftBaseline[index])) return true;
+        return window.confirm('保存されていない変更があります。変更を破棄して閉じますか？');
+    }
+    function closeAccountModal_(){
+        if (!canDiscardAccountDraft_()) return false;
+        const modal = document.getElementById('accountDataModal');
+        if (modal) modal.style.display = 'none';
+        accountDraftBaseline = null;
+        return true;
+    }
+    // 共通の閉じるハンドラーより先に判定し、取消時に別ハンドラーで閉じないようにする。
+    document.addEventListener('click', (event) => {
+        const modal = document.getElementById('accountDataModal');
+        if (!modal || modal.style.display === 'none') return;
+        if (event.target === modal || event.target.closest?.('[data-close="accountDataModal"]')) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            closeAccountModal_();
+        }
+    }, true);
+    document.addEventListener('keydown', (event) => {
+        const modal = document.getElementById('accountDataModal');
+        if (event.key !== 'Escape' || !modal || modal.style.display === 'none') return;
+        const focusedDialog = event.target.closest?.('[role="dialog"], #authLoginModal');
+        if (focusedDialog && !modal.contains(focusedDialog)) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        closeAccountModal_();
+    }, true);
+
     function ensureAccountDataModal_(){
     if (document.getElementById('accountDataModal')) return;
 
@@ -111,7 +151,7 @@
             <small class="account-hint" id="acct-post-profile-hint">※ デッキ投稿に表示される名前とXアカウントです</small>
             <div class="account-field">
                 <label for="acct-poster-name">投稿者名</label>
-                <input id="acct-poster-name" name="poster-name" type="text" autocomplete="nickname" placeholder="投稿に表示する名前（任意）">
+                <input id="acct-poster-name" name="poster-name" type="text" maxlength="24" autocomplete="nickname" placeholder="投稿に表示する名前（任意）">
             </div>
             <div class="account-field">
                 <label for="acct-x">Xアカウント</label>
@@ -320,7 +360,7 @@
     if (currentName) currentName.textContent = user.displayName || '（未設定）';
 
     if (x) {
-        x.value = '';
+        x.value = String(user.x || '').replace(/^@/, '');
         x.placeholder = user.x ? `現在: ${user.x}` : '（未設定）';
     }
     const currentX = document.getElementById('acct-current-x');
@@ -341,7 +381,11 @@
 
     window.openAccountDataModal = function openAccountDataModal(opts = {}){
     ensureAccountDataModal_();
-    fillAccountForm_();
+    const existing = document.getElementById('accountDataModal');
+    if (!existing || existing.style.display === 'none') {
+        fillAccountForm_();
+        rememberAccountDraft_();
+    }
 
     const modal = document.getElementById('accountDataModal');
     if (modal) modal.style.display = 'flex';
@@ -353,7 +397,7 @@
 
 
     function openModal(id){ const m = document.getElementById(id); if (m) m.style.display = 'flex'; }
-    function closeModal(id){ const m = document.getElementById(id); if (m) m.style.display = 'none'; }
+    function closeModal(id){ if (id === 'accountDataModal') return closeAccountModal_(); const m = document.getElementById(id); if (m) m.style.display = 'none'; }
     function getTextByIds_(ids){
         for (const id of ids) {
             const text = (document.getElementById(id)?.textContent || '').trim();
@@ -459,10 +503,13 @@
         const footerLogoutBtn = document.getElementById('account-footer-logout');
         if (footerLogoutBtn) {
             footerLogoutBtn.addEventListener('click', async () => {
+                if (footerLogoutBtn.disabled || !canDiscardAccountDraft_()) return;
+                rememberAccountDraft_();
                 const prevLabel = footerLogoutBtn.textContent;
 
                 footerLogoutBtn.disabled = true;
                 footerLogoutBtn.textContent = 'ログアウト中…';
+                footerLogoutBtn.setAttribute('aria-busy', 'true');
 
                 try {
                     await window.Auth?.logout?.();
@@ -472,8 +519,10 @@
                 } catch (err) {
                     console.error(err);
                     alert('ログアウト失敗: ' + (err?.message || 'unknown'));
+                } finally {
                     footerLogoutBtn.disabled = false;
                     footerLogoutBtn.textContent = prevLabel || 'ログアウト';
+                    footerLogoutBtn.setAttribute('aria-busy', 'false');
                 }
             });
         }
@@ -550,7 +599,7 @@
         });
         }
 
-        // 保存ボタン：入力があれば有効
+        // 保存ボタン：入力またはXの変更があれば有効
         document.addEventListener('input', () => {
         const $login = document.getElementById('acct-login-name');
         const $pwd   = document.getElementById('acct-password');
@@ -565,7 +614,7 @@
             ($pwd  ?.value?.trim()?.length || 0) > 0;
         const postAny =
             ($pname?.value?.trim()?.length || 0) > 0 ||
-            ($x    ?.value?.trim()?.length || 0) > 0;
+            String($x?.value || '').trim().replace(/^@/, '') !== String(window.Auth?.user?.x || '').trim().replace(/^@/, '');
 
         if (btn) btn.disabled = !accountAny;
         if (postBtn) postBtn.disabled = !postAny;
@@ -589,8 +638,7 @@
         const curNameRaw  = (document.getElementById('acct-poster-name')?.placeholder || '').trim();
         const curName     = curNameRaw.replace(/^現在:\s*/,'').trim();
 
-        const curXRaw     = (document.getElementById('acct-x')?.placeholder || '').trim();
-        const curX        = curXRaw.replace(/^現在:\s*/,'').trim();
+        const curX        = String(Auth?.user?.x || '').trim().replace(/^@/, '');
 
         const newLogin   = (document.getElementById('acct-login-name')?.value || '').trim();
         const newPass    = (document.getElementById('acct-password')?.value || '').trim();
@@ -606,9 +654,11 @@
         payload.newPassword = newPass;
         }
 
-        if (newNameRaw && window.isEmailLikeName_?.(newNameRaw)){
-        alert('投稿者名にメールアドレスは入れないでください');
-        return null;
+        try {
+            window.validatePosterNameOrThrow_(newNameRaw);
+        } catch (error) {
+            alert(error.message);
+            return null;
         }
 
         let newXNorm = '';
@@ -624,7 +674,7 @@
         if (newNameRaw && newNameRaw !== curName){
         payload.posterName = newNameRaw;
         }
-        if (newXNorm && newXNorm !== curX){
+        if (newXNorm !== curX){
         payload.xAccount = newXNorm;
         }
         return payload;
@@ -657,7 +707,7 @@
         }
         if ($x){
         const now = resUser?.x ?? ($x.placeholder || '').replace(/^現在:\s*/,'').trim();
-        $x.value = '';
+        $x.value = String(now || '').replace(/^@/, '');
         $x.placeholder = now ? `現在: ${now}` : '（未設定）';
         const current = document.getElementById('acct-current-x');
         if (current) current.textContent = now ? `@${String(now).replace(/^@/, '')}` : '（未設定）';
@@ -671,6 +721,7 @@
             : '※ デッキ投稿に表示される名前とXアカウントです';
         }
         if ($pw){ $pw.value = ''; }
+        document.dispatchEvent(new Event('account-profile:saved'));
     }
 
     document.addEventListener('submit', async (ev) => {
@@ -707,6 +758,7 @@
         const keep = btn.textContent;
         btn.textContent = '送信中...';
 
+        let saved = false;
         try{
         const res = await postJSON(`${API}?mode=updateProfile`, sendBody);
         if (!res?.ok) throw new Error(res?.error || 'update failed');
@@ -733,12 +785,13 @@
         window.reflectLoginUI?.();
         window.AccountDataManager?.refresh?.();
 
+        saved = true;
         alert('アカウント情報を更新しました');
         }catch(err){
         console.error(err);
         alert('保存に失敗しました：' + err.message);
         }finally{
-        btn.disabled = false;
+        btn.disabled = saved;
         btn.textContent = keep;
         }
     });

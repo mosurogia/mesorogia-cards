@@ -5,34 +5,34 @@
 (function () {
     'use strict';
 
-    // =========================
-    // 用語集の初回閲覧と新着表示
-    // =========================
-    const GLOSSARY_SEEN_KEY = 'mesorogia:glossary:launch-seen';
-    let glossarySeen = false;
+    // 自己紹介カードだけを新着対象にし、閲覧済みなら通知を消す。
+    const PROFILE_SEEN_KEY = 'mesorogia:profile-card:launch-seen';
+    let profileSeen = false;
 
-    // 用語集を開いた記録を保存し、保存できない環境でもページを利用可能にする。
-    function updateGlossaryNotice() {
-        const isGlossary = window.location.pathname.split('/').pop() === 'glossary.html';
-        glossarySeen = glossarySeen || isGlossary;
+    function updateMenuNotice() {
+        const pageName = window.location.pathname.split('/').pop();
+        profileSeen = profileSeen || pageName === 'profile-card.html';
         try {
-            glossarySeen = glossarySeen || window.localStorage.getItem(GLOSSARY_SEEN_KEY) === '1';
-            if (isGlossary) window.localStorage.setItem(GLOSSARY_SEEN_KEY, '1');
+            profileSeen = profileSeen || window.localStorage.getItem(PROFILE_SEEN_KEY) === '1';
+            if (pageName === 'profile-card.html') window.localStorage.setItem(PROFILE_SEEN_KEY, '1');
         } catch (_) {
             // 保存が制限されている場合は、このページ内の閲覧状態を使う。
         }
-        document.documentElement.classList.toggle('has-glossary-news', !glossarySeen);
+        // ヘッダーと情報タブの通知を、自己紹介カードの閲覧状態へ揃える。
+        document.documentElement.classList.toggle('has-info-news', !profileSeen);
+        document.documentElement.classList.toggle('has-header-menu-news', !profileSeen);
+        const unreadNames = [];
+        if (!profileSeen) unreadNames.push('プロフィール');
         const label = document.querySelector('.header-menu-button--new .sr-only');
-        if (label) label.textContent = glossarySeen
-            ? '探索・情報メニュー'
-            : '探索・情報メニュー（新着：用語集）';
+        if (label) label.textContent = unreadNames.length
+            ? `探索・情報メニュー（新着：${unreadNames.join('、')}）`
+            : '探索・情報メニュー';
     }
 
-    // 初期描画、履歴からの復帰、別タブの閲覧記録を同じ表示に揃える。
-    updateGlossaryNotice();
-    window.addEventListener('pageshow', updateGlossaryNotice);
+    updateMenuNotice();
+    window.addEventListener('pageshow', updateMenuNotice);
     window.addEventListener('storage', (event) => {
-        if (event.key === GLOSSARY_SEEN_KEY || event.key === null) updateGlossaryNotice();
+        if (event.key === PROFILE_SEEN_KEY || event.key === null) updateMenuNotice();
     });
 
     function getMenu(root) {
@@ -127,7 +127,28 @@
         }
     }
 
+    // プロフィールは認証状態に依存しない探索メニューへ集約する。
+    function addProfileLinks() {
+        document.querySelectorAll('.header-explore-menu .header-menu-panel').forEach((menu) => {
+            const glossary = Array.from(menu.querySelectorAll('a')).find((link) =>
+                new URL(link.href).pathname.endsWith('/glossary.html'));
+            if (!glossary) return;
+            const profileLinks = Array.from(menu.querySelectorAll('a')).filter((link) =>
+                new URL(link.href).pathname.endsWith('/profile-card.html'));
+            const link = profileLinks.shift() || document.createElement('a');
+            profileLinks.forEach((duplicate) => duplicate.remove());
+            link.setAttribute('role', 'menuitem');
+            link.href = new URL('profile-card.html', glossary.href).href;
+            link.innerHTML = '<span>プロフィール</span><span class="header-menu-badge">NEW</span>';
+            if (window.location.pathname.endsWith('/profile-card.html')) link.setAttribute('aria-current', 'page');
+            glossary.after(link);
+        });
+    }
+
     function bindEvents() {
+        document.querySelectorAll('.header-explore-menu .header-menu-button').forEach((button) => button.classList.add('header-menu-button--new'));
+        updateMenuNotice();
+        addProfileLinks();
         bindHeaderLogoTitle();
 
         document.addEventListener('click', (event) => {
@@ -156,6 +177,7 @@
             }
 
             const root = event.target.closest('[data-header-dropdown]');
+            if (root && event.target.closest('.header-menu-panel a')) closeMenu(root);
             if (!root) {
                 document.querySelectorAll('[data-header-dropdown]').forEach(closeMenu);
             }
@@ -163,7 +185,9 @@
 
         document.addEventListener('keydown', (event) => {
             if (event.key !== 'Escape') return;
-            document.querySelectorAll('[data-header-dropdown]').forEach(closeMenu);
+            document.querySelectorAll('[data-header-dropdown]').forEach((root) => {
+                if (!getMenu(root)?.hidden) { closeMenu(root); getButton(root)?.focus(); }
+            });
         });
     }
 

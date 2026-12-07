@@ -149,8 +149,7 @@
       const row = document.createElement('div');
       row.className = 'lethal-planner__registered-item';
       row.classList.toggle('is-invalid', invalidReasons.some(Boolean));
-      const sortedValues = [...plan.values].sort((a, b) => a - b);
-      const expression = sortedValues.join(' + ');
+      const expression = plan.values.join(' + ');
       const expressionRow = document.createElement('div');
       expressionRow.className = 'lethal-planner__registered-expression';
       const expressionText = document.createElement('span');
@@ -233,10 +232,6 @@
     const composerStatus = window.getLethalPlannerComposerStatus?.() || { total: 0, cardsComplete: false };
     if (composerStatus.total < 30) {
       showRegistrationError_('打点がまだ足りません。30以上になるようにリーサルプランを調整してください。');
-      return false;
-    }
-    if (composerStatus.total > 40) {
-      showRegistrationError_('打点が高すぎます。40以下になるようにリーサルプランを調整してください。');
       return false;
     }
     const candidates = window.getLethalPlannerPlanCandidates?.() || { values: [], total: composerStatus.total, variants: [] };
@@ -333,7 +328,7 @@
     const list = document.getElementById('post-lethal-card-modal-list');
     if (!list) return;
     const candidates = window.getLethalPlannerPlanCandidates?.() || { values: [], variants: [] };
-    const isRegisterableDamage = candidates.total >= 30 && candidates.total <= 40;
+    const isRegisterableDamage = candidates.total >= 30;
     const candidatesHeader = document.querySelector?.('.post-lethal-modal-candidates');
     const toggle = document.getElementById('post-lethal-candidate-toggle');
     const registerButton = document.getElementById('lethal-planner-register');

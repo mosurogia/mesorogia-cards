@@ -12,6 +12,7 @@
  *   - window.normalizeHandle
  *   - window.isValidXHandle
  *   - window.isEmailLikeName_
+ *   - window.validatePosterNameOrThrow_
  * ========================= */
 
 //====================
@@ -260,6 +261,22 @@
         return false;
     }
 
+    // 投稿者名は設定画面と投稿画面で同じ条件・案内を使う。空欄の必須判定は各画面で行う。
+    function validatePosterNameOrThrow_(name){
+        const value = String(name || '').trim();
+        if (/[＠@]/.test(value) || isEmailLikeName_(value)) {
+            throw new Error('投稿者名にメールアドレス（または@）は使えません。表示用の名前にしてください。');
+        }
+        if (/https?:\/\//i.test(value)) {
+            throw new Error('投稿者名にURLは使えません。表示用の名前にしてください。');
+        }
+        if (value.length > 24) {
+            throw new Error('投稿者名は24文字以内で入力してください。');
+        }
+        return value;
+    }
+
+    window.validatePosterNameOrThrow_ = validatePosterNameOrThrow_;
     window.normalizeHandle  = window.normalizeHandle  || normalizeHandle;
     window.isValidXHandle   = window.isValidXHandle   || isValidXHandle;
     window.isEmailLikeName_ = window.isEmailLikeName_ || isEmailLikeName_;

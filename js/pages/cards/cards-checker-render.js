@@ -109,7 +109,7 @@ function rarityClassOf(rarity) {
   return `rarity-${slug}`;
 }
 
-// 種族内：タイプ → コスト → パワー → cd
+// 種族内：タイプ → コスト → パワー → 表示順 → cd
 function typeCostPowerCd(a, b) {
   const ta = TYPE_ORDER[a.type] ?? 999;
   const tb = TYPE_ORDER[b.type] ?? 999;
@@ -125,7 +125,7 @@ function typeCostPowerCd(a, b) {
 
   const cda = Number.isFinite(+a.cd) ? +a.cd : Number.MAX_SAFE_INTEGER;
   const cdb = Number.isFinite(+b.cd) ? +b.cd : Number.MAX_SAFE_INTEGER;
-  return cda - cdb;
+  return window.compareCardDisplayOrder?.(a, b) ?? (cda - cdb);
 }
 
 
@@ -148,7 +148,7 @@ function buildCheckerCardHTML(c, { summarySkip = false } = {}){
   const rarityCls = rarityClassOf(c.rarity);
   const skipAttr = summarySkip ? ' data-summary-skip="1"' : '';
 
-  return `<div class="card ${rarityCls}" data-name="${esc(c.name)}" data-cd="${esc(c.cd)}"${skipAttr}
+  return `<div class="card ${rarityCls}" data-name="${esc(c.name)}" data-cd="${esc(c.cd)}" data-display-order="${esc(c.display_order ?? '')}"${skipAttr}
 data-pack="${esc(c.pack_name)}" data-race="${esc(c.race)}" data-category="${esc(c.category)}"
 data-rarity="${esc(c.rarity)}" data-type="${esc(c.type)}" onclick="toggleOwnership(this)">
 <img
@@ -222,7 +222,7 @@ function buildPackSectionHTML(packEn, packJp, cardsGroupedByRace, packKey, packG
     for (const c of list){
       const rarityCls = rarityClassOf(c.rarity);
 
-      html += `<div class="card ${rarityCls}" data-name="${esc(c.name)}" data-cd="${esc(c.cd)}"`;
+      html += `<div class="card ${rarityCls}" data-name="${esc(c.name)}" data-cd="${esc(c.cd)}" data-display-order="${esc(c.display_order ?? '')}"`;
       html += `data-pack="${esc(c.pack_name)}" data-race="${esc(c.race)}" data-category="${esc(c.category)}"`;
       html += `data-rarity="${esc(c.rarity)}" data-type="${esc(c.type)}" onclick="toggleOwnership(this)">`;
 
@@ -294,7 +294,7 @@ async function renderAllPacks({
   mountSelector = '#packs-root',
   isLatestOnly = true,
   where = (c)=>true,
-  sortInRace = (a,b)=> (a.cd - b.cd),
+  sortInRace = (a,b)=> window.compareCardDisplayOrder?.(a, b) ?? (a.cd - b.cd),
 } = {}) {
 
   // --- JSON取得 ---
@@ -584,6 +584,7 @@ function collectMissing(scope='all'){
 
     missing.push({
       cd:String(c.cd),
+      display_order:c.display_order,
       name:c.name,
       need,
       max,
@@ -595,7 +596,7 @@ function collectMissing(scope='all'){
     });
   }
 
-  // 並び順：パック → 種族 → タイプ → コスト → パワー → cd
+  // 並び順：パック → 種族 → タイプ → コスト → パワー → 表示順 → cd
   const packIdx = getPackOrderIndex();
   missing.sort((a,b)=>{
     const pa = packIdx[packEnOf(a)] ?? 9999;
@@ -619,7 +620,7 @@ function collectMissing(scope='all'){
 
     const cda = Number.isFinite(+a.cd) ? +a.cd : Number.MAX_SAFE_INTEGER;
     const cdb = Number.isFinite(+b.cd) ? +b.cd : Number.MAX_SAFE_INTEGER;
-    return cda - cdb;
+    return window.compareCardDisplayOrder?.(a, b) ?? (cda - cdb);
   });
 
   return missing;

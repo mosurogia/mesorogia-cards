@@ -19,11 +19,25 @@
 
     // ✅ 追加：ローディング開始（デッキと同じUIを使う）
     const loader = window.__DeckImgLoading?.show?.('画像生成中…');
+    let node;
 
     try{
       const name = String(opts.groupName || 'group').trim() || 'group';
       const list = Array.isArray(opts.cards) ? opts.cards : [];
       const unique = Array.from(new Set(list.map(normCd).filter(Boolean)));
+      const imageHeader = opts.imageHeader ? {
+        title: String(opts.imageHeader.title || ''),
+        chips: Array.from(opts.imageHeader.chips || [], text => String(text)),
+        chipBorders: Array.from(opts.imageHeader.chipBorders || [], border => {
+          if (!border || ![2, 3].includes(border.width)) return null;
+          const paint = String(border.paint || '');
+          if (/url\s*\(|var\s*\(|[;{}<>]/i.test(paint)) return null;
+          const gradient = border.kind === 'gradient' && /^linear-gradient\(/i.test(paint);
+          const solid = border.kind === 'solid';
+          if (!(gradient || solid) || !CSS.supports(gradient ? 'background-image' : 'color', paint)) return null;
+          return { kind: border.kind, width: border.width, paint };
+        }),
+      } : null;
 
       if (unique.length === 0){
         alert('グループにカードがありません。');
@@ -31,9 +45,15 @@
       }
 
       const spec = getGroupCanvasSpec(unique.length);
-      const node = await buildGroupShareNode({ name, unique }, spec);
+      node = await buildGroupShareNode({ name, unique, imageHeader }, spec);
       const safeName = name.replace(/[\/:*?"<>|]+/g,'_').slice(0,40);
       document.body.appendChild(node);
+      if (imageHeader) {
+        // 条件が増えた分だけ上部を伸ばし、カード欄の寸法を維持する。
+        const headerHeight = Math.ceil(node.firstElementChild.getBoundingClientRect().height);
+        node.style.gridTemplateRows = `${headerHeight}px auto ${spec.footerH}px`;
+        node.style.height = `${spec.height + headerHeight - spec.headerH}px`;
+      }
 
       await nextFrame(); await nextFrame();
 
@@ -47,6 +67,12 @@
           scrollY: 0,
           width:  node.scrollWidth,
           height: node.scrollHeight,
+          // 生成対象と祖先、スタイルを残し、実画面には触れず複製だけを軽くする。
+          ignoreElements: (element) => {
+            if (element === node || element.contains(node) || node.contains(element)) return false;
+            if (element.matches('style, link[rel="stylesheet"]') || element.querySelector('style, link[rel="stylesheet"]')) return false;
+            return document.body.contains(element);
+          },
         });
       } catch (e) {
         console.error('[group-image-export] html2canvas failed', e, {
@@ -60,10 +86,14 @@
         node.remove(); // これも忘れず
         return;
       }
-      downloadCanvas(canvas, `${safeName}_group.png`);
+      // 少ない段数でも、PCでは従来の3段画像よりカードを大きく見せない。
+      const rows = Math.ceil(unique.length / spec.cols);
+      const referenceHeight = Math.max(node.scrollHeight + Math.max(0, 3 - rows) * (spec.cardH + spec.gap), getGroupCanvasSpec(18).height);
+      await downloadCanvas(canvas, `${safeName}_group.png`, spec.width / referenceHeight);
       node.remove();
 
     } finally {
+      node?.remove();
       // ✅ 追加：ローディング終了
       try { window.__DeckImgLoading?.hide?.(loader); } catch {}
       window.__isExportingGroupImg = false;
@@ -146,6 +176,51 @@
 
     header.appendChild(title);
     header.appendChild(meta);
+
+    if (data.imageHeader) {
+      // 一覧経路だけ条件見出しを使う。既存のグループ全件画像には条件を付けない。
+      Object.assign(header.style, {
+        display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) max-content',
+        alignItems: 'start', gap: '18px', boxSizing: 'border-box', minHeight: '0',
+        background: '#fff', borderBottom: '2px solid #dcebf5',
+      });
+      const content = document.createElement('div');
+      Object.assign(content.style, { display: 'flex', flexDirection: 'column', gap: '14px', minWidth: '0' });
+      title.textContent = data.imageHeader.title;
+      Object.assign(title.style, { fontSize: '40px', whiteSpace: 'normal', overflow: 'visible', overflowWrap: 'anywhere', maxWidth: 'none' });
+      if (title.textContent) content.appendChild(title);
+      const chips = document.createElement('div');
+      Object.assign(chips.style, { display: 'flex', flexWrap: 'wrap', gap: '10px', minWidth: '0' });
+      data.imageHeader.chips.forEach((text, index) => {
+        const chip = document.createElement('div');
+        chip.textContent = text;
+        Object.assign(chip.style, {
+          background: '#e9f5fb', color: '#1f3f5f', border: '2px solid #b5d9f3',
+          borderRadius: '14px', padding: '8px 14px', fontSize: '28px', fontWeight: '700', lineHeight: '1.4',
+          whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', maxWidth: '100%', boxSizing: 'border-box', minWidth: '0',
+        });
+        const border = data.imageHeader.chipBorders[index];
+        // 元フィルターの基準幅を保持し、生成画像でのみ枠を1px強調する。
+        const imageBorderWidth = border ? border.width + 1 : 2;
+        if (border?.kind === 'gradient') {
+          // 描画ライブラリでも枠が背景に隠れないよう、同じグラデーションを外側へ分ける。
+          const content = document.createElement('div');
+          content.textContent = text;
+          Object.assign(content.style, { background: '#e9f5fb', borderRadius: `${14 - imageBorderWidth}px`, padding: '8px 14px', minWidth: '0' });
+          chip.textContent = '';
+          chip.style.border = '0';
+          chip.style.padding = `${imageBorderWidth}px`;
+          chip.style.background = border.paint;
+          chip.appendChild(content);
+        } else if (border?.kind === 'solid') {
+          chip.style.border = `${imageBorderWidth}px solid ${border.paint}`;
+        }
+        chips.appendChild(chip);
+      });
+      if (chips.childElementCount) content.appendChild(chips);
+      header.replaceChildren(content, meta);
+      root.style.gridTemplateRows = `max-content auto ${spec.footerH}px`;
+    }
 
     // grid panel
     const panel = document.createElement('div');
@@ -248,10 +323,13 @@
   }
 
 
-function downloadCanvas(canvas, fileName){
+async function downloadCanvas(canvas, fileName, previewReferenceAspectRatio){
   // ✅ 共通モーダルが使えるならそれを使う（保存/共有UIつき）
   if (typeof window.showDeckImgPreviewModal === 'function') {
-    window.showDeckImgPreviewModal(canvas, fileName);
+    const blob = await new Promise((resolve, reject) => {
+      canvas.toBlob((result) => result ? resolve(result) : reject(new Error('PNG画像の生成に失敗しました')), 'image/png');
+    });
+    window.showDeckImgPreviewModal([{ blob, fileName, previewReferenceAspectRatio }]);
     return;
   }
 

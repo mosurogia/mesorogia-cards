@@ -21,7 +21,7 @@
     const LS_OWNED_MIGRATION_DECISION = 'ownedCardsAccountMigrationDecisionV1';
     const LS_SAVED_DECKS_MIGRATION_DECISION = 'savedDecksAccountMigrationDecisionV1';
     const CARD_GROUP_GENERATED_ID = 'generated';
-    const CARD_GROUP_DEFAULT_IDS = new Set(['fav', 'meta', CARD_GROUP_GENERATED_ID]);
+    const CARD_GROUP_DEFAULT_IDS = new Set(['fav', CARD_GROUP_GENERATED_ID]);
     const EMPTY_ERRORS = new Set(['unknown mode', 'not implemented', 'unsupported mode']);
     const STATUS_LOCAL_ONLY = '端末内保存';
     const STATUS_ACCOUNT_LINKED = 'アカウント連携中';
@@ -338,10 +338,13 @@
             outGroups[id] = {
                 id,
                 name: String(g.name || ''),
-                fixed: !!g.fixed,
+                fixed: id === 'meta' ? false : !!g.fixed,
                 cards: normalizeCardGroupCards_(g.cards),
             };
         });
+
+        // 削除済みメタは、古い形の同期データにグループが混在しても復元しない。
+        if (src.sys?.meta?.deleted || src.sys?.meta?.deletedAt) delete outGroups.meta;
 
         const orderSrc = Array.isArray(src.order) ? src.order : Object.keys(outGroups);
         const order = orderSrc
@@ -907,6 +910,14 @@
         const patch = (patchRaw && typeof patchRaw === 'object') ? patchRaw : {};
         const base = normalizeAppData_(baseRaw);
         const next = normalizeAppData_(Object.assign({}, base, patch));
+
+        // 同じアカウントの既存削除履歴を、古い端末の保存内容で取り消さない。
+        const deletedMeta = base.cardGroups?.sys?.meta;
+        if (deletedMeta?.deleted || deletedMeta?.deletedAt) {
+            next.cardGroups.sys.meta = Object.assign({}, next.cardGroups.sys.meta, deletedMeta, { deleted: true, touched: true });
+            delete next.cardGroups.groups.meta;
+            next.cardGroups.order = next.cardGroups.order.filter(id => id !== 'meta');
+        }
 
         if (patchHasOwned_(patch)) {
             const patchedOwned = normalizeOwnedMap_(patch.ownedCards || patch.ownedData || {});
@@ -2143,13 +2154,24 @@
         getStatus: () => Object.assign({}, syncStatus),
     };
 
+    // 保存処理を変えず、カードグループの実際の連携状態と未保存差分を公開する。
+    function getCardGroupsStatus_(groupSnapshot){
+        const linked = isLoggedIn_() && accountOwnedLinkEnabled;
+        const pending = linked && (!cachedAppData || !isSameCardGroups_(groupSnapshot || readLocalCardGroups_(), cachedAppData.cardGroups));
+        return Object.assign({}, syncStatus, {
+            linked,
+            pending,
+            confirmationPending: !!pendingCardGroupsSync || pendingCardGroupsProcessing,
+        });
+    }
+
     window.AccountCardGroupsSync = window.AccountCardGroupsSync || {
         sync: syncAppDataWithAccount,
         save: saveCardGroupsToAccount_,
         readLocal: readLocalCardGroups_,
         isReady: isOwnedInteractionReady_,
         isEditable: isCardGroupsEditable_,
-        getStatus: () => Object.assign({}, syncStatus),
+        getStatus: getCardGroupsStatus_,
     };
 
     window.AccountSavedDecksSync = window.AccountSavedDecksSync || {

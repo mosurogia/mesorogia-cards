@@ -3,7 +3,7 @@
  * - カードの並び替え共通処理
  *
  * 【役割】
- * - タイプ → コスト → パワー → cd の基準を1か所に集約
+ * - タイプ → コスト → パワー → 表示順 → cd の基準を1か所に集約
  * - 図鑑 / デッキメーカー / 投稿詳細 / 画像出力 で共通利用
  * - #grid の DOM 並び替え（window.sortCards）もここで管理
  *
@@ -45,8 +45,22 @@
 
   /**
    * カード1枚から比較キーを作る
-   * - 基準：タイプ → コスト → パワー → cd
+   * - 基準：タイプ → コスト → パワー → 表示順 → cd
    */
+  // 表示順はカード版ごとの値を使い、旧JSONや不正値はcd×10へ戻す。
+  function getCardDisplayOrder(card) {
+    const raw = card?.display_order;
+    const value = !['number', 'string'].includes(typeof raw) || String(raw).trim() === '' ? NaN : Number(raw);
+    if (Number.isSafeInteger(value) && value >= 0) return value;
+    const cd = Number(normCd5_(card?.cd || card?.id || ''));
+    return Number.isFinite(cd) ? cd * 10 : 0;
+  }
+
+  function compareCardDisplayOrder(a, b) {
+    return getCardDisplayOrder(a) - getCardDisplayOrder(b)
+      || normCd5_(a?.cd || a?.id || '').localeCompare(normCd5_(b?.cd || b?.id || ''), 'ja');
+  }
+
   function getCardSortKeyFromCard(card) {
     const cd = normCd5_(card?.cd || card?.id || '');
     return {
@@ -54,6 +68,7 @@
       cost: Number(card?.cost ?? 0) || 0,
       power: Number(card?.power ?? 0) || 0,
       cd,
+      display_order: getCardDisplayOrder(card),
     };
   }
 
@@ -65,7 +80,7 @@
       (a.type - b.type) ||
       (a.cost - b.cost) ||
       (a.power - b.power) ||
-      a.cd.localeCompare(b.cd, 'ja')
+      compareCardDisplayOrder(a, b)
     );
   }
 
@@ -247,7 +262,7 @@
     const rarity = rarityOrder[cardEl?.dataset?.rarity] ?? 99;
     const pack = getPackSortRank_(cardEl?.dataset?.pack);
 
-    return { type, cost, power, cd, cat, rarity, pack };
+    return { type, cost, power, cd, cat, rarity, pack, display_order: cardEl?.dataset?.displayOrder };
   }
 
   /**
@@ -261,9 +276,8 @@
     const sortValue = normalizeSortValue_(rawSortValue);
     const sortOrder = normalizeSortOrder_(rawSortValue, getSortOrder_());
 
-    const isList =
-      grid.classList.contains('is-list') ||
-      !!grid.querySelector(':scope > .list-row');
+    // 保存済みの詳細表示でも、行生成前はカード本体を並べ替える。
+    const isList = !!grid.querySelector(':scope > .list-row');
 
     const items = isList
       ? Array.from(grid.querySelectorAll(':scope > .list-row'))
@@ -283,22 +297,22 @@
 
       switch (sortValue) {
         case 'cost':
-          return (a.cost - b.cost) * dir || a.type - b.type || a.power - b.power || a.cd.localeCompare(b.cd, 'ja');
+          return (a.cost - b.cost) * dir || a.type - b.type || a.power - b.power || compareCardDisplayOrder(a, b);
 
         case 'power':
-          return (a.power - b.power) * dir || a.type - b.type || a.cost - b.cost || a.cd.localeCompare(b.cd, 'ja');
+          return (a.power - b.power) * dir || a.type - b.type || a.cost - b.cost || compareCardDisplayOrder(a, b);
 
         case 'category':
-          return (a.cat - b.cat) * dir || a.type - b.type || a.cost - b.cost || a.power - b.power || a.cd.localeCompare(b.cd, 'ja');
+          return (a.cat - b.cat) * dir || a.type - b.type || a.cost - b.cost || a.power - b.power || compareCardDisplayOrder(a, b);
 
         case 'rarity':
-          return (a.rarity - b.rarity) * dir || a.type - b.type || a.cost - b.cost || a.power - b.power || a.cd.localeCompare(b.cd, 'ja');
+          return (a.rarity - b.rarity) * dir || a.type - b.type || a.cost - b.cost || a.power - b.power || compareCardDisplayOrder(a, b);
 
         case 'pack':
-          return (a.pack - b.pack) * dir || a.type - b.type || a.cost - b.cost || a.power - b.power || a.cd.localeCompare(b.cd, 'ja');
+          return (a.pack - b.pack) * dir || a.type - b.type || a.cost - b.cost || a.power - b.power || compareCardDisplayOrder(a, b);
 
         default:
-          return (a.type - b.type || a.cost - b.cost || a.power - b.power || a.cd.localeCompare(b.cd, 'ja')) * dir;
+          return (a.type - b.type || a.cost - b.cost || a.power - b.power || compareCardDisplayOrder(a, b)) * dir;
       }
     });
 
@@ -337,6 +351,8 @@
   // 2) 公開API
   // =====================================================
 
+  window.getCardDisplayOrder = getCardDisplayOrder;
+  window.compareCardDisplayOrder = compareCardDisplayOrder;
   window.getTypeOrder = window.getTypeOrder || getTypeOrder;
   window.getCardSortKeyFromCard = window.getCardSortKeyFromCard || getCardSortKeyFromCard;
   window.compareCardKeys = window.compareCardKeys || compareCardKeys;

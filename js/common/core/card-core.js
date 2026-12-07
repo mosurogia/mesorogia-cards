@@ -218,6 +218,7 @@
 
       window.cardMap[cd5] = {
         cd: cd5,
+        display_order: window.getCardDisplayOrder?.(card) ?? card.display_order,
         name: card.name || '',
         race: card.race || '',
         type: card.type || '',
@@ -417,3 +418,18 @@
   // - splitPackName(pack_name) -> {en,jp}
   // - makePackSlug(en) -> slug
 })();
+
+// 所持率チェッカーとプロフィール画像で同じ種類数・枚数の計算を使う。
+window.calculateOwnedSummary = function(entries, getCount) {
+  let owned = 0, ownedTypes = 0, total = 0;
+  for (const entry of entries) {
+    const count = getCount(entry.cd) | 0;
+    owned += count;
+    if (count > 0) ownedTypes++;
+    total += entry.race === '旧神' ? 1 : 3;
+  }
+  const totalTypes = entries.length;
+  const percent = Math.round((total ? owned / total * 100 : 0) * 10) / 10;
+  const typePercent = Math.round((totalTypes ? ownedTypes / totalTypes * 100 : 0) * 10) / 10;
+  return { owned, ownedTypes, total, totalTypes, percent, typePercent, percentText: percent.toFixed(1), typePercentText: typePercent.toFixed(1) };
+};

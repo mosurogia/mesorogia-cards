@@ -101,6 +101,7 @@
         setData_(cardDiv, 'data-category', card.category ?? '');
         setData_(cardDiv, 'data-rarity', card.rarity ?? '');
         setData_(cardDiv, 'data-type', card.type ?? '');
+        setData_(cardDiv, 'data-display-order', card.display_order ?? '');
         setData_(cardDiv, 'data-cost', card.cost ?? '');
         setData_(cardDiv, 'data-power', card.power ?? '');
         setData_(cardDiv, 'data-pack', (card.packName ?? card.pack_name ?? ''));
