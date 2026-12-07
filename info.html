@@ -30,11 +30,11 @@
     <meta name="twitter:image" content="https://mosurogia.github.io/mesorogia-cards/img/homeOGP.png">
 
     <!-- ===== スタイル ===== -->
-    <link rel="stylesheet" href="css/common.css?v=2026-09-07-005">
+    <link rel="stylesheet" href="css/common.css?v=2026-12-08-profile-news-001">
     <link rel="stylesheet" href="css/common-page124.css?v=2026-09-07-002">
     <link rel="stylesheet" href="css/common-page234.css?v=2026-05-05-006">
     <link rel="stylesheet" href="css/page0.css?v=2026-09-07-003">
-    <link rel="stylesheet" href="css/page7.css?v=2026-09-07-003">
+    <link rel="stylesheet" href="css/page7.css?v=2026-12-08-profile-news-001">
     <!-- ===== 構造化データ ===== -->
     <script type="application/ld+json">
     {
@@ -96,13 +96,13 @@
             <button type="button" class="header-menu-button header-menu-button--new" aria-haspopup="true" aria-expanded="false"
                 aria-controls="header-explore-menu">
                 <span aria-hidden="true">≡</span>
-                <span class="sr-only">探索・情報メニュー（新着：用語集）</span>
+                <span class="sr-only">探索・情報メニュー（新着：プロフィール）</span>
             </button>
             <div class="header-menu-panel" id="header-explore-menu" role="menu" hidden>
                 <a role="menuitem" href="index.html"><span>ホーム</span></a>
                 <a class="header-menu-tier-link" role="menuitem" href="tier.html"><span>Tier表</span></a>
                 <a role="menuitem" href="glossary.html">
-                    <span>用語集</span><span class="header-menu-badge">NEW</span>
+                    <span>用語集</span>
                 </a>
                 <button type="button" role="menuitem" data-header-app-action="install">アプリで開く</button>
             </div>
@@ -117,10 +117,21 @@
             <a class="info-action-card__link" href="glossary.html">
                 <img class="info-action-card__icon" src="img/header_icon_6.webp" alt="">
                 <div>
-                    <h2 id="info-glossary-title" class="info-glossary-title">用語集 <span class="info-new-badge">NEW</span></h2>
+                    <h2 id="info-glossary-title" class="info-glossary-title">用語集</h2>
                     <p>正式公開！ゲームの用語やルールを検索し、解説を確認できます。</p>
                 </div>
                 <span class="info-action-card__arrow">開く ▶</span>
+            </a>
+        </section>
+
+        <section class="info-card info-action-card" aria-labelledby="info-profile-title">
+            <a class="info-action-card__link" href="profile-card.html">
+                <img class="info-action-card__icon" src="img/header_icon_7.webp" alt="">
+                <div>
+                    <h2 id="info-profile-title" class="info-profile-title">自己紹介カード <span class="info-new-badge">NEW</span></h2>
+                    <p>好きなカードやデッキを載せた自己紹介画像を作れます。</p>
+                </div>
+                <span class="info-action-card__arrow">作る ▶</span>
             </a>
         </section>
 
@@ -200,6 +211,8 @@
             <span class="footer-brand">モスロギア</span>
             <span class="footer-sep">・</span>
             <a class="footer-link" href="https://mythologiatheoracle.com/" target="_blank" rel="noopener noreferrer">公式サイト</a>
+            <span class="footer-sep">・</span>
+            <a class="footer-link" href="https://forms.gle/qXwEivHAkVBqmZVt7" target="_blank" rel="noopener noreferrer">機能改善フォーム</a>
         </div>
     </div>
 </footer>
@@ -231,7 +244,11 @@
                         <button class="btn primary" type="button" id="auth-signup-btn">新規登録</button>
                         <button class="btn primary" type="submit" id="auth-login-btn-submit">ログイン</button>
                     </div>
-                    <button type="button" class="auth-forgot-link" id="auth-forgot-password">パスワードを忘れた場合</button>
+                    <button type="button" class="auth-forgot-link" id="auth-forgot-password" aria-expanded="false" aria-controls="auth-forgot-guide">パスワードを忘れた場合</button>
+                    <div class="auth-forgot-guide" id="auth-forgot-guide" hidden>
+                        <p>ブラウザに保存されたパスワードをご確認ください。再設定について相談したい場合は、状況を添えて<a class="auth-forgot-contact" id="auth-forgot-contact" href="https://x.com/192837465aruneo" target="_blank" rel="noopener noreferrer">こちらにご連絡ください（Xへ）</a>。</p>
+                        <small class="auth-forgot-hint">パスワードそのものは送らないでください。</small>
+                    </div>
                     <p id="auth-inline-status" class="auth-inline-status" aria-live="polite" style="margin:0; font-size:.9rem;"></p>
                 </form>
                 <div id="auth-logged-in" class="auth-logged-in" style="display:none;">
@@ -250,18 +267,18 @@
 <iframe name="auth-login-save-frame" title="password-save-frame" style="display:none;"></iframe>
 
 <!-- ===== スクリプト ===== -->
-<script src="js/common/core/defs.js?v=2026-08-19-002"></script>
-<script src="js/common/account/auth-core.js?v=2026-08-19-002"></script>
-<script src="js/common/account/auth-ui.js?v=2026-05-05-006"></script>
-<script src="js/common/account/account.js?v=2026-05-31-001"></script>
-<script src="js/common/account/account-app-data-sync.js?v=2026-05-13-002"></script>
-<script src="js/common/pwa/cache-config.js?v=2026-09-07-005"></script>
+<script src="js/common/core/defs.js?v=2026-11-05-category-will-001"></script>
+<script src="js/common/account/auth-core.js?v=2026-10-26-name-rules-001"></script>
+<script src="js/common/account/auth-ui.js?v=2026-10-27-post-profile-001"></script>
+<script src="js/common/account/account.js?v=2026-10-27-profile-input-001"></script>
+<script src="js/common/account/account-app-data-sync.js?v=2026-10-26-meta-optional-001"></script>
+<script src="js/common/pwa/cache-config.js?v=2026-12-08-profile-entry-icon-001"></script>
 <script src="js/common/account/account-data-manager.js?v=2026-05-14-001"></script>
-<script src="js/common/ui/header-menu.js?v=2026-09-07-005"></script>
-<script src="js/common/account/header-auth.js?v=2026-05-28-002"></script>
+<script src="js/common/ui/header-menu.js?v=2026-12-08-profile-news-001"></script>
+<script src="js/common/account/header-auth.js?v=2026-10-11-001"></script>
 <script src="js/pages/home/home.js?v=2026-07-17-006"></script>
 <script src="js/pages/info/info-page.js?v=2026-05-30-001"></script>
-<script src="js/common/pwa/install-ui.js?v=2026-07-17-003"></script>
+<script src="js/common/pwa/install-ui.js?v=2026-12-08-profile-entry-icon-001"></script>
 <script src="js/common/pwa/register.js?v=2026-06-15-001"></script>
 </body>
 </html>

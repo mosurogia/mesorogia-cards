@@ -35,13 +35,13 @@
     <meta name="twitter:image" content="https://mosurogia.github.io/mesorogia-cards/img/cardOGP.png">
 
     <!-- ===== CSS ===== -->
-    <link rel="stylesheet" href="css/common.css?v=2026-09-07-005">
-    <link rel="stylesheet" href="css/common-page124.css?v=2026-09-07-002">
+    <link rel="stylesheet" href="css/common.css?v=2026-12-08-profile-news-001">
+    <link rel="stylesheet" href="css/common-page124.css?v=2026-10-31-k-pack-001">
     <link rel="stylesheet" href="css/common-page234.css?v=2026-05-05-006">
 
     <!-- 図鑑専用 -->
-    <link rel="stylesheet" href="css/page1.css?v=2026-06-15-001">
-    <link rel="stylesheet" href="css/page3.css?v=2026-09-07-002">
+    <link rel="stylesheet" href="css/page1.css?v=2026-11-20-group-toggle-width-001">
+    <link rel="stylesheet" href="css/page3.css?v=2026-10-31-k-pack-001">
 
     <!-- ===== 外部リソース（必要なら） ===== -->
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -134,7 +134,7 @@
             <button type="button" class="header-menu-button header-menu-button--new" aria-haspopup="true" aria-expanded="false"
                 aria-controls="header-explore-menu">
                 <span aria-hidden="true">≡</span>
-                <span class="sr-only">探索・情報メニュー（新着：用語集）</span>
+                <span class="sr-only">探索・情報メニュー（新着：プロフィール）</span>
             </button>
             <div class="header-menu-panel" id="header-explore-menu" role="menu" hidden>
                 <a role="menuitem" href="index.html">
@@ -144,7 +144,7 @@
                     <span>Tier表</span>
                 </a>
                 <a role="menuitem" href="glossary.html">
-                    <span>用語集</span><span class="header-menu-badge">NEW</span>
+                    <span>用語集</span>
                 </a>
                 <a role="menuitem" href="#" aria-disabled="true" data-header-disabled-link>
                     <span>ランダムデッキ</span>
@@ -166,13 +166,12 @@
     <img src="img/innocent_oldgod_pack.webp" alt="" loading="eager">
 </a>
 
-<a class="home-event-banner home-event-banner--kryptos" href="cards.html?pack=kryptos-of-the-abyss" aria-label="Kパックの対象カードをカード図鑑で見る" data-event-feature="kryptos-of-the-abyss-pack" hidden>
+<a class="home-event-banner home-event-banner--adjustment" href="cards.html?adjustment=2026-12-11" aria-label="12月11日実装の調整カードをカード図鑑で見る">
     <div class="home-event-banner__text">
-        <span>新カードパック</span>
-        <strong>Kryptos of the Abyss</strong>
-        <small><span>対象カードを見に行く👀</span><span>Kryptos of the Abyss を一発検索</span></small>
+        <span>12/11実装</span>
+        <strong>メソロギア超大型調整アップデート</strong>
+        <small>調整カードを見に行く👀</small>
     </div>
-    <img src="img/イベントカレンダー/メインパック第六弾追加.jpg" alt="" loading="eager">
 </a>
 
 <!-- タブバー -->
@@ -192,7 +191,7 @@
     <div class="page-wrapper">
 
         <!-- ===== サマリーパネル（カード一覧用）===== -->
-        <aside class="summary-panel" id="cards-summary-panel">
+        <aside class="summary-panel is-collapsed" id="cards-summary-panel">
             <!-- カードグループ -->
             <div class="summary-block" id="cards-groups-block">
                 <!-- ループ一覧をここに描画 -->
@@ -203,19 +202,24 @@
 
         <!-- ===== メイン（既存のカード一覧UIをここに丸ごと入れる）===== -->
         <button type="button" class="summary-panel-toggle" id="cards-summary-panel-toggle"
-            aria-controls="cards-summary-panel" aria-expanded="true" aria-label="グループを閉じる"
-            data-tooltip="グループを閉じる">
-            &#9664;
+            aria-controls="cards-summary-panel" aria-expanded="false" aria-label="カードグループを表示"
+            data-tooltip="カードグループを表示">
+            &#9654;
         </button>
 
         <div class="card-content">
             <!-- ====== カード一覧部分 ====== -->
             <!--バートップ-->
             <div class="top-bar">
+                <button type="button" class="cards-group-toggle" id="cards-group-toggle" aria-controls="cards-summary-panel" aria-expanded="false">📁 カードグループを表示</button>
                 <!-- 表示切替-->
-                <div class="view-toggle" id="viewToggle">
-                    <button type="button" class="view-btn is-active" data-view="grid">カード表示</button>
-                    <button type="button" class="view-btn" data-view="list">一覧表示</button>
+                <div class="view-toggle" id="viewToggle" role="group" aria-label="カードの表示形式">
+                    <button type="button" class="view-btn is-active" data-view="grid" aria-label="グリッド表示（画像のみ）" title="グリッド表示（画像のみ）" aria-pressed="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="6" height="8" rx="0.8"/><rect x="14" y="3" width="6" height="8" rx="0.8"/><rect x="4" y="14" width="6" height="8" rx="0.8"/><rect x="14" y="14" width="6" height="8" rx="0.8"/></svg>
+                    </button>
+                    <button type="button" class="view-btn" data-view="list" aria-label="詳細表示（画像と解説）" title="詳細表示（画像と解説）" aria-pressed="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="5" height="8" rx="0.8"/><rect x="10" y="3" width="12" height="8" rx="0.8"/><rect x="2" y="14" width="5" height="8" rx="0.8"/><rect x="10" y="14" width="12" height="8" rx="0.8"/></svg>
+                    </button>
                 </div>
                 <!--メニューバー-->
                 <div class="search-bar">
@@ -403,6 +407,8 @@
                 target="_blank" rel="noopener noreferrer">
                 💬 フィードバック
             </a>
+            <span class="footer-sep">・</span>
+            <a class="footer-link" href="https://forms.gle/qXwEivHAkVBqmZVt7" target="_blank" rel="noopener noreferrer">機能改善フォーム</a>
         </div>
         <details class="footer-details">
             <summary class="footer-more">このサイトについて</summary>
@@ -459,9 +465,11 @@
                         <button class="btn primary" type="submit" id="auth-login-btn-submit">ログイン</button>
                     </div>
 
-                    <button type="button" class="auth-forgot-link" id="auth-forgot-password">
-                        パスワードを忘れた場合
-                    </button>
+                    <button type="button" class="auth-forgot-link" id="auth-forgot-password" aria-expanded="false" aria-controls="auth-forgot-guide">パスワードを忘れた場合</button>
+                    <div class="auth-forgot-guide" id="auth-forgot-guide" hidden>
+                        <p>ブラウザに保存されたパスワードをご確認ください。再設定について相談したい場合は、状況を添えて<a class="auth-forgot-contact" id="auth-forgot-contact" href="https://x.com/192837465aruneo" target="_blank" rel="noopener noreferrer">こちらにご連絡ください（Xへ）</a>。</p>
+                        <small class="auth-forgot-hint">パスワードそのものは送らないでください。</small>
+                    </div>
 
                     <p id="auth-inline-status" class="auth-inline-status" aria-live="polite" style="margin:0; font-size:.9rem;">
                     </p>
@@ -493,50 +501,50 @@
 
 <!-- ====== JavaScript ====== -->
 <!-- 共通処理 -->
-<script src="js/common/core/defs.js?v=2026-09-09-009"></script>
-<script src="js/common/core/event-features.js?v=2026-09-07-001"></script>
-<script src="js/common/core/card-core.js?v=2026-05-05-006"></script>
-<script src="js/common/core/app-helpers.js?v=2026-09-24-001"></script>
-<script src="js/common/core/card-sort.js?v=2026-07-17-005"></script>
+<script src="js/common/core/defs.js?v=2026-11-05-category-will-001"></script>
+<script src="js/common/core/event-features.js?v=2026-10-31-k-pack-001"></script>
+<script src="js/common/core/card-core.js?v=2026-11-19-group-management-013"></script>
+<script src="js/common/core/app-helpers.js?v=2026-10-25-004"></script>
+<script src="js/common/core/card-sort.js?v=2026-11-19-group-management-013"></script>
 
 <!-- アカウント関係 -->
-<script src="js/common/account/auth-core.js?v=2026-08-19-002"></script>
-<script src="js/common/account/auth-ui.js?v=2026-05-05-006"></script>
-<script src="js/common/account/account.js?v=2026-05-31-001"></script>
-<script src="js/common/account/account-app-data-sync.js?v=2026-05-13-002"></script>
-<script src="js/common/pwa/cache-config.js?v=2026-09-07-005"></script>
+<script src="js/common/account/auth-core.js?v=2026-10-26-name-rules-001"></script>
+<script src="js/common/account/auth-ui.js?v=2026-10-27-post-profile-001"></script>
+<script src="js/common/account/account.js?v=2026-10-27-profile-input-001"></script>
+<script src="js/common/account/account-app-data-sync.js?v=2026-10-26-meta-optional-001"></script>
+<script src="js/common/pwa/cache-config.js?v=2026-12-08-profile-entry-icon-001"></script>
 <script src="js/common/pwa/offline-cards.js?v=2026-05-06-003"></script>
-<script src="js/common/account/account-data-manager.js?v=2026-05-14-001"></script>
+<script src="js/common/account/account-data-manager.js?v=2026-10-25-001"></script>
 <script src="js/common/account/account-match-results.js?v=2026-05-05-006"></script>
-<script src="js/common/ui/header-menu.js?v=2026-09-07-005"></script>
-<script src="js/common/account/header-auth.js?v=2026-05-28-002"></script>
+<script src="js/common/ui/header-menu.js?v=2026-12-08-profile-news-001"></script>
+<script src="js/common/account/header-auth.js?v=2026-10-11-001"></script>
 <script src="js/common/ui/floating-button.js?v=2026-06-14-001"></script>
 
 <script src="js/common/storage/owned.js?v=2026-05-05-006"></script>
-<script src="js/common/card/summary.js?v=2026-05-05-006"></script>
+<script src="js/common/card/summary.js?v=2026-11-19-group-management-013"></script>
 
 <!-- UI -->
 <script src="js/common/ui/tabs.js?v=2026-05-05-006"></script>
 
 <!-- カード共通 -->
-<script src="js/common/card/cardGrid.js?v=2026-07-17-001"></script>
-<script src="js/common/card/card-detail.js?v=2026-06-22-003"></script>
+<script src="js/common/card/cardGrid.js?v=2026-11-19-group-management-013"></script>
+<script src="js/common/card/card-detail.js?v=2026-10-26-001"></script>
 <script src="js/common/card/card-image-viewer.js?v=2026-05-05-006"></script>
 
 <script src="js/common/filter/keyword-filter.js?v=2026-05-05-006"></script>
 <script src="js/common/filter/chip-bar.js?v=2026-05-05-006"></script>
-<script src="js/common/card/cardFilter.js?v=2026-09-07-001"></script>
+<script src="js/common/card/cardFilter.js?v=2026-12-08-adjustment-001"></script>
 
 
 <!--グループ-->
-<script src="js/common/storage/card-groups.js?v=2026-06-22-001"></script>
+<script src="js/common/storage/card-groups.js?v=2026-11-19-management-001"></script>
 
 <!-- 画像生成 -->
-<script src="js/common/card/group-image-export.js?v=2026-09-19-001"></script>
+<script src="js/common/card/group-image-export.js?v=2026-10-25-006"></script>
 
 <!-- 図鑑ページ専用 -->
-<script src="js/pages/cards/cards-page-loader.js?v=2026-09-19-001"></script>
-<script src="js/common/pwa/install-ui.js?v=2026-07-17-003"></script>
+<script src="js/pages/cards/cards-page-loader.js?v=2026-12-07-cards-release-001"></script>
+<script src="js/common/pwa/install-ui.js?v=2026-12-08-profile-entry-icon-001"></script>
 <script src="js/common/pwa/register.js?v=2026-06-15-001"></script>
 
 </body>

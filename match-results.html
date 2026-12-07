@@ -31,7 +31,7 @@
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
     <!-- ===== CSS ===== -->
-    <link rel="stylesheet" href="css/common.css?v=2026-09-07-005">
+    <link rel="stylesheet" href="css/common.css?v=2026-12-08-profile-news-001">
     <link rel="stylesheet" href="css/common-page124.css?v=2026-09-07-002">
     <link rel="stylesheet" href="css/common-page24.css?v=2026-05-05-006">
     <link rel="stylesheet" href="css/page5.css?v=2026-07-12-016">
@@ -120,7 +120,7 @@
             <button type="button" class="header-menu-button header-menu-button--new" aria-haspopup="true" aria-expanded="false"
                 aria-controls="header-explore-menu">
                 <span aria-hidden="true">≡</span>
-                <span class="sr-only">探索・情報メニュー（新着：用語集）</span>
+                <span class="sr-only">探索・情報メニュー（新着：プロフィール）</span>
             </button>
             <div class="header-menu-panel" id="header-explore-menu" role="menu" hidden>
                 <a role="menuitem" href="index.html">
@@ -130,7 +130,7 @@
                     <span>Tier表</span>
                 </a>
                 <a role="menuitem" href="glossary.html">
-                    <span>用語集</span><span class="header-menu-badge">NEW</span>
+                    <span>用語集</span>
                 </a>
                 <a role="menuitem" href="#" aria-disabled="true" data-header-disabled-link>
                     <span>ランダムデッキ</span>
@@ -417,6 +417,18 @@
     </div>
 </main>
 
+<footer class="site-footer" role="contentinfo">
+    <div class="footer-mini">
+        <div class="footer-mini-left">
+            <span class="footer-brand">モスロギア</span>
+            <span class="footer-sep">・</span>
+            <a class="footer-link" href="https://mythologiatheoracle.com/" target="_blank" rel="noopener noreferrer">公式サイト</a>
+            <span class="footer-sep">・</span>
+            <a class="footer-link" href="https://forms.gle/qXwEivHAkVBqmZVt7" target="_blank" rel="noopener noreferrer">機能改善フォーム</a>
+        </div>
+    </div>
+</footer>
+
 <!-- ▼ ログイン / 新規登録 モーダル -->
 <div class="account-modal" id="authLoginModal" style="display:none;">
     <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="authLoginModalTitle">
@@ -451,9 +463,11 @@
                         <button class="btn primary" type="submit" id="auth-login-btn-submit">ログイン</button>
                     </div>
 
-                    <button type="button" class="auth-forgot-link" id="auth-forgot-password">
-                        パスワードを忘れた場合
-                    </button>
+                    <button type="button" class="auth-forgot-link" id="auth-forgot-password" aria-expanded="false" aria-controls="auth-forgot-guide">パスワードを忘れた場合</button>
+                    <div class="auth-forgot-guide" id="auth-forgot-guide" hidden>
+                        <p>ブラウザに保存されたパスワードをご確認ください。再設定について相談したい場合は、状況を添えて<a class="auth-forgot-contact" id="auth-forgot-contact" href="https://x.com/192837465aruneo" target="_blank" rel="noopener noreferrer">こちらにご連絡ください（Xへ）</a>。</p>
+                        <small class="auth-forgot-hint">パスワードそのものは送らないでください。</small>
+                    </div>
 
                     <p id="auth-inline-status" class="auth-inline-status" aria-live="polite" style="margin:.5rem 0 0; font-size:.9rem;"></p>
                 </form>
@@ -477,24 +491,24 @@
 <iframe name="auth-login-save-frame" title="password-save-frame" style="display:none;"></iframe>
 
 <!-- スクリプト群 -->
-<script src="js/common/core/defs.js?v=2026-09-09-009"></script>
-<script src="js/common/core/card-core.js?v=2026-06-03-001"></script>
-<script src="js/common/core/app-helpers.js?v=2026-09-24-001"></script>
-<script src="js/common/core/card-sort.js?v=2026-05-05-008"></script>
+<script src="js/common/core/defs.js?v=2026-11-05-category-will-001"></script>
+<script src="js/common/core/card-core.js?v=2026-11-01-row-display-order-001"></script>
+<script src="js/common/core/app-helpers.js?v=2026-10-25-004"></script>
+<script src="js/common/core/card-sort.js?v=2026-11-01-row-display-order-001"></script>
 <script src="js/common/storage/deck-saved-store.js?v=2026-05-05-006"></script>
-<script src="js/common/account/auth-core.js?v=2026-08-19-002"></script>
-<script src="js/common/account/auth-ui.js?v=2026-05-05-006"></script>
-<script src="js/common/account/account.js?v=2026-05-31-001"></script>
-<script src="js/common/account/account-app-data-sync.js?v=2026-05-05-006"></script>
-<script src="js/common/pwa/cache-config.js?v=2026-09-07-005"></script>
+<script src="js/common/account/auth-core.js?v=2026-10-26-name-rules-001"></script>
+<script src="js/common/account/auth-ui.js?v=2026-10-27-post-profile-001"></script>
+<script src="js/common/account/account.js?v=2026-10-27-profile-input-001"></script>
+<script src="js/common/account/account-app-data-sync.js?v=2026-10-26-meta-optional-001"></script>
+<script src="js/common/pwa/cache-config.js?v=2026-12-08-profile-entry-icon-001"></script>
 <script src="js/common/pwa/offline-cards.js?v=2026-05-06-003"></script>
 <script src="js/common/account/account-data-manager.js?v=2026-05-14-001"></script>
 <script src="js/common/account/account-match-results.js?v=2026-07-12-008"></script>
 <script src="js/common/deck/image-export.js?v=2026-07-10-001"></script>
-<script src="js/common/ui/header-menu.js?v=2026-09-07-005"></script>
-<script src="js/common/account/header-auth.js?v=2026-05-28-002"></script>
+<script src="js/common/ui/header-menu.js?v=2026-12-08-profile-news-001"></script>
+<script src="js/common/account/header-auth.js?v=2026-10-11-001"></script>
 <script src="js/pages/match-results/match-results.js?v=2026-07-12-016"></script>
-<script src="js/common/pwa/install-ui.js?v=2026-07-17-003"></script>
+<script src="js/common/pwa/install-ui.js?v=2026-12-08-profile-entry-icon-001"></script>
 <script src="js/common/pwa/register.js?v=2026-06-15-001"></script>
 </body>
 </html>
