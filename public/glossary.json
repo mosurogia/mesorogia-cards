@@ -1,6 +1,6 @@
 {
-  "version": "2026-10-02-151734Z",
-  "generatedAt": "2026-10-02T15:17:34Z",
+  "version": "2026-12-07-192522Z",
+  "generatedAt": "2026-12-07T19:25:22Z",
   "sections": [
     {
       "id": "basic-rules",
@@ -1670,11 +1670,10 @@
     },
     {
       "id": "random-hand-destruction",
-      "term": "ランデス",
-      "reading": "らんです",
+      "term": "ランハン",
+      "reading": "らんはん",
       "aliases": [
         "ランダムハンデス",
-        "古魔女・ヤガー",
         "ピーピングハンデス"
       ],
       "sectionId": "deck-strategy",
@@ -1682,7 +1681,7 @@
         "ability"
       ],
       "description": "「ランダムハンデス」の略称で、相手の手札などをランダムに破壊することです。",
-      "note": "主に「古魔女・ヤガー」で使われますが、あのおばあちゃんはピーピングハンデス（選択破壊）ではないかと疑われることもあります。",
+      "note": "選択破壊はピーピングハンデスといいます。\n似たような言葉として「ランデス」というのもありますが、それは別のゲーム由来の言葉です。",
       "relatedIds": [
         "hand-destruction"
       ],
@@ -2144,7 +2143,7 @@
         {
           "id": "turn-sequence-10",
           "type": "heading",
-          "heading": "5. 戦場チャージャーのマナ獲得",
+          "heading": "5. マナ獲得・攻撃処理",
           "text": "",
           "image": "",
           "imageAlt": "",
@@ -2154,33 +2153,15 @@
           "id": "turn-sequence-11",
           "type": "text",
           "heading": "",
-          "text": "戦場にいるチャージャーによるマナ獲得を同時に処理します。",
+          "text": "戦場にいる、チャージャーによるマナ獲得とアタッカーとブロッカーとの攻撃判定を行います。",
           "image": "",
           "imageAlt": "",
           "sortOrder": 120
         },
         {
-          "id": "turn-sequence-12",
-          "type": "heading",
-          "heading": "6. 攻撃処理",
-          "text": "",
-          "image": "",
-          "imageAlt": "",
-          "sortOrder": 130
-        },
-        {
-          "id": "turn-sequence-13",
-          "type": "text",
-          "heading": "",
-          "text": "アタッカーの攻撃判定を行います。",
-          "image": "",
-          "imageAlt": "",
-          "sortOrder": 140
-        },
-        {
           "id": "turn-sequence-14",
           "type": "heading",
-          "heading": "7. 攻撃処理後の効果発動",
+          "heading": "6. 攻撃処理後の効果発動",
           "text": "",
           "image": "",
           "imageAlt": "",
@@ -2198,7 +2179,7 @@
         {
           "id": "turn-sequence-16",
           "type": "heading",
-          "heading": "8. ターン終了時の手札発動効果",
+          "heading": "7. ターン終了時の手札発動効果",
           "text": "",
           "image": "",
           "imageAlt": "",
@@ -2216,7 +2197,7 @@
         {
           "id": "turn-sequence-18",
           "type": "heading",
-          "heading": "9. 状態異常の処理",
+          "heading": "8. 状態異常の処理",
           "text": "",
           "image": "",
           "imageAlt": "",

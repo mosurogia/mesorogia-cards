@@ -163,7 +163,8 @@ body.is-pwa-standalone .info-app-glossary-card {
     display: flex;
 }
 
-.info-glossary-title {
+.info-glossary-title,
+.info-profile-title {
     display: flex;
     align-items: center;
     gap: 7px;

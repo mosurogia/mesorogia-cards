@@ -6,12 +6,16 @@
     --profile-card-account-end: #f97316;
     --profile-card-ink: #1f2937;
     --profile-card-muted: #64748b;
-    --profile-card-border: rgba(15, 23, 42, .12);
-    --profile-card-surface: rgba(255, 255, 255, .95);
+    --profile-card-border: #d1d5db;
+    --profile-editor-background: #f5f5f5;
+    --profile-editor-soft-background: #f3f4f6;
+    --profile-editor-accent: #6a5acd;
+    --profile-editor-field-border: #b8c2cc;
+    --profile-card-surface: #fff;
     min-height: calc(100vh - 3.5rem);
     padding: 16px clamp(10px, 1.5vw, 20px) 28px;
     color: var(--profile-card-ink);
-    background: linear-gradient(180deg, rgba(79, 70, 229, .06), rgba(245, 245, 245, 0) 260px), #f5f5f5;
+    background: var(--profile-editor-background);
 }
 
 .profile-card-builder {
@@ -19,7 +23,7 @@
     margin: 0;
 }
 
-.profile-card-page__heading { margin: 0 0 14px; padding-bottom: 13px; border-bottom: 1px solid rgba(15, 23, 42, .09); }
+.profile-card-page__heading { margin: 0 0 16px; padding-bottom: 14px; border-bottom: 2px solid var(--profile-editor-accent); }
 .profile-card-basic-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
 .profile-card-basic-heading #profile-card-basic-title { margin: 0; }
 .profile-card-auth-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
@@ -35,18 +39,20 @@
 .profile-card-page__heading p { margin: 6px 0 0; color: var(--profile-card-muted); font-size: .88rem; line-height: 1.5; }
 
 .profile-card-builder { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
-.profile-card-editor, .profile-card-preview-area { padding: 16px; border: 1px solid var(--profile-card-border); border-radius: 14px; background: var(--profile-card-surface); box-shadow: 0 12px 28px rgba(15, 23, 42, .08); }
-.profile-card-editor__section + .profile-card-editor__section { margin-top: 16px; padding-top: 15px; border-top: 1px solid rgba(15, 23, 42, .09); }
-.profile-card-editor__section h2 { margin: 0 0 9px; font-size: 1.05rem; }
+.profile-card-editor, .profile-card-preview-area { padding: 16px; border: 1px solid var(--profile-card-border); border-radius: 10px; background: var(--profile-card-surface); box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
+.profile-card-editor__section + .profile-card-editor__section { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--profile-card-border); }
+.profile-card-editor__section h2 { margin: 0 0 10px; padding-left: 9px; border-left: 3px solid var(--profile-editor-accent); color: var(--profile-card-ink); font-size: 1.05rem; line-height: 1.4; }
 .profile-card-media-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 260px); align-items: start; }
 .profile-card-media-panel { min-width: 0; }
 .profile-card-media-panel h2 { margin: 0 0 9px; font-size: 1.05rem; }
 .profile-card-media-card-preview-button { display: block; width: min(150px, 100%); margin: 5px auto; padding: 0; border: 0; border-radius: 9px; background: transparent; cursor: pointer; }
 .profile-card-media-card-preview { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 3px solid #f1dbad; border-radius: 9px; background: #5b3740; box-shadow: 0 7px 14px rgba(45, 26, 29, .2); }
 .profile-card-media-card-preview-button:focus-visible { outline: 3px solid rgba(37, 99, 235, .35); outline-offset: 3px; }
+.profile-card-field-heading { margin: 9px 0 5px; font-size: .9rem; font-weight: 700; color: inherit; }
 .profile-card-field { display: grid; gap: 5px; margin-top: 9px; font-size: .9rem; font-weight: 700; }
-.profile-card-field input, .profile-card-field select, .profile-card-field textarea { width: 100%; box-sizing: border-box; min-height: 42px; padding: 9px 11px; border: 1px solid rgba(15, 23, 42, .2); border-radius: 8px; background: #fff; color: #1f2937; font: inherit; font-weight: 400; }
+.profile-card-field input, .profile-card-field select, .profile-card-field textarea { width: 100%; box-sizing: border-box; min-height: 42px; padding: 9px 11px; border: 1px solid var(--profile-editor-field-border); border-radius: 8px; background: var(--profile-card-surface); color: var(--profile-card-ink); font: inherit; font-weight: 400; }
 .profile-card-field textarea { min-height: 104px; resize: vertical; line-height: 1.6; }
+#profile-history { min-height: 90px; }
 .profile-card-field input:focus-visible, .profile-card-field select:focus-visible, .profile-card-field textarea:focus-visible, .profile-card-tag-grid label:focus-within { outline: 3px solid rgba(37, 99, 235, .35); outline-offset: 2px; }
 .profile-card-inline-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .profile-card-inline-fields .profile-card-field { min-width: 0; }
@@ -68,14 +74,14 @@
 .profile-card-period-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 7px; margin-top: 5px; }
 .profile-card-period-option { position: relative; display: grid; min-width: 0; cursor: pointer; }
 .profile-card-period-option input { position: absolute; opacity: 0; pointer-events: none; }
-.profile-card-period-option span { display: grid; place-items: center; min-height: 38px; padding: 5px 7px; border: 1px solid rgba(79, 70, 229, .25); border-radius: 9px; background: #f8f8ff; color: #334155; font-size: .78rem; font-weight: 700; text-align: center; white-space: nowrap; }
-.profile-card-period-option input:checked + span { border-color: #4f46e5; background: rgba(79, 70, 229, .14); color: #3730a3; box-shadow: inset 0 0 0 2px #4f46e5; }
+.profile-card-period-option span { display: grid; place-items: center; min-height: 38px; padding: 5px 7px; border: 1px solid #b5d9f3; border-radius: 8px; background: #e9f5fb; color: #1f3f5f; font-size: .78rem; font-weight: 700; text-align: center; white-space: nowrap; }
+.profile-card-period-option input:checked + span { border-color: #4f91c5; background: #d4ecfa; color: #1f3f5f; box-shadow: inset 0 0 0 1px #4f91c5; }
 .profile-card-period-option input:focus-visible + span { outline: 3px solid rgba(37, 99, 235, .35); outline-offset: 2px; }
-.profile-card-category-button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid rgba(15, 23, 42, .2); border-radius: 8px; background: #fff; color: #1f2937; font: inherit; font-weight: 400; text-align: left; cursor: pointer; }
+.profile-card-category-button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid var(--profile-editor-field-border); border-radius: 8px; background: var(--profile-card-surface); color: var(--profile-card-ink); font: inherit; font-weight: 400; text-align: left; cursor: pointer; }
 .profile-card-category-button > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .profile-card-category-button > span:last-child { flex: 0 0 auto; color: #4f46e5; font-size: .8rem; font-weight: 700; }
 .profile-card-category-button:focus-visible { outline: 3px solid rgba(37, 99, 235, .35); outline-offset: 2px; }
-.profile-card-card-button { display: flex; align-items: center; justify-content: space-between;  width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid rgba(15, 23, 42, .2); border-radius: 8px; background: #fff; color: #1f2937; font: inherit; font-weight: 400; text-align: left; cursor: pointer; }
+.profile-card-card-button { display: flex; align-items: center; justify-content: space-between;  width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid var(--profile-editor-field-border); border-radius: 8px; background: var(--profile-card-surface); color: var(--profile-card-ink); font: inherit; font-weight: 400; text-align: left; cursor: pointer; }
 .profile-card-card-button > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .profile-card-card-button > span:last-child { flex: 0 0 auto; color: #4f46e5; font-size: .8rem; font-weight: 700; }
 .profile-card-card-button:focus-visible { outline: 3px solid rgba(37, 99, 235, .35); outline-offset: 2px; }
@@ -144,7 +150,7 @@
 .profile-avatar-help { margin-top: 0; line-height: 1.4; }
 .profile-card-character-count { margin: 6px 0 0; color: var(--profile-card-muted); font-size: .8rem; text-align: right; }
 .profile-card-tag-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.profile-card-tag-grid label { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 8px; border: 1px solid rgba(15, 23, 42, .12); border-radius: 8px; background: #fff; font-size: .84rem; cursor: pointer; }
+.profile-card-tag-grid label { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 8px; border: 1px solid var(--profile-card-border); border-radius: 8px; background: var(--profile-card-surface); font-size: .84rem; cursor: pointer; }
 .profile-card-tag-grid input { accent-color: #4f46e5; }
 .profile-card-editor__actions { display: grid; gap: 8px; margin-top: 18px; }
 .profile-card-editor__actions .btn { min-height: 44px; }
@@ -153,22 +159,25 @@
 /* デッキ投稿エラーと同じ上部固定・赤背景・閉じる操作の通知 */
 .profile-card-error { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 99999; width: min(92vw, 520px); max-height: calc(100dvh - 28px); box-sizing: border-box; overflow-y: auto; padding: 10px 12px; border-radius: 12px; background: #b42318; color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
 .profile-card-error p { margin: 0 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
-.profile-card-error button { display: block; margin-left: auto; background: #fff; color: #333; }
+.profile-card-error button { display: block; min-height: 28px; margin-left: auto; padding: 4px 10px; border: none; border-radius: 6px; background: #fff; color: #333; cursor: pointer; font: inherit; font-size: .75rem; font-weight: 700; }
 .profile-card-error button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 .profile-card-preview-area { position: static; display: grid; gap: 8px; min-width: 0; }
-.profile-card-preview-wrap { position: relative; display: grid; place-items: center; overflow: hidden; box-sizing: border-box; padding: 8px; border-radius: 10px; background: #e8ecf3; }
+.profile-card-preview-wrap { position: relative; display: grid; place-items: center; overflow: hidden; box-sizing: border-box; padding: 8px; border-radius: 8px; background: var(--profile-editor-soft-background); }
 .profile-card-preview-stage { width: min(var(--profile-preview-width, 500px), 100%); overflow: hidden; }
-.profile-card-canvas { --profile-card-accent: #a3473d; --profile-card-accent-strong: #81342e; position: relative; overflow: hidden; width: 500px; height: 625px; box-sizing: border-box; padding: 19px; display: flex; flex-direction: column; color: #202830; background: #f2eee4; border: 1px solid #29333b; border-radius: 14px; box-shadow: 0 14px 30px rgba(20, 28, 38, .22); transform: scale(var(--profile-card-preview-scale, 1)); transform-origin: top left; }
-.profile-card-canvas::before { content: ""; position: absolute; width: 250px; height: 250px; right: -125px; top: 190px; border: 26px solid color-mix(in srgb, var(--profile-card-accent) 16%, transparent); border-radius: 50%; box-shadow: 0 0 0 21px color-mix(in srgb, var(--profile-card-accent) 7%, transparent); pointer-events: none; }
-.profile-card-canvas[data-race="アンドロイド"] { --profile-card-accent: #2d7f87; --profile-card-accent-strong: #23636a; }
-.profile-card-canvas[data-race="エレメンタル"] { --profile-card-accent: #4b8465; --profile-card-accent-strong: #37644d; }
-.profile-card-canvas[data-race="ルミナス"] { --profile-card-accent: #a47c2f; --profile-card-accent-strong: #7c5e20; }
-.profile-card-canvas[data-race="シェイド"] { --profile-card-accent: #735789; --profile-card-accent-strong: #573f6a; }
+/* 種族未設定は中立色とし、背景と外枠を種族色、情報欄を共通の白系にする。 */
+.profile-card-canvas { --profile-card-accent: #697581; --profile-card-accent-strong: #46515d; --profile-card-canvas-background: #f1f3f5; --profile-card-panel-background: #fffefa; --profile-card-frame: #7a838d; position: relative; overflow: hidden; width: 500px; height: 625px; box-sizing: border-box; padding: 19px; display: flex; flex-direction: column; color: #202830; background: var(--profile-card-canvas-background); border: 1px solid var(--profile-card-frame); border-radius: 14px; box-shadow: 0 14px 30px rgba(20, 28, 38, .22); transform: scale(var(--profile-card-preview-scale, 1)); transform-origin: top left; }
+/* 中央の丸が右端から半分はみ出すように、大きなエンブレムを情報欄の背後へ置く。 */
+.profile-card-canvas > .profile-card-canvas__emblem { z-index: 0; object-fit: contain; position: absolute; width: 680px; height: 680px; right: -340px; top: 8px; opacity: .2; pointer-events: none; }
+.profile-card-canvas[data-race="ドラゴン"] { --profile-card-accent: #a3473d; --profile-card-accent-strong: #81342e; --profile-card-canvas-background: #f5e9e6; --profile-card-frame: #8b665e; }
+.profile-card-canvas[data-race="アンドロイド"] { --profile-card-accent: #2d7f87; --profile-card-accent-strong: #23636a; --profile-card-canvas-background: #e5f1f2; --profile-card-frame: #5d7d81; }
+.profile-card-canvas[data-race="エレメンタル"] { --profile-card-accent: #4b8465; --profile-card-accent-strong: #37644d; --profile-card-canvas-background: #e9f1e9; --profile-card-frame: #697e6c; }
+.profile-card-canvas[data-race="ルミナス"] { --profile-card-accent: #a47c2f; --profile-card-accent-strong: #7c5e20; --profile-card-canvas-background: #f5efdf; --profile-card-frame: #8b7b52; }
+.profile-card-canvas[data-race="シェイド"] { --profile-card-accent: #735789; --profile-card-accent-strong: #573f6a; --profile-card-canvas-background: #eee8f3; --profile-card-frame: #7c6989; }
 .profile-card-canvas > * { flex-shrink: 0; position: relative; z-index: 1; }
 .profile-card-canvas__brand { color: var(--profile-card-accent-strong); font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
 .profile-card-canvas__identity { display: grid; grid-template-columns: 72px 1fr; gap: 11px; align-items: center; margin-top: 8px; }
-.profile-card-canvas__avatar { width: 72px; aspect-ratio: 1; overflow: hidden; border: 4px solid #d8c89f; border-radius: 50%; background: #fffdf7; box-shadow: 0 6px 14px rgba(31, 42, 55, .25); }
+.profile-card-canvas__avatar { width: 72px; aspect-ratio: 1; overflow: hidden; border: 4px solid #d8c89f; border-radius: 50%; background: var(--profile-card-panel-background); box-shadow: 0 6px 14px rgba(31, 42, 55, .25); }
 .profile-card-canvas__avatar img { width: 100%; height: 100%; display: block; object-fit: contain; }
 .profile-card-canvas__identity h3 { margin: 0; font-size: 1.65rem; line-height: 1.15; overflow-wrap: anywhere; }
 .profile-card-canvas__identity-name-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
@@ -177,15 +186,28 @@
 .profile-card-canvas__identity-name-row .profile-card-canvas__x-account { flex: 0 0 auto; max-width: 45%; margin: 0; overflow-wrap: anywhere; color: var(--profile-card-accent-strong); font-size: .74rem; text-align: right; }
 /* タグがない場合も、現行の2段分（30px×2＋間隔5px）を確保する。 */
 .profile-card-canvas__tags { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-start; gap: 5px; height: 65px; margin-top: 2px; }
-.profile-card-canvas__tag { padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--profile-card-accent) 38%, #fffdf7); border-radius: 999px; background: color-mix(in srgb, var(--profile-card-accent) 12%, #fffdf7); color: var(--profile-card-accent-strong); font-size: .75rem; font-weight: 700; }
-.profile-card-canvas__body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(120px, 42%) 1fr; gap: 13px; align-items: center; margin: 10px 0 9px; }
-.profile-card-canvas__favorite-card { width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border: 0; border-radius: 10px; background: #172029; box-shadow: 0 9px 18px rgba(25, 31, 35, .3); }
+.profile-card-canvas__tag { padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--profile-card-accent) 38%, var(--profile-card-panel-background)); border-radius: 999px; background: color-mix(in srgb, var(--profile-card-accent) 12%, var(--profile-card-panel-background)); color: var(--profile-card-accent-strong); font-size: .75rem; font-weight: 700; }
+.profile-card-canvas__body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(120px, 42%) 1fr; grid-template-rows: minmax(0, 1fr); gap: 13px; align-items: center; margin: 10px 0 9px; }
+.profile-card-canvas__favorite-card { width: auto; height: 100%; max-width: 100%; max-height: 100%; aspect-ratio: 3 / 4; justify-self: center; overflow: hidden; border: 0; border-radius: 10px; background: #172029; box-shadow: 0 9px 18px rgba(25, 31, 35, .3); }
 .profile-card-canvas__favorite-card img { width: 100%; height: 100%; display: block; object-fit: cover; }
-.profile-card-canvas__facts { display: grid; gap: 9px; padding: 12px; border-left: 3px solid var(--profile-card-accent); border-radius: 8px; background: #fffdf7; box-shadow: 0 4px 12px rgba(37, 43, 47, .09); }
-.profile-card-canvas__facts p { margin: 0; line-height: 1.4; }
+/* 情報欄の外枠を推しカードと同じ行高へ揃え、padding分ではみ出させない。 */
+/* 情報欄は共通の白系に揃え、画像化で塗りつぶしになる内側の影を使わない。 */
+.profile-card-canvas__facts,
+.profile-card-canvas__activity,
+.profile-card-canvas__achievements,
+.profile-card-canvas__comment {
+    border-radius: 6px;
+    background: var(--profile-card-panel-background);
+    box-shadow: none;
+}
+.profile-card-canvas__facts { display: grid; height: 100%; min-height: 0; box-sizing: border-box; align-content: space-between; gap: 9px; padding: 12px; border-left: 3px solid color-mix(in srgb, var(--profile-card-accent) 70%, var(--profile-card-panel-background));  }
+.profile-card-canvas__facts p { margin: 0; line-height: 1.25; }
+/* 各項目は見出しと値の二段に揃え、長い値は欄内で自然に折り返す。 */
+.profile-card-canvas__facts p > span { display: block; line-height: 1.2; }
+.profile-card-canvas__facts p > strong { display: block; margin-top: 2px; line-height: 1.25; }
 .profile-card-canvas__facts span, .profile-card-canvas__comment > span { display: block; color: var(--profile-card-accent-strong); font-size: .75rem; font-weight: 700; }
 .profile-card-canvas__facts strong { display: block; margin-top: 3px; font-size: .98rem; overflow-wrap: anywhere; }
-.profile-card-canvas__comment { margin-top: 10px; padding: 11px 13px; border-top: 2px solid var(--profile-card-accent); border-radius: 8px; background: #fffdf7; box-shadow: 0 4px 12px rgba(37, 43, 47, .09); }
+.profile-card-canvas__comment { margin-top: 10px; padding: 11px 13px; border-top: 2px solid color-mix(in srgb, var(--profile-card-accent) 70%, var(--profile-card-panel-background));  }
 /* 最大80字を収める3行分を常に確保し、自己紹介の長さで配置が動かないようにする。 */
 .profile-card-canvas__comment p { height: calc(1em * 1.45 * 3); margin: 4px 0 0; font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere; }
 .profile-card-canvas__x-account { display: flex; align-items: center; justify-content: flex-end; gap: 6px; color: var(--profile-card-accent-strong); font-size: .78rem; font-weight: 700; }
@@ -213,8 +235,8 @@
 }
 
 @media (max-width: 520px) {
-    .profile-card-page { padding-top: 20px; }
-    .profile-card-editor, .profile-card-preview-area { padding: 15px; }
+    .profile-card-page { padding: 12px 6px 20px; }
+    .profile-card-editor, .profile-card-preview-area { padding: 12px; }
     .profile-card-race-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .profile-card-period-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .profile-card-category-group__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -268,7 +290,7 @@
 .is-image-expanded .profile-card-generated { width: 1000px; max-width: none; }
 .is-image-expanded .profile-card-generated img { width: 1000px; max-width: none; cursor: zoom-out; }
 
-/* 未作成は画像上の作成ボタン、作成後は見出し横の更新ボタンへ同じ操作を移す。 */
+/* 未作成はプレイ情報付近の中央に半透明の作成ボタンを置き、作成後は見出し横へ移す。 */
 .profile-card-image-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
 .profile-card-image-heading h2 { margin: 0; font-size: 1rem; }
 .profile-card-image-header-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
@@ -276,11 +298,22 @@
 .profile-card-image-state { padding: 3px 6px; border: 1px solid var(--profile-card-border); border-radius: 5px; color: var(--profile-card-muted); font-size: .72rem; white-space: nowrap; }
 .profile-card-image-state[data-state="dirty"] { border-color: var(--profile-card-account-end); color: var(--profile-card-ink); background: color-mix(in srgb, var(--profile-card-account-end) 14%, white); font-weight: 700; }
 .profile-card-image-state[data-state="failed"] { color: #b42318; border-color: #b42318; }
-.profile-card-create-overlay { position: absolute; inset: 0; display: grid; place-content: center; background: linear-gradient(transparent, rgba(255,255,255,.32), transparent); }
-.profile-card-create-overlay .btn { min-height: 48px; padding: 12px 20px; font-size: 1rem; box-shadow: 0 4px 18px rgba(15,23,42,.22); }
-.profile-card-sample-tag { position: absolute; left: 12px; top: 12px; padding: 4px 7px; border-radius: 4px; background: rgba(255,255,255,.94); color: var(--profile-card-muted); font-size: .72rem; }
+.profile-card-create-overlay { position: absolute; inset: 0; display: grid; pointer-events: none; }
+.profile-card-create-overlay .btn { position: absolute; left: 50%; top: 61%; transform: translate(-50%, -50%); pointer-events: auto; min-height: 48px; padding: 10px 16px; border: 1px solid rgba(67, 56, 202, .65); background: rgba(99, 88, 230, .7); color: #fff; font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-weight: 600; letter-spacing: normal; text-shadow: none; font-size: clamp(.9rem, 3.4vw, 1rem); white-space: nowrap; box-shadow: 0 2px 6px rgba(15, 23, 42, .1); }
+.profile-card-create-overlay .btn:hover:not(:disabled) { background: rgba(99, 88, 230, .8); }
+.profile-card-create-overlay .btn:focus-visible { outline: 3px solid #4338ca; outline-offset: 3px; }
+.profile-card-sample-tag { white-space: nowrap; position: absolute; left: 12px; top: 12px; padding: 4px 7px; border-radius: 4px; background: rgba(255,255,255,.94); color: var(--profile-card-muted); font-size: .72rem; }
 #profile-card-save-hint { margin: 0; font-size: .72rem; line-height: 1.4; }
-.profile-card-preview-area.is-height-limited, .profile-card-preview-area.is-image-zoomed { position: static; }
+.profile-card-preview-area.is-height-limited { position: static; }
+/* 二列表示の拡大中もパネルを固定し、画像領域だけをスクロールする。 */
+@media (min-width: 1280px) and (min-height: 420px) {
+    .profile-card-preview-area.is-image-zoomed { position: sticky; top: 8px; height: calc(100dvh - 16px); box-sizing: border-box; grid-template-rows: auto minmax(0, 1fr) auto; }
+    .profile-card-preview-area.is-image-zoomed .profile-card-preview-wrap { min-height: 0; max-height: none; }
+}
+/* 操作を収められない低い画面ではページ全体をスクロールできる状態へ戻す。 */
+@media (min-width: 1280px) and (max-height: 419px) {
+    .profile-card-preview-area.is-image-zoomed { position: static; }
+}
 @media (min-width: 1280px) {
     .profile-card-result-buttons .btn { min-height: 36px; padding: 7px 10px; font-size: .8rem; }
 }
@@ -293,40 +326,40 @@
 .profile-card-share-button:disabled { background: #eef2f6; color: #62778a; border-color: #c7d5e0; opacity: 1; cursor: not-allowed; }
 .profile-card-share-button[aria-busy="true"] { background: var(--profile-share-background); color: var(--profile-share-ink); border-color: var(--profile-share-border); cursor: progress; }
 .profile-draft-info { color: var(--profile-card-muted); font-size: .72rem; line-height: 1.5; }
-.profile-draft-info summary { width: fit-content; cursor: pointer; }
-.profile-draft-info summary:focus-visible { outline: 2px solid var(--profile-card-auth-primary); outline-offset: 2px; }
-.profile-draft-info p { margin: 6px 0 0; font-size: inherit; }
+.profile-draft-info p { margin: 0; font-size: inherit; }
 
 /* 見出しには自動保存の短い案内だけを表示する。 */
 .profile-card-page__heading .profile-card-draft-note { margin-top: 10px; font-size: .72rem; overflow-wrap: anywhere; }
 
 /* 活動欄は中央の余白を利用し、自己紹介の直前へ置く。 */
-.profile-activity-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+.profile-activity-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
 .profile-activity-options label { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .profile-activity-options span { font-size: .8rem; color: var(--profile-card-muted); overflow-wrap: anywhere; }
 .profile-activity-options input:focus-visible { outline: 2px solid var(--profile-card-auth-primary); outline-offset: 2px; }
-.profile-card-canvas__activity { display: block; height: 70px; box-sizing: border-box; margin-top: 2px; padding: 11px 13px; border-top: 2px solid var(--profile-card-accent); border-radius: 8px; background: #fffdf7; box-shadow: 0 4px 12px rgba(37, 43, 47, .09); }
+.profile-card-canvas__activity { display: block; height: 66px; box-sizing: border-box; margin-top: 2px; padding: 8px 13px; border-top: 2px solid color-mix(in srgb, var(--profile-card-accent) 70%, var(--profile-card-panel-background));  }
 .profile-card-canvas__activity[hidden] { display: none; }
 .profile-card-canvas__activity > span { display: block; line-height: 1.2; font-size: .75rem; font-weight: 700; color: var(--profile-card-accent-strong); }
-#profile-card-activity-values { display: flex; min-width: 0; align-items: flex-start; gap: 4px 12px; margin-top: 6px; line-height: 1.2; font-size: .86rem; }
+#profile-card-activity-values { display: flex; min-width: 0; align-items: flex-start; gap: 4px 12px; margin-top: 2px; line-height: 1.2; font-size: .86rem; }
 
 /* 活動欄を表示しても、長い名前・デッキ名の情報枠が重ならない間隔にする。 */
-.profile-card-canvas:has(.profile-card-canvas__activity:not([hidden])) .profile-card-canvas__facts { gap: 6px; padding: 8px 12px; }
+.profile-card-canvas:has(.profile-card-canvas__activity:not([hidden])) .profile-card-canvas__facts { gap: 4px; padding: 6px 12px; }
 
 /* 活動欄の高さを固定し、少ない情報でも配置を保つ。 */
 .profile-activity-options p { margin: 0; }
-.profile-card-activity-owned { flex: 1; min-width: 0; }
-.profile-card-activity-gauge { display: block; width: 100%; max-width: 180px; height: 5px; margin-top: 3px; overflow: hidden; border-radius: 999px; background: #e2e8ed; }
-.profile-card-activity-gauge > span { display: block; height: 100%; border-radius: inherit; background: var(--profile-card-accent); }
+.profile-card-activity-owned { flex: 1.215; min-width: 0; line-height: 1.15; }
+.profile-card-activity-posts { flex: .57; }
+.profile-card-activity-owned > span:first-child { display: block; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.profile-card-activity-owned > strong { display: inline; font-size: .9rem; line-height: 1.15; white-space: nowrap; }
+.profile-card-activity-owned > small { display: inline; margin-left: 3px; font-size: .66rem; white-space: nowrap; color: var(--profile-card-muted); }
 /* 開始時期とXは同じ補足行に収め、活動欄の内側余白を確保する。 */
 .profile-card-canvas__identity > div:last-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 8px; }
 .profile-card-canvas__identity-name-row { display: contents; }
 .profile-card-canvas__identity-name-row h3 { grid-column: 1 / -1; }
-.profile-card-canvas__identity-name-row .profile-card-canvas__x-account { grid-column: 2; grid-row: 2; max-width: 160px; justify-content: flex-end; margin-top: 5px; text-align: right; }
+.profile-card-canvas__identity-name-row .profile-card-canvas__x-account { grid-column: 2; grid-row: 2; max-width: 180px; justify-content: flex-end; margin-top: 5px; text-align: right; }
 #profile-started-at-preview { grid-column: 1; grid-row: 2; }
 
 /* 実績の判定や選択は追加せず、今後の表示に使う欄だけを設ける。 */
-.profile-card-canvas__achievements { display: flex; align-items: center; gap: 13px; height: 42px; box-sizing: border-box; margin-top: 6px; padding: 11px 13px; border-top: 2px solid var(--profile-card-accent); border-radius: 8px; background: #fffdf7; box-shadow: 0 4px 12px rgba(37, 43, 47, .09); }
+.profile-card-canvas__achievements { display: flex; align-items: center; gap: 13px; height: 42px; box-sizing: border-box; margin-top: 6px; padding: 11px 13px; border-top: 2px solid color-mix(in srgb, var(--profile-card-accent) 70%, var(--profile-card-panel-background));  }
 .profile-card-canvas__achievements > span { color: var(--profile-card-accent-strong); font-size: .75rem; font-weight: 700; }
 .profile-card-canvas__achievements p { margin: 0; font-size: .86rem; line-height: 1.2; }
 
@@ -342,8 +375,10 @@
 .profile-card-canvas:has(.profile-card-canvas__achievements) { padding-top: 16px; padding-bottom: 16px; }
 
 /* 活動の自動集計値と画像への表示選択を分けて、設定しやすくする。 */
-.profile-activity-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.profile-activity-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .profile-activity-heading h2 { margin: 0; }
+.profile-activity-actions { display: flex; flex-wrap: wrap; flex: 0 1 auto; max-width: 100%; align-items: center; gap: 6px; }
+.profile-activity-actions [hidden] { display: none; }
 .profile-activity-heading .profile-activity-reload { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 36px; width: 36px; min-width: 36px; max-width: 36px; height: 36px; padding: 7px; border-radius: 8px; }
 .profile-activity-reload svg { display: block; width: 20px; height: 20px; }
 .profile-activity-reload:focus-visible { outline: 3px solid var(--profile-card-auth-primary); outline-offset: 2px; }
@@ -355,7 +390,17 @@
 .profile-activity-item label { font-size: .8rem; }
 .profile-activity-refresh-status { min-height: 1.5em; }
 @keyframes profile-activity-reload-spin { to { transform: rotate(360deg); } }
-@media (max-width: 768px) { .profile-activity-options { grid-template-columns: 1fr; } }
+/* 小さい画面は率を二列、投稿数を横長の一枠として二段に収める。 */
+@media (max-width: 768px) {
+    .profile-activity-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .profile-activity-item { min-width: 0; padding: 8px; }
+    .profile-activity-item > strong { display: block; font-size: .8rem; line-height: 1.4; }
+    .profile-activity-item .profile-activity-current { margin: 6px 0 8px; font-size: .95rem; line-height: 1.35; }
+    .profile-activity-item:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; align-items: center; }
+    .profile-activity-item:last-child > strong, .profile-activity-item:last-child .profile-activity-current { grid-column: 1; }
+    .profile-activity-item:last-child .profile-activity-current { margin: 0; }
+    .profile-activity-item:last-child .profile-activity-toggle { grid-column: 2; grid-row: 1 / span 2; }
+}
 @media (prefers-reduced-motion: reduce) { .profile-activity-reload[aria-busy="true"] svg { animation: none; } }
 
 /* ネイティブ入力を残し、状態を文字とつまみの位置でも伝える。 */
@@ -372,3 +417,117 @@
 .profile-activity-toggle input:checked ~ .profile-activity-toggle__state .profile-activity-toggle__off { display: none; }
 .profile-activity-toggle:has(input:disabled) { opacity: .6; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .profile-activity-toggle__track::after { transition: none; } }
+
+/* 自己紹介の三形式は同じ合計高へ収め、上のカードと情報欄の高さを維持する。 */
+.profile-layout-tabs { display: flex; gap: 5px; margin-bottom: 12px; }
+.profile-layout-tabs [role="tab"] { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 6px; flex: 1; min-width: 0; padding: 9px 6px; border: 1px solid #9bbbc8; border-radius: 8px; background: #f5f9fb; color: #244653; font: inherit; font-size: .85rem; cursor: pointer; }
+.profile-layout-icon { display: block; flex: 0 0 28px; width: 28px; height: 28px; }
+.profile-layout-tabs [role="tab"] > span { min-width: 0; max-width: 100%; line-height: 1.4; overflow-wrap: anywhere; }
+.profile-layout-tabs [aria-selected="true"] { background: #e9f5fb; border-color: #b5d9f3; color: #1f3f5f; font-weight: 700; box-shadow: inset 0 -3px var(--profile-editor-accent); }
+.profile-layout-tabs [role="tab"]:focus-visible, .profile-favorite-remove:focus-visible { outline: 3px solid #4f91c5; outline-offset: 2px; }
+.profile-favorites-editor { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(100%, 524px); gap: 6px; margin: 14px 0; }
+/* 空き枠もカードと同じ比率にし、削除は右上の独立したボタンにする。 */
+.profile-favorite-slot { position: relative; min-width: 0; aspect-ratio: 106 / 133; border: 1px solid #9bbbc8; border-radius: 5px; background: #f5f9fb; }
+/* 登録済み画像には空き枠の線と背景を重ねず、元画像の比率を保つ。 */
+.profile-favorite-slot.is-filled { border: 0; background: transparent; }
+.profile-favorite-slot > img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 4px; }
+.profile-favorite-add { display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 4px; background: transparent; color: #285b82; font-size: 2rem; cursor: pointer; }
+.profile-favorite-add:hover { background: #d9edf8; }
+.profile-favorite-add:disabled { opacity: .5; cursor: wait; }
+.profile-favorite-add:focus-visible { outline: 3px solid #4f91c5; outline-offset: 2px; }
+/* 小さい丸の背後に透明な操作範囲を確保し、カードの絵柄を隠しすぎない。 */
+.profile-favorite-remove { position: absolute; top: -10px; right: -12px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #dc2626; line-height: 0; cursor: pointer; isolation: isolate; }
+.profile-favorite-remove::before { content: ''; position: absolute; z-index: -1; width: 16px; height: 16px; border: 0; border-radius: 50%; background: #fff; }
+.profile-favorite-remove > svg { width: 12px; height: 12px; display: block; pointer-events: none; }
+.profile-favorite-remove:hover { color: #991b1b; }
+.profile-card-canvas[data-profile-layout] .profile-card-canvas__achievements { flex-shrink: 0; }
+.profile-card-canvas[data-profile-layout] .profile-card-canvas__achievements[hidden] { display: none; }
+.profile-card-canvas[data-profile-layout="intro"] .profile-card-canvas__comment { margin-top: 6px; }
+.profile-card-canvas[data-profile-layout="intro"] .profile-card-canvas__comment p { height: calc(1em * 1.45 * 5 + 10.24px); }
+.profile-card-canvas[data-profile-layout="history"] .profile-card-canvas__achievements { height: 50px; padding: 4px 13px; }
+.profile-card-canvas[data-profile-layout="history"] .profile-card-canvas__achievements > span { flex: 0 0 auto; }
+.profile-card-canvas[data-profile-layout="history"] .profile-card-canvas__achievements p { font-size: .8rem; overflow-wrap: anywhere; }
+.profile-card-canvas[data-profile-layout="history"] .profile-card-canvas__comment { padding-top: 8px; padding-bottom: 8px; margin-top: 6px; }
+.profile-card-canvas[data-profile-layout="cards"] .profile-card-canvas__achievements { height: 94px; padding: 6px 13px; }
+.profile-card-canvas[data-profile-layout="cards"] .profile-card-canvas__comment p { height: calc(1em * 1.45 * 3 - 18px); }
+/* 5枚時の間隔を全枚数へ共通化し、枚数が減っても中央へまとめる。 */
+.profile-favorite-strip { display: flex; flex: 1; justify-content: center; align-items: center; gap: 15.25px; min-width: 0; }
+.profile-favorite-strip img { display: block; width: 60px; height: 80px; object-fit: contain; }
+
+/* 既存の入力ラベルのdisplay指定よりもタブの非表示状態を優先する。 */
+#profile-layout-panel [hidden] { display: none; }
+
+/* 大きいお気に入り列でも最大入力を収めるため、この形式の情報欄だけを整える。 */
+.profile-card-canvas[data-profile-layout="cards"] .profile-card-canvas__facts { gap: 3px; padding: 4px 12px; }
+.profile-card-canvas[data-profile-layout="cards"] .profile-card-canvas__facts p > strong { font-size: .9rem; line-height: 1.2; margin-top: 1px; }
+
+/* スマホも横一列とし、名前は意味のまとまりで二段に分ける。 */
+.profile-layout-label > span { display: inline-block; white-space: nowrap; }
+@media (max-width: 480px) {
+    .profile-layout-tabs [role="tab"] { gap: 2px; min-height: 56px; padding: 8px 2px; font-size: 12px; }
+    .profile-layout-tabs .profile-layout-icon { flex-basis: 18px; width: 18px; height: 18px; }
+}
+
+/* 同じアプリ内のチェッカーへ移動し、既存の離脱時下書き保存を利用する。 */
+.profile-activity-checker-link.btn.ghost { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; max-width: 100%; min-height: 36px; margin-top: 10px; padding: 6px 10px; border-color: #9bbbc8; background: #f5f9fb; color: #285b82; font-size: .85rem; line-height: 1.4; text-decoration: none; white-space: normal; }
+.profile-activity-checker-link svg { flex: 0 0 16px; width: 16px; height: 16px; }
+.profile-activity-checker-link:hover { background: #d9edf8; }
+.profile-activity-checker-link:focus-visible { outline: 3px solid #4f91c5; outline-offset: 2px; }
+
+/* データ元と操作を狭い幅でも読み切れるようにし、正常時の完了文は残さない。 */
+#profile-activity-source { box-sizing: border-box; max-width: 100%; white-space: normal; line-height: 1.3; }
+#profile-activity-source::before { flex: 0 0 .55rem; }
+.profile-activity-explanation p { margin: 3px 0; }
+#profile-activity-refresh-status:empty { display: none; }
+
+.profile-activity-buttons { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; }
+
+.profile-activity-title-group { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; }
+.profile-activity-title-group .help-button { width: 32px; height: 32px; padding: 0; font-size: .85rem; }
+.profile-activity-title-group .help-button:focus-visible { outline: 3px solid #4f91c5; outline-offset: 2px; }
+.profile-activity-help .profile-activity-explanation { margin-top: 14px; color: #475569; font-size: .9rem; line-height: 1.7; }
+.profile-activity-help .profile-activity-explanation p + p { margin-top: 10px; }
+
+@media (max-width: 768px) {
+    .profile-activity-item .profile-activity-toggle { display: grid; grid-template-columns: 42px minmax(24px, 1fr); gap: 3px 6px; align-content: center; min-height: 44px; width: max-content; max-width: 100%; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+    .profile-activity-toggle > span:first-child { grid-column: 1 / -1; }
+}
+
+/* フォーム内だけ内訳を折り返さないまとまりとして扱い、画像の文字配置は変えない。 */
+.profile-activity-current .profile-activity-rate,
+.profile-activity-current .profile-activity-counts { display: inline-block; font: inherit; color: inherit; white-space: nowrap; overflow-wrap: normal; }
+@media (max-width: 768px) {
+    .profile-activity-current .profile-activity-rate,
+    .profile-activity-current .profile-activity-counts { display: block; }
+    .profile-activity-current .profile-activity-counts { font-size: .8rem; white-space: normal; }
+}
+
+.profile-activity-current .profile-activity-counts > span { display: inline-block; font: inherit; color: inherit; white-space: nowrap; overflow-wrap: normal; }
+
+/* スマホで折り返す場合もデータ元と操作の右端を揃える。 */
+@media (max-width: 768px) {
+    .profile-card-auth-actions.profile-activity-actions { margin-left: auto; justify-content: flex-end; }
+}
+
+.profile-layout-guide { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.profile-layout-guide .profile-card-help { flex: 1; min-width: 0; margin: 0; }
+.profile-mobile-preview-nav { display: none; }
+#profile-card-preview-title { scroll-margin-top: 12px; }
+@media (max-width: 900px) {
+    .profile-mobile-preview-nav.btn.ghost { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-height: 44px; padding: 7px 10px; border-color: #9bbbc8; background: #f5f9fb; color: #285b82; font-size: .8rem; line-height: 1.3; }
+    .profile-mobile-preview-nav:hover { background: #d9edf8; }
+    .profile-mobile-preview-nav:focus-visible { outline: 3px solid #4f91c5; outline-offset: 2px; }
+}
+
+/* 既存の上部移動ボタンとまとめ、下部ナビの実高さ分だけ持ち上げる。 */
+.profile-floating-nav { position: fixed; right: 20px; bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--profile-bottom-nav-offset, 0px))); z-index: var(--z-floating-control, 3000); display: flex; flex-direction: row; align-items: center; gap: 8px; pointer-events: none; }
+.profile-floating-nav[hidden] { display: none; }
+.profile-floating-nav > button { pointer-events: auto; }
+.profile-floating-nav #scrollTopFixed { position: static; display: grid; place-items: center; height: 40px; }
+.profile-floating-nav #scrollTopFixed:focus-visible { outline: 3px solid #4f91c5; outline-offset: 3px; }
+body.is-pwa-standalone .profile-floating-nav #scrollTopFixed { display: grid !important; }
+@media (max-width: 900px) {
+    .profile-floating-nav { right: 12px; }
+    .profile-floating-nav #scrollTopFixed { width: 44px; height: 44px; }
+    .profile-floating-nav .profile-mobile-preview-nav { box-shadow: 0 5px 16px rgba(15, 23, 42, .16); }
+}

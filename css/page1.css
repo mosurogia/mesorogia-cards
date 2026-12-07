@@ -1,30 +1,106 @@
 /* =====================================================
-   View Toggle（カード表示 / 一覧表示）
+   表示形式のアイコン切替
 ===================================================== */
-.view-toggle {
+#cards .view-toggle {
+    --view-accent: #8fc4ef;
+    --view-surface: #e9f5fb;
+    --view-border: #b5d9f3;
     display: flex;
-    gap: 6px;
-    padding: 2px 4px;
-    background: #fff;
-    border-bottom: 1px solid #e7e7e7;
-    z-index: 1900;
+    gap: 4px;
+    width: 76px;
+    height: 36px;
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    flex: 0 0 auto;
 }
 
-.view-btn {
-    flex: 1 1 auto;
-    padding: 6px 10px;
-    border: 1px solid rgba(0, 0, 0, 0.15);
-    border-radius: 999px;
-    background: #f7f7f9;
+#cards .view-btn {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    box-sizing: border-box;
+    padding: 4px;
+    border: 1px solid var(--view-border);
+    border-radius: 4px;
+    background: var(--view-surface);
+    color: #1f3f5f;
     cursor: pointer;
-    font-size: 14px;
 }
 
-.view-btn.is-active {
-    background: #2b90ff;
-    border-color: #2b90ff;
-    color: #fff;
+#cards .view-btn svg { width: 26px; height: 26px; }
+
+#cards .view-btn.is-active {
+    background: var(--view-accent);
+    border: 2px solid #4f91c5;
+    box-shadow: inset 0 0 0 1px #fff;
+    color: #1f3f5f;
 }
+
+#cards .view-btn:focus-visible {
+    outline: 2px solid #2f80ed;
+    outline-offset: 2px;
+}
+
+/* 上段に検索結果の操作、下段に横スクロールする絞り込み条件を置く。 */
+#cards #active-chips-bar { flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 0; }
+#cards #active-chips-bar .chips-left { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 2px 4px; margin: 0; padding: 0 2px; opacity: 1; }
+#cards #active-chips-bar .chips-count { color: #465e73; }
+#cards #active-chips-bar .chips-scroll { display: flex; flex: 0 1 auto; flex-wrap: nowrap; align-items: center; gap: 2px; margin: 0; padding: 0 2px; white-space: nowrap; scrollbar-width: none; }
+/* 横スクロールは維持し、バーだけを非表示にする。 */
+#cards #active-chips-bar .chips-scroll::-webkit-scrollbar { display: none; }
+#cards #active-chips-bar .chips-scroll:empty { display: none; }
+#cards #active-chips-bar .chip-mini { flex: 0 0 auto; box-sizing: border-box; margin-right: 0; white-space: nowrap; }
+#cards .cards-group-results { --group-action-bg: #e9f5fb; --group-action-border: #b5d9f3; --group-action-color: #1f3f5f; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; min-height: 24px; margin: 0 0 0 auto; padding: 2px 6px; border: 1px solid var(--group-action-border); border-radius: 4px; background: var(--group-action-bg); color: var(--group-action-color); font: inherit; font-size: 11px; line-height: 1.25; font-weight: 600; white-space: nowrap; cursor: pointer; }
+#cards .cards-type-counts { display: inline-flex; align-items: center; gap: 4px; }
+#cards .cards-type-count { display: inline-flex; align-items: center; gap: 1px; font-size: 11px; line-height: 1; font-variant-numeric: tabular-nums; }
+#cards .cards-type-count img { display: block; width: 18px; height: 20px; object-fit: contain; }
+#cards .cards-group-results:disabled { opacity: .55; cursor: default; }
+#cards .cards-group-results:focus-visible { outline: 2px solid #2f80ed; outline-offset: 2px; }
+
+/* カード編集は結果欄、グループ全体の管理は一覧末尾に置く。 */
+#cards .cards-result-actions { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 2px; margin-left: auto; }
+#cards .cards-result-actions .cards-group-results { margin-left: 0; }
+#cards .cards-result-edit-actions { display: inline-flex; align-items: center; gap: 2px; }
+#cards .cards-result-edit-actions .cards-group-results { margin-left: 0; }
+#cards .cards-result-edit-actions + .cards-group-results { margin-left: 0; }
+#cards .cards-result-edit svg { flex: 0 0 auto; width: 48px; height: 24px; }
+#cards .cards-result-edit { gap: 2px; }
+/* 編集の完了を主操作として強調し、全選択と解除も色で区別する。 */
+#cards .cards-result-edit.is-done { --group-action-bg: #237a45; --group-action-border: #1b6136; --group-action-color: #fff; }
+#cards .cards-result-edit-actions [data-result-action="group-select-all-btn"] { --group-action-bg: #e3f0fc; --group-action-border: #9fc4e6; --group-action-color: #234f78; }
+#cards .cards-result-edit-actions [data-result-action="group-reset-btn"] { --group-action-bg: #fff0f0; --group-action-border: #e3b3b3; --group-action-color: #8b3434; }
+
+#cards .cg-head-row-ops[hidden] { display: none; }
+.cg-inline-rename { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 24px; width: 24px; height: 24px; padding: 1px; border: 1px solid var(--cg-rename-border, #c9ced5); border-radius: 4px; background: var(--cg-rename-bg, #f3f4f6); color: var(--cg-rename-color, #46515e); cursor: pointer; }
+.cg-inline-rename .cg-rename-icon { width: 20px; height: 20px; }
+.cg-inline-rename:focus-visible { outline: 2px solid #2f80ed; outline-offset: 1px; }
+.cg-row.is-renaming .cg-inline-rename { display: none; }
+.cg-management-actions { display: flex; gap: 4px; margin-top: 4px; }
+.cg-management-actions button { padding: 4px 8px; }
+.cg-delete-list { display: flex; flex-direction: column; gap: 8px; max-height: 50dvh; overflow-y: auto; }
+.cg-delete-list label { display: flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+
+/* 検索結果の内容を確認しながら名前を決める専用画面。 */
+.cg-results-dialog { box-sizing: border-box; width: min(94vw, 680px); max-height: 90dvh; padding: 16px; border: 1px solid #b5d9f3; border-radius: 12px; background: #fff; color: #1f3f5f; overflow-y: auto; }
+.cg-results-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+.cg-results-form { display: flex; flex-direction: column; gap: 10px; min-width: 0; max-height: calc(90dvh - 34px); }
+.cg-results-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cg-results-heading h2 { margin: 0; font-size: 18px; }
+.cg-results-help { margin: 0; font-size: 13px; line-height: 1.6; color: #465e73; }
+.cg-results-dialog input { box-sizing: border-box; width: 100%; min-width: 0; padding: 8px; border: 1px solid #b5d9f3; border-radius: 4px; font: inherit; font-size: 16px; }
+.cg-results-count, .cg-results-status { margin: 0; font-size: 13px; }
+.cg-results-status { min-height: 1.4em; color: #a12e2e; }
+.cg-results-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 8px; min-height: 0; max-height: 42dvh; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 4px; list-style: none; }
+.cg-results-cards img { display: block; width: 100%; aspect-ratio: 424 / 532; object-fit: cover; border-radius: 4px; }
+.cg-results-footer { display: flex; justify-content: flex-end; gap: 8px; }
+.cg-results-dialog button { min-height: 36px; padding: 6px 10px; border: 1px solid #b5d9f3; border-radius: 4px; background: #e9f5fb; color: #1f3f5f; font: inherit; cursor: pointer; }
+.cg-results-dialog .cg-results-create { background: #8fc4ef; border-color: #4f91c5; }
+.cg-results-dialog button:disabled { opacity: .55; cursor: default; }
+.cg-results-dialog :is(button, input):focus-visible { outline: 2px solid #2f80ed; outline-offset: 2px; }
 
 /* =====================================================
    List View Layout（図鑑：リスト表示）
@@ -268,7 +344,7 @@
     position: sticky;
     top: 0;
     background: #fff;
-    z-index: 2000;
+    z-index: var(--layer-page-sticky, 100);
     padding: 10px 4px 8px;
     display: flex;
     flex-direction: column;
@@ -332,6 +408,59 @@
     font-size: 16px;
     letter-spacing: .02em;
     white-space: nowrap;
+}
+
+/* PCの認証操作と保存状態を同じ行にまとめ、追加入口を上部に固定する。 */
+@media (min-width: 901px) {
+    /* PCは結果と条件を一列に並べ、グループ操作は選択タイル内へ戻す。 */
+    #cards #active-chips-bar { flex-direction: row; align-items: center; gap: 4px; }
+    #cards #active-chips-bar .chips-left { flex: 0 0 auto; flex-wrap: nowrap; }
+    #cards #active-chips-bar .chips-scroll { flex: 1 1 auto; }
+    #cards .cards-result-actions { margin-left: 4px; }
+    #cards .cg-group-actions .cg-card-edit-btn { width: auto; gap: 10px; padding: 4px 12px; }
+
+    #cards-groups-list .cg-head { container-type: inline-size; gap: 4px; padding: 8px 4px 6px; }
+    #cards-groups-list .cg-head-row-title { justify-content: space-between; }
+    #cards-groups-list .cg-account-settings-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: auto;
+        min-width: 32px;
+        min-height: 32px;
+        margin: 0;
+        padding: .45rem .5rem;
+        background: var(--account-settings-background);
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+    #cards-groups-list .cg-account-settings-icon { display: none; }
+    #cards-groups-list .cg-account-settings-label { display: inline; }
+    #cards-groups-list .cg-account-settings-btn:focus-visible { outline: 2px solid #2f80ed; outline-offset: 2px; }
+    #cards-groups-list .cg-head-row-source { flex-wrap: nowrap; gap: 4px; }
+    #cards-groups-list .cg-head-row-source > .cg-account-settings-btn { flex: 1 0 auto; min-width: max-content; font-size: 11px; padding: .3rem .25rem; }
+    #cards-groups-list .cg-head-row-source .cg-account-settings-label { white-space: nowrap; }
+    /* 表示内容の幅が足りない場合は、文字を省略せず設定と状態を二段にする。 */
+    #cards-groups-list .cg-head.is-auth-logged-in .cg-head-row-source { flex-wrap: wrap; }
+    #cards-groups-list .cg-head.is-auth-logged-in .cg-head-row-source > .data-source-badge { flex: 0 0 auto; width: auto; min-width: max-content; box-sizing: content-box; white-space: nowrap; font-size: 12px; }
+    #cards-groups-list .cg-head > .cg-add { width: 100%; box-sizing: border-box; margin: 2px 0 0; }
+
+    #cards-groups-list .cg-head:not(.is-auth-logged-in) .cg-head-row-source { flex-wrap: wrap; row-gap: 4px; }
+    #cards-groups-list .cg-auth-actions { flex: 0 0 auto; flex-wrap: nowrap; gap: 4px; }
+    #cards-groups-list .cg-auth-actions .cards-auth-btn { padding: .3rem .35rem; }
+    #cards-groups-list .cg-head-row-source .data-source-badge { padding: .3rem .4rem; gap: .3rem; }
+    @container (max-width: 269px) {
+        #cards-groups-list .cg-head-title { font-size: 14px; }
+        #cards-groups-list .cg-account-settings-btn { font-size: 11px; padding: .35rem .3rem; }
+    }
+    @container (max-width: 219px) {
+        #cards-groups-list .cg-head-title { font-size: 12px; }
+        #cards-groups-list .cg-head-title-icon { display: none; }
+        #cards-groups-list .cg-head-row-title { gap: 1px; }
+        #cards-groups-list .cg-account-settings-btn { padding-inline: .25rem; }
+    }
 }
 
 .cg-storage-status {
@@ -400,6 +529,21 @@
     gap: 4px;
     width: 100%;
 }
+
+/* PCの操作は上段に編集、下段に上移動・下移動・削除を全幅で並べる。 */
+.cg-group-actions {
+    flex-direction: column;
+    align-items: stretch;
+    box-sizing: border-box;
+    min-width: 0;
+    padding-top: 6px;
+    border-top: 1px solid #b5d9f3;
+}
+
+.cg-group-actions .cg-ops-row { display: flex; flex: 0 0 auto; width: 100%; min-width: 0; align-items: center; }
+.cg-group-actions .cg-ops-row > button { display: inline-flex; flex: 1 1 0; min-width: 0; width: auto; box-sizing: border-box; align-items: center; justify-content: center; }
+.cg-group-actions .cg-selection-icon { flex: 0 0 auto; width: 60px; height: 30px; }
+.cg-group-actions #cg-op-del svg { width: 24px; height: 24px; }
 
 /* ✅ 上段（編集/削除/画像） */
 .cg-ops-row-top {
@@ -651,6 +795,9 @@
 ===================================================== */
 
 @media (max-width: 900px) {
+    /* 編集の文字とアイコン、隣のグループ化操作に間隔を確保する。 */
+    #cards .cards-result-edit { gap: 6px; }
+    #cards .cards-result-actions { gap: 6px; }
 
     /* ドロワーヘッダ内：自動で閉じるトグル */
     .sp-group-auto-close {
@@ -702,6 +849,9 @@
 .cg-row.is-editing {
     background: linear-gradient(135deg, rgba(76, 175, 80, 0.18), rgba(129, 199, 132, 0.18));
 }
+
+/* 空グループは見本画像の枠を省き、カード追加時には通常表示へ戻す。 */
+.cg-row.is-empty .cg-mini { display: none; }
 
 /* ---- top row：名前＋rename（✏️） ---- */
 .cg-row-top {
@@ -1088,4 +1238,177 @@ body.is-group-editing #grid .card img {
 body.is-group-editing #grid .card.group-picked img {
     filter: none;
     opacity: 1;
+}
+
+/* PCの操作列はグループ欄の幅に左右されない共通幅へ配置する。 */
+.cards-group-toggle { display: none; }
+/* グループを閉じたカード一覧にはサイドバーの幅や境界を残さない。 */
+#cards-summary-panel.is-collapsed {
+    width: 0;
+    padding: 0;
+    border-right-width: 0;
+    box-shadow: none;
+}
+
+@media (min-width: 901px) {
+    #cards > .top-bar { display: grid; grid-template-columns: max-content 76px max-content minmax(120px, 1fr) max-content 220px max-content; overflow-x: auto; align-items: center; justify-content: start; gap: 6px; padding: 6px; }
+    #cards > .top-bar .cards-result-export { display: inline-flex; height: 36px; padding: 0 8px; border: 1px solid #b5d9f3; border-radius: 4px; background: #e9f5fb; color: #1f3f5f; font-size: 14px; font-weight: 700; white-space: nowrap; }
+    #cards-summary-panel-toggle { display: none; }
+    #cards > .top-bar .search-bar, #cards > .top-bar .search-bar-left, #cards > .top-bar .search-bar-right { display: contents; }
+    #cards > .top-bar .cards-group-toggle { display: block; height: 36px; padding: 0 8px; border: 1px solid #b5d9f3; border-radius: 4px; background: #e9f5fb; color: #1f3f5f; font: inherit; font-weight: 700; white-space: nowrap; }
+    #cards > .top-bar .cards-group-toggle { cursor: pointer; width: 236px; box-sizing: border-box; }
+    #cards > .top-bar #keyword { width: 100%; min-width: 0; order: 0; }
+    #cards > .top-bar .type-quick-filter, #cards > .top-bar .sort-controls, #cards > .top-bar button[onclick*="openFilterModal"] { order: 0; margin: 0; }
+    #cards > .top-bar .sort-controls { width: 220px; grid-column: 6; }
+    #cards > .top-bar .type-quick-filter { grid-column: 5; }
+    #cards > .top-bar button[onclick*="openFilterModal"] { grid-column: 7; }
+    #cards > .top-bar #sort-select { flex: 0 0 164px; width: 164px; font-size: 16px; }
+    #cards > .top-bar .sort-order-toggle { flex: 0 0 56px; }
+    #cards > .top-bar button[onclick*="openFilterModal"] { padding: 0 8px; font-size: 16px; }
+    #cards > .top-bar #active-chips-bar, #cards > .top-bar #group-bulk-actions { grid-column: 1 / -1; }
+    #cards .summary-panel { top: var(--cards-toolbar-height, 48px); height: calc(100vh - var(--cards-toolbar-height, 48px)); }
+    #cards .cards-group-toggle:focus-visible, #cards .cards-result-export:focus-visible { outline: 2px solid #2f80ed; outline-offset: 2px; }
+}
+
+/* スマホは操作一行と低い横タイルを使い、カード一覧の高さを残す。 */
+.cards-mobile-controls { display: contents; }
+.cards-result-export { display: none; }
+#cards .cards-result-export { align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
+#cards .cards-result-export svg { flex: 0 0 24px; width: 24px; height: 24px; }
+#cards .cards-result-export:disabled, #cards .cards-result-export.is-unavailable { background: #eee; border-color: #ccc; color: #666; opacity: 1; }
+#cards .cards-result-export[aria-busy="true"] { cursor: wait; }
+.cg-mobile-actions { display: none; }
+.cg-rename-icon {
+    display: block;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    background-color: currentColor;
+    -webkit-mask: url('../img/icons/rename-aa-pen.svg') center / contain no-repeat;
+    mask: url('../img/icons/rename-aa-pen.svg') center / contain no-repeat;
+}
+@media (max-width: 900px) {
+    /* 見本カードの高さを基準に、横タイルと選択操作の領域も揃える。 */
+    #cards .top-bar #cards-groups-block {
+        --cg-preview-height: clamp(40px, 7.8vw, 64px);
+        --cg-preview-width: calc(var(--cg-preview-height) * 424 / 532);
+        --cg-preview-overlap: calc(var(--cg-preview-width) * -0.54);
+        --cg-tile-height: calc(var(--cg-preview-height) + 34px);
+        --cg-tile-width: calc(var(--cg-preview-width) * 4.8 + 44px);
+        --cg-selected-info-width: clamp(150px, calc(100vw - 170px), var(--cg-tile-width));
+    }
+    /* グループは上部へ移動するため、空のサイドバーをレイアウトから外す。 */
+    #cards-summary-panel { display: none; }
+    #cards #group-bulk-actions, #sp-group-open, #sp-group-done-fab, #cards-summary-panel-toggle { display: none; }
+    #cards .cards-mobile-controls { display: grid; grid-template-columns: minmax(100px, 1fr) 76px 124px; gap: 4px; padding: 4px 2px; }
+    #cards .cards-group-toggle, #cards .cards-result-export { display: block; width: 100%; min-width: 0; height: 36px; box-sizing: border-box; padding: 0 4px; border: 1px solid #b5d9f3; border-radius: 4px; background: #e9f5fb; color: #1f3f5f; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    #cards .cards-group-toggle { padding-inline: 0; font-size: clamp(11px, 3.1vw, 12px); }
+    #cards .cards-result-export { display: inline-flex; }
+    #cards .cards-group-toggle:focus-visible, #cards .cards-result-export:focus-visible { outline: 2px solid #2f80ed; outline-offset: 2px; }
+    #cards .top-bar #cards-groups-block { padding: 0 3px 4px; }
+    #cards .top-bar #cards-groups-block[hidden] { display: none; }
+    #cards .top-bar .cg-head, #cards .top-bar .cg-limit { display: none; }
+    #cards .top-bar:has(#cards-groups-block) #group-bulk-actions { visibility: hidden; position: absolute; width: 0; height: 0; overflow: hidden; }
+    #cards .top-bar .cg-list { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: stretch; min-width: 0; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: 3px; }
+    /* 横一覧では同期ロック用の縦一覧向け最小高さを引き継がない。 */
+    #cards .top-bar .cg-list.is-sync-locked { min-height: 0; }
+    #cards .top-bar .cg-row { flex: 0 0 auto; width: max-content; min-width: 124px; max-width: var(--cg-tile-width); box-sizing: border-box; margin: 0; padding: 5px; height: var(--cg-tile-height); min-height: var(--cg-tile-height); gap: 1px; scroll-snap-align: start; }
+    #cards .top-bar .cg-row-top { gap: 4px; }
+    #cards .top-bar .cg-name-btn { min-width: 0; max-width: 100%; pointer-events: auto; }
+    #cards .top-bar .cg-name-text { display: block; max-width: 130px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    #cards .top-bar .cg-mini { width: max-content; max-width: 100%; height: calc(var(--cg-preview-height) + 2px); min-height: 0; margin-top: 0; padding: 0 36px 0 0; border-top: none; box-sizing: border-box; overflow: hidden; }
+    #cards .top-bar .cg-mini-card { display: block; flex: 0 0 var(--cg-preview-width); width: var(--cg-preview-width); height: var(--cg-preview-height); margin-left: var(--cg-preview-overlap); box-sizing: border-box; }
+    #cards .top-bar .cg-mini-card:first-child { margin-left: 0; }
+    #cards .top-bar .cg-mini-card img { object-fit: contain; }
+    #cards .top-bar .has-mobile-actions .cg-mini { --cg-preview-overlap: calc(var(--cg-preview-width) * -0.66); }
+    @media (min-width: 600px) {
+        #cards .top-bar .has-mobile-actions .cg-mini { --cg-preview-overlap: calc(var(--cg-preview-width) * -0.54); }
+    }
+    #cards .top-bar .cg-mini-empty { min-height: 0; height: 30px; padding: 2px; font-size: 10px; }
+    #cards .top-bar .cg-add { flex: 0 0 120px; margin: 0; min-height: 70px; height: var(--cg-tile-height); font-size: 12px; }
+    /* 名前欄の幅を確保し、操作欄は固定幅で並べる。 */
+    #cards .top-bar .cg-row.has-mobile-actions { max-width: none; display: grid; grid-template-columns: max-content 120px; grid-template-rows: 1fr; gap: 6px; }
+    #cards .top-bar .cg-row.is-empty { flex-basis: 124px; }
+    #cards .top-bar .cg-row.has-mobile-actions.is-empty { flex-basis: auto; grid-template-columns: minmax(140px, max-content) 124px; }
+    #cards .top-bar .cg-row.is-empty .cg-mini { display: none; }
+    #cards .top-bar .cg-row.is-empty .cg-row-top { height: 100%; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }
+    #cards .top-bar .cg-row.is-empty .cg-count { margin-left: 0; }
+    #cards .top-bar .cg-row.is-empty .cg-name-text { max-width: 110px; }
+    #cards .top-bar .cg-row.has-mobile-actions.is-empty .cg-name-text { max-width: var(--cg-selected-info-width); }
+    .cg-row.is-empty .cg-mobile-info { display: flex; flex-direction: column; justify-content: center; }
+    .cg-mobile-info { display: grid; grid-template-rows: 19px calc(var(--cg-preview-height) + 2px); gap: 1px; width: max-content; min-width: 140px; max-width: var(--cg-selected-info-width); }
+    .cg-mobile-info .cg-row-top { align-items: center; min-width: 0; }
+    #cards .top-bar .cg-mobile-info .cg-name-text { max-width: var(--cg-selected-info-width); }
+    #cards .top-bar .cg-mobile-info .cg-name-input { box-sizing: border-box; height: 19px; min-width: 0; padding: 0 2px; font-size: 12px; }
+    #cards .top-bar .cg-mobile-actions { display: block; min-width: 0; height: calc(var(--cg-tile-height) - 12px); }
+    .cg-mobile-buttons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3px; height: 100%; }
+    .cg-mobile-buttons > button { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 0 2px; border: 1px solid #b5d9f3; border-radius: 4px; background: #eef6ff; color: #1f3f5f; font-size: 11px; white-space: nowrap; cursor: pointer; }
+    .cg-mobile-buttons > button:disabled { opacity: 0.45; cursor: default; }
+    .cg-mobile-buttons > button:focus-visible, .cg-mobile-info .cg-name-input:focus-visible { outline: 2px solid #2f80ed; outline-offset: 1px; }
+    .cg-mobile-buttons [data-cg-command="edit"] { grid-column: 1 / 5; grid-row: 1; }
+    .cg-mobile-buttons [data-cg-command="rename"] { grid-column: 1 / 3; grid-row: 2; font-size: 15px; }
+    .cg-mobile-buttons [data-cg-command="del"] { grid-column: 3 / 5; grid-row: 2; color: #9b2929; border-color: #e0b8b8; background: #fff5f5; }
+    .cg-mobile-buttons [data-cg-command="del"] svg { width: 24px; height: 24px; }
+    .cg-selection-icon { flex: 0 0 auto; width: 60px; height: 30px; }
+    .cg-mobile-actions.is-editing [data-cg-command="edit"] { grid-column: 1 / 3; }
+    .cg-mobile-actions.is-editing [data-cg-command="select-all"] { grid-column: 3; grid-row: 1; }
+    .cg-mobile-actions.is-editing [data-cg-command="reset-cards"] { grid-column: 4; grid-row: 1; }
+    .cg-mobile-tools { flex: 0 0 308px; box-sizing: border-box; display: grid; grid-template-rows: 1fr 1fr; gap: 3px; height: var(--cg-tile-height); padding: 3px; border: 1px solid #b5d9f3; border-radius: 10px; background: #eef6ff; }
+    .cg-tools-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; min-height: 0; }
+    .cg-mobile-tools button, #cards .top-bar .cg-mobile-tools .cg-add { box-sizing: border-box; min-width: 0; min-height: 0; width: 100%; height: 100%; margin: 0; padding: 0 4px; border-radius: 4px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+    .cg-tools-actions button { border: 1px solid #b5d9f3; background: #fff; color: #1f3f5f; }
+    .cg-mobile-tools button:disabled { opacity: 0.45; cursor: default; }
+    .cg-mobile-tools button:focus-visible { outline: 2px solid #2f80ed; outline-offset: 1px; }
+    .cg-tools-auth-row { display: grid; grid-template-columns: 140px minmax(0, 1fr); align-items: center; gap: 4px; min-height: 0; }
+    .cg-tools-auth-row .cg-tools-auth-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; height: 100%; }
+    .cg-tools-auth-actions .cards-auth-btn { box-sizing: border-box; width: 100%; height: 100%; min-height: 28px; padding: 0 4px; font-size: 12px; }
+    .cg-tools-auth-row .cg-tools-save-status { box-sizing: border-box; min-width: 0; height: 100%; padding: 0 8px; justify-content: center; }
+}
+
+/* 並び替えの下書きはモーダル内だけで編集する。 */
+.cg-order-dialog { box-sizing: border-box; width: min(92vw, 420px); max-height: 90dvh; padding: 12px; border: 1px solid #b5d9f3; border-radius: 12px; color: #1f3f5f; background: #fff; }
+.cg-order-dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+.cg-order-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cg-order-heading h2 { margin: 0; font-size: 17px; }
+.cg-order-help, .cg-order-status { margin: 8px 0; font-size: 12px; }
+.cg-order-list { max-height: 50dvh; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.cg-order-entry { display: grid; grid-template-columns: minmax(0, 1fr) 32px 32px 32px; align-items: center; gap: 4px; padding: 3px 0; border-bottom: 1px solid #e5edf3; }
+.cg-order-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.cg-order-name small { color: #666; }
+.cg-order-card-info { min-width: 0; }
+.cg-order-label { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.cg-order-count { flex: 0 0 auto; font-size: 11px; white-space: nowrap; }
+.cg-order-thumbs { display: flex; align-items: center; height: 30px; padding: 2px 0 0; overflow: hidden; }
+.cg-order-thumbs img { flex: 0 0 22px; width: 22px; height: 28px; margin-left: -5px; border: 1px solid #ddd; border-radius: 2px; object-fit: cover; }
+.cg-order-thumbs img:first-child { margin-left: 0; }
+.cg-order-more { margin-left: 5px; font-size: 11px; white-space: nowrap; }
+.cg-order-empty { color: #666; font-size: 11px; }
+.cg-order-dialog button { min-height: 32px; padding: 4px 6px; border: 1px solid #b5d9f3; border-radius: 4px; background: #eef6ff; color: #1f3f5f; cursor: pointer; }
+.cg-order-dialog button:disabled { opacity: 0.4; cursor: default; }
+.cg-order-dialog button:focus-visible { outline: 2px solid #2f80ed; outline-offset: 1px; }
+.cg-order-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+/* 管理画面の削除操作はごみ箱で示す。 */
+.cg-order-delete svg { display: block; width: 22px; height: 22px; }
+.cg-order-dialog .cg-order-delete { padding: 4px; background: #fff0f0; border-color: #e3b3b3; }
+
+/* 狭いPCでも操作列を増やさず、文言と余白を詰めて検索欄を確保する。 */
+#cards .cards-result-export .export-label-compact { display: none; }
+@media (min-width: 901px) and (max-width: 1130px) {
+    #cards > .top-bar { grid-template-columns: max-content 68px max-content minmax(120px, 1fr) max-content 170px max-content; gap: 3px; padding: 3px; }
+    /* 長い方の「グループを非表示」に合わせ、開閉で検索欄が動かない幅を確保する。 */
+    #cards > .top-bar .cards-group-toggle { width: calc(8em + 36px); padding: 0 6px; font-size: 14px; }
+    #cards > .top-bar .view-toggle { width: 68px; gap: 4px; }
+    #cards > .top-bar .view-btn { flex-basis: 32px; width: 32px; padding: 2px; }
+    #cards > .top-bar .cards-result-export { padding: 0 5px; gap: 3px; }
+    #cards .cards-result-export .export-label-full { display: none; }
+    #cards .cards-result-export .export-label-compact { display: inline; }
+    #cards > .top-bar #keyword { box-sizing: border-box; padding: 0 4px; font-size: 13px; line-height: normal; }
+    #cards > .top-bar #keyword::placeholder { font-size: 12px; }
+    #cards > .top-bar .type-quick-filter { gap: 2px; }
+    #cards > .top-bar .type-icon-btn { box-sizing: border-box; width: 32px; height: 36px; padding: 1px; }
+    #cards > .top-bar .sort-controls { width: 170px; }
+    #cards > .top-bar #sort-select { flex: 0 0 126px; width: 126px; min-width: 0; padding-left: 4px; font-size: 14px; }
+    #cards > .top-bar .sort-order-toggle { flex: 0 0 44px; min-width: 0; padding: 0 4px; font-size: 14px; }
+    #cards > .top-bar button[onclick*="openFilterModal"] { padding: 0 6px; font-size: 14px; }
 }

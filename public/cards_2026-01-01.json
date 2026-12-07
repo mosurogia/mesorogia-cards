@@ -7,6 +7,7 @@
     "cd":10001,
     "link":false,
     "link_cd":10001,
+    "display_order":100010,
     "CV":"砂田 佑樹",
     "cv_kana":"すなだ ゆうき",
     "rarity":"レジェンド",
@@ -34,7 +35,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -89,6 +89,7 @@
     "cd":10002,
     "link":false,
     "link_cd":10002,
+    "display_order":100020,
     "CV":"一寺 美穂",
     "cv_kana":"いちでら みほ",
     "rarity":"レジェンド",
@@ -116,7 +117,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -168,6 +168,7 @@
     "cd":10003,
     "link":false,
     "link_cd":10003,
+    "display_order":100030,
     "CV":"北原 知奈",
     "cv_kana":"きたはら ちな",
     "rarity":"ゴールド",
@@ -195,7 +196,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -247,6 +247,7 @@
     "cd":10004,
     "link":false,
     "link_cd":10004,
+    "display_order":100040,
     "CV":"石川 栄一",
     "cv_kana":"いしかわ えいいち",
     "rarity":"ブロンズ",
@@ -274,7 +275,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -326,6 +326,7 @@
     "cd":10005,
     "link":false,
     "link_cd":10005,
+    "display_order":100050,
     "CV":"乾 真由璃",
     "cv_kana":"いぬい まゆり",
     "rarity":"レジェンド",
@@ -353,7 +354,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -405,6 +405,7 @@
     "cd":10006,
     "link":false,
     "link_cd":10006,
+    "display_order":100060,
     "CV":"堀内 祐花",
     "cv_kana":"ほりうち ゆうか",
     "rarity":"シルバー",
@@ -432,7 +433,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -484,6 +484,7 @@
     "cd":10007,
     "link":false,
     "link_cd":10007,
+    "display_order":100070,
     "CV":"一 潤",
     "cv_kana":"いち じゅん",
     "rarity":"ブロンズ",
@@ -511,7 +512,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -563,6 +563,7 @@
     "cd":10008,
     "link":false,
     "link_cd":10008,
+    "display_order":100080,
     "CV":"生井沢 優太",
     "cv_kana":"なまいざわ ゆうた",
     "rarity":"シルバー",
@@ -590,7 +591,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -642,6 +642,7 @@
     "cd":10009,
     "link":false,
     "link_cd":10009,
+    "display_order":100090,
     "CV":"紀ノ 貴紀",
     "cv_kana":"きの たかのり",
     "rarity":"ゴールド",
@@ -669,7 +670,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -723,6 +723,7 @@
     "cd":10010,
     "link":false,
     "link_cd":10010,
+    "display_order":100100,
     "CV":"梶原 信也",
     "cv_kana":"かじわら しんや",
     "rarity":"ブロンズ",
@@ -750,7 +751,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -802,6 +802,7 @@
     "cd":10011,
     "link":false,
     "link_cd":10011,
+    "display_order":100110,
     "CV":"宮元 悠里",
     "cv_kana":"みやもと ゆうり",
     "rarity":"レジェンド",
@@ -829,7 +830,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -884,6 +884,7 @@
     "cd":10012,
     "link":false,
     "link_cd":10012,
+    "display_order":100120,
     "CV":"園枝 大輝",
     "cv_kana":"そのえだ だいき",
     "rarity":"シルバー",
@@ -911,7 +912,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -963,6 +963,7 @@
     "cd":10013,
     "link":false,
     "link_cd":10013,
+    "display_order":100130,
     "CV":"堂坂 有希",
     "cv_kana":"どうさか ゆうき",
     "rarity":"シルバー",
@@ -990,7 +991,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -1042,6 +1042,7 @@
     "cd":10014,
     "link":false,
     "link_cd":10014,
+    "display_order":100140,
     "CV":"漢那 仁史",
     "cv_kana":"かんな ひとし",
     "rarity":"ブロンズ",
@@ -1069,7 +1070,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -1121,6 +1121,7 @@
     "cd":10015,
     "link":false,
     "link_cd":10015,
+    "display_order":100150,
     "CV":"池辺 久美子",
     "cv_kana":"いけべ くみこ",
     "rarity":"ゴールド",
@@ -1148,7 +1149,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -1200,6 +1200,7 @@
     "cd":10016,
     "link":false,
     "link_cd":10016,
+    "display_order":100160,
     "CV":"伊藤 舞音",
     "cv_kana":"いとう まおと",
     "rarity":"レジェンド",
@@ -1227,7 +1228,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -1279,6 +1279,7 @@
     "cd":10017,
     "link":false,
     "link_cd":10017,
+    "display_order":100170,
     "CV":"園枝 大輝",
     "cv_kana":"そのえだ だいき",
     "rarity":"レジェンド",
@@ -1306,7 +1307,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -1358,6 +1358,7 @@
     "cd":10019,
     "link":false,
     "link_cd":10019,
+    "display_order":100190,
     "CV":"さかえ りょう",
     "cv_kana":"さかえ りょう",
     "rarity":"レジェンド",
@@ -1385,7 +1386,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -1443,6 +1443,7 @@
     "cd":10020,
     "link":false,
     "link_cd":10020,
+    "display_order":100200,
     "CV":"乾 真由璃",
     "cv_kana":"いぬい まゆり",
     "rarity":"ブロンズ",
@@ -1470,7 +1471,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -1522,6 +1522,7 @@
     "cd":10021,
     "link":false,
     "link_cd":10021,
+    "display_order":100210,
     "CV":"嶺本 翔馬",
     "cv_kana":"みねもと しょうま",
     "rarity":"ゴールド",
@@ -1549,7 +1550,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -1601,6 +1601,7 @@
     "cd":10022,
     "link":false,
     "link_cd":10022,
+    "display_order":100220,
     "CV":"新田 純輝",
     "cv_kana":"にった じゅんき",
     "rarity":"ブロンズ",
@@ -1628,7 +1629,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -1680,6 +1680,7 @@
     "cd":10023,
     "link":false,
     "link_cd":10023,
+    "display_order":100230,
     "CV":"加藤 慎也",
     "cv_kana":"かとう しんや",
     "rarity":"シルバー",
@@ -1707,7 +1708,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -1760,6 +1760,7 @@
     "cd":10024,
     "link":false,
     "link_cd":10024,
+    "display_order":100240,
     "CV":"リア・アマリア",
     "cv_kana":"りあ あまりあ",
     "rarity":"ブロンズ",
@@ -1787,7 +1788,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -1839,6 +1839,7 @@
     "cd":10025,
     "link":false,
     "link_cd":10025,
+    "display_order":100250,
     "CV":"星乃 真衣",
     "cv_kana":"ほしの まい",
     "rarity":"シルバー",
@@ -1866,7 +1867,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -1918,6 +1918,7 @@
     "cd":10026,
     "link":false,
     "link_cd":10026,
+    "display_order":100260,
     "CV":"宮崎 綸",
     "cv_kana":"みやざき りん",
     "rarity":"シルバー",
@@ -1945,7 +1946,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -1997,6 +1997,7 @@
     "cd":10027,
     "link":true,
     "link_cd":10027,
+    "display_order":100270,
     "CV":"彩月 ちさと",
     "cv_kana":"あやつき ちさと",
     "rarity":"ゴールド",
@@ -2024,7 +2025,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -2076,6 +2076,7 @@
     "cd":10028,
     "link":false,
     "link_cd":10028,
+    "display_order":100280,
     "CV":"槙野 旦",
     "cv_kana":"まきの だん",
     "rarity":"シルバー",
@@ -2103,7 +2104,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -2155,6 +2155,7 @@
     "cd":10029,
     "link":false,
     "link_cd":10029,
+    "display_order":100290,
     "CV":"齋藤 響",
     "cv_kana":"さいとう ひびき",
     "rarity":"ブロンズ",
@@ -2182,7 +2183,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -2234,6 +2234,7 @@
     "cd":10030,
     "link":false,
     "link_cd":10030,
+    "display_order":100300,
     "CV":"土居 通聡",
     "cv_kana":"どい みちあき",
     "rarity":"ブロンズ",
@@ -2261,7 +2262,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -2313,6 +2313,7 @@
     "cd":10031,
     "link":false,
     "link_cd":10031,
+    "display_order":100310,
     "CV":"小堀 真生",
     "cv_kana":"こぼり まお",
     "rarity":"ゴールド",
@@ -2340,7 +2341,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -2402,6 +2402,7 @@
     "cd":10101,
     "link":false,
     "link_cd":10101,
+    "display_order":101010,
     "CV":"宮白 桃子",
     "cv_kana":"みやしろ ももこ",
     "rarity":"ゴールド",
@@ -2429,7 +2430,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -2481,6 +2481,7 @@
     "cd":10102,
     "link":false,
     "link_cd":10102,
+    "display_order":101020,
     "CV":"小泉 龍之介",
     "cv_kana":"こいずみ りゅうのすけ",
     "rarity":"ゴールド",
@@ -2508,7 +2509,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -2560,6 +2560,7 @@
     "cd":10103,
     "link":false,
     "link_cd":10103,
+    "display_order":101030,
     "CV":"冠 尚輝",
     "cv_kana":"かんむり なおき",
     "rarity":"シルバー",
@@ -2587,7 +2588,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -2640,6 +2640,7 @@
     "cd":10104,
     "link":false,
     "link_cd":10104,
+    "display_order":101040,
     "CV":"村井 雄治",
     "cv_kana":"むらい ゆうじ",
     "rarity":"ブロンズ",
@@ -2667,7 +2668,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -2719,6 +2719,7 @@
     "cd":10105,
     "link":false,
     "link_cd":10105,
+    "display_order":101050,
     "CV":"秋葉 恭平",
     "cv_kana":"あきば きょうへい",
     "rarity":"レジェンド",
@@ -2746,7 +2747,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -2798,6 +2798,7 @@
     "cd":10201,
     "link":false,
     "link_cd":10201,
+    "display_order":102010,
     "CV":"桃園 りえる",
     "cv_kana":"ももぞの りえる",
     "rarity":"レジェンド",
@@ -2825,7 +2826,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -2877,6 +2877,7 @@
     "cd":10202,
     "link":false,
     "link_cd":10202,
+    "display_order":102020,
     "CV":"川島 慶嗣",
     "cv_kana":"かわしま よしつぐ",
     "rarity":"シルバー",
@@ -2904,7 +2905,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -2956,6 +2956,7 @@
     "cd":10203,
     "link":false,
     "link_cd":10203,
+    "display_order":102030,
     "CV":"村上裕哉",
     "cv_kana":"むらかみ ゆうや",
     "rarity":"ブロンズ",
@@ -2983,7 +2984,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -3035,6 +3035,7 @@
     "cd":10204,
     "link":false,
     "link_cd":10204,
+    "display_order":102040,
     "CV":"島田 健司",
     "cv_kana":"しまだ けんじ",
     "rarity":"ブロンズ",
@@ -3062,7 +3063,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -3114,6 +3114,7 @@
     "cd":10205,
     "link":false,
     "link_cd":10205,
+    "display_order":102050,
     "CV":"中島 弘輝",
     "cv_kana":"なかじま こうき",
     "rarity":"ゴールド",
@@ -3141,7 +3142,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -3193,6 +3193,7 @@
     "cd":10206,
     "link":true,
     "link_cd":10027,
+    "display_order":100275,
     "CV":"杏乃 みはる",
     "cv_kana":"あの みはる",
     "rarity":"ゴールド",
@@ -3220,7 +3221,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -3272,6 +3272,7 @@
     "cd":10301,
     "link":false,
     "link_cd":10301,
+    "display_order":103010,
     "CV":"安東 心",
     "cv_kana":"あんどう しん",
     "rarity":"シルバー",
@@ -3299,7 +3300,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -3351,6 +3351,7 @@
     "cd":10302,
     "link":false,
     "link_cd":10302,
+    "display_order":103020,
     "CV":"大 太郎",
     "cv_kana":"だい たろう",
     "rarity":"ブロンズ",
@@ -3378,7 +3379,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -3430,6 +3430,7 @@
     "cd":10303,
     "link":false,
     "link_cd":10303,
+    "display_order":103030,
     "CV":"木戸 亮太",
     "cv_kana":"きど りょうた",
     "rarity":"ゴールド",
@@ -3457,7 +3458,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -3509,6 +3509,7 @@
     "cd":10304,
     "link":false,
     "link_cd":10304,
+    "display_order":103040,
     "CV":"山口 晶士",
     "cv_kana":"やまぐち まさし",
     "rarity":"ゴールド",
@@ -3536,7 +3537,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -3588,6 +3588,7 @@
     "cd":10305,
     "link":false,
     "link_cd":10305,
+    "display_order":103050,
     "CV":"吉村 伊織",
     "cv_kana":"よしむら いおり",
     "rarity":"ブロンズ",
@@ -3615,7 +3616,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -3667,6 +3667,7 @@
     "cd":10306,
     "link":false,
     "link_cd":10306,
+    "display_order":103060,
     "CV":"山之内 宏樹",
     "cv_kana":"やまのうち ひろき",
     "rarity":"レジェンド",
@@ -3694,7 +3695,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -3753,6 +3753,7 @@
     "cd":10307,
     "link":false,
     "link_cd":10307,
+    "display_order":103070,
     "CV":"冠 尚輝",
     "cv_kana":"かんむり なおき",
     "rarity":"レジェンド",
@@ -3780,7 +3781,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -3834,6 +3834,7 @@
     "cd":10308,
     "link":false,
     "link_cd":10308,
+    "display_order":103080,
     "CV":"黒鉄 てつ",
     "cv_kana":"くろがね てつ",
     "rarity":"シルバー",
@@ -3861,7 +3862,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -3913,6 +3913,7 @@
     "cd":10309,
     "link":false,
     "link_cd":10309,
+    "display_order":103090,
     "CV":"小林 全",
     "cv_kana":"こばやし ぜん",
     "rarity":"レジェンド",
@@ -3940,7 +3941,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -3992,6 +3992,7 @@
     "cd":10310,
     "link":false,
     "link_cd":10310,
+    "display_order":103100,
     "CV":"白城 もえの",
     "cv_kana":"しらき もえの",
     "rarity":"ブロンズ",
@@ -4019,7 +4020,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -4071,6 +4071,7 @@
     "cd":10311,
     "link":false,
     "link_cd":10311,
+    "display_order":103110,
     "CV":"守 将悟",
     "cv_kana":"もり しょうご",
     "rarity":"シルバー",
@@ -4098,7 +4099,6 @@
     "power_effect":"BOTH",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -4151,6 +4151,7 @@
     "cd":10312,
     "link":false,
     "link_cd":10312,
+    "display_order":103120,
     "CV":"伊藤 翔",
     "cv_kana":"いとう しょう",
     "rarity":"シルバー",
@@ -4178,7 +4179,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -4230,6 +4230,7 @@
     "cd":10313,
     "link":false,
     "link_cd":10313,
+    "display_order":103130,
     "CV":"知杏 芽美",
     "cv_kana":"ちあん めみ",
     "rarity":"ゴールド",
@@ -4257,7 +4258,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -4309,6 +4309,7 @@
     "cd":10401,
     "link":false,
     "link_cd":10401,
+    "display_order":104010,
     "CV":"西門 志織",
     "cv_kana":"さいもん しおり",
     "rarity":"ゴールド",
@@ -4336,7 +4337,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -4388,6 +4388,7 @@
     "cd":10402,
     "link":false,
     "link_cd":10402,
+    "display_order":104020,
     "CV":"嶋原 彩心",
     "cv_kana":"しまはら あやみ",
     "rarity":"ブロンズ",
@@ -4415,7 +4416,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -4470,6 +4470,7 @@
     "cd":10403,
     "link":false,
     "link_cd":10403,
+    "display_order":104030,
     "CV":"五十嵐 鳴",
     "cv_kana":"いがらし めい",
     "rarity":"シルバー",
@@ -4497,7 +4498,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -4549,6 +4549,7 @@
     "cd":10404,
     "link":false,
     "link_cd":10404,
+    "display_order":104040,
     "CV":"新崎 瑞季",
     "cv_kana":"しんざき みずき",
     "rarity":"シルバー",
@@ -4576,7 +4577,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -4632,6 +4632,7 @@
     "cd":10405,
     "link":false,
     "link_cd":10405,
+    "display_order":104050,
     "CV":"春瀬 なつみ",
     "cv_kana":"はるせ なつみ",
     "rarity":"レジェンド",
@@ -4659,7 +4660,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -4711,6 +4711,7 @@
     "cd":10406,
     "link":false,
     "link_cd":10406,
+    "display_order":104060,
     "CV":"小澤 麗那",
     "cv_kana":"おざわ れいな",
     "rarity":"レジェンド",
@@ -4738,7 +4739,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -4790,6 +4790,7 @@
     "cd":10407,
     "link":false,
     "link_cd":10407,
+    "display_order":104070,
     "CV":"酒井 玲",
     "cv_kana":"さかい れい",
     "rarity":"ゴールド",
@@ -4817,7 +4818,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -4873,6 +4873,7 @@
     "cd":10408,
     "link":false,
     "link_cd":10408,
+    "display_order":104080,
     "CV":"夏生",
     "cv_kana":"なつき",
     "rarity":"ブロンズ",
@@ -4900,7 +4901,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -4952,6 +4952,7 @@
     "cd":10409,
     "link":false,
     "link_cd":10409,
+    "display_order":104090,
     "CV":"武笠 友美",
     "cv_kana":"たけがさ ともみ",
     "rarity":"ゴールド",
@@ -4979,7 +4980,6 @@
     "power_effect":"BOTH",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -5032,6 +5032,7 @@
     "cd":10410,
     "link":false,
     "link_cd":10410,
+    "display_order":104100,
     "CV":"廣庭 渓斗",
     "cv_kana":"ひろにわ けいと",
     "rarity":"シルバー",
@@ -5059,7 +5060,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -5112,6 +5112,7 @@
     "cd":10411,
     "link":false,
     "link_cd":10411,
+    "display_order":104110,
     "CV":"綾野 情司",
     "cv_kana":"あやの じょうじ",
     "rarity":"ゴールド",
@@ -5139,7 +5140,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -5191,6 +5191,7 @@
     "cd":10412,
     "link":false,
     "link_cd":10412,
+    "display_order":104120,
     "CV":"川村 海乃",
     "cv_kana":"かわむら うみの",
     "rarity":"レジェンド",
@@ -5218,7 +5219,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -5270,6 +5270,7 @@
     "cd":10413,
     "link":false,
     "link_cd":10413,
+    "display_order":104130,
     "CV":"レノ 聡",
     "cv_kana":"れの さとし",
     "rarity":"ブロンズ",
@@ -5297,7 +5298,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -5349,6 +5349,7 @@
     "cd":20001,
     "link":false,
     "link_cd":20001,
+    "display_order":200010,
     "CV":"茶熊 にじ",
     "cv_kana":"ちゃぐま にじ",
     "rarity":"ゴールド",
@@ -5376,7 +5377,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -5428,6 +5428,7 @@
     "cd":20002,
     "link":false,
     "link_cd":20002,
+    "display_order":200020,
     "CV":"乙幡 美成",
     "cv_kana":"おとはた みなり",
     "rarity":"ゴールド",
@@ -5455,7 +5456,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -5507,6 +5507,7 @@
     "cd":20003,
     "link":false,
     "link_cd":20003,
+    "display_order":200030,
     "CV":"鷲尾 侑南",
     "cv_kana":"わしお ゆうな",
     "rarity":"レジェンド",
@@ -5534,7 +5535,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -5586,6 +5586,7 @@
     "cd":20004,
     "link":false,
     "link_cd":20004,
+    "display_order":200040,
     "CV":"橋本 千明",
     "cv_kana":"はしもと ちあき",
     "rarity":"シルバー",
@@ -5613,7 +5614,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -5665,6 +5665,7 @@
     "cd":20005,
     "link":false,
     "link_cd":20005,
+    "display_order":200050,
     "CV":"宮元 悠里",
     "cv_kana":"みやもと ゆうり",
     "rarity":"ブロンズ",
@@ -5692,7 +5693,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -5744,6 +5744,7 @@
     "cd":20006,
     "link":false,
     "link_cd":20006,
+    "display_order":200060,
     "CV":"五十嵐 鳴",
     "cv_kana":"いがらし めい",
     "rarity":"ブロンズ",
@@ -5771,7 +5772,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -5823,6 +5823,7 @@
     "cd":20007,
     "link":false,
     "link_cd":20007,
+    "display_order":200070,
     "CV":"音羽 れの",
     "cv_kana":"おとわ れの",
     "rarity":"シルバー",
@@ -5850,7 +5851,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -5902,6 +5902,7 @@
     "cd":20008,
     "link":false,
     "link_cd":20008,
+    "display_order":200080,
     "CV":"二階堂 結",
     "cv_kana":"にかいどう ゆい",
     "rarity":"レジェンド",
@@ -5929,7 +5930,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":4,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -5955,7 +5955,7 @@
       },
       "freeBurn":{
         "values":[
-
+          4
         ],
         "repeat":null,
         "defaultOff":false
@@ -5981,6 +5981,7 @@
     "cd":20009,
     "link":false,
     "link_cd":20009,
+    "display_order":200090,
     "CV":"CVなし",
     "cv_kana":"CVなし",
     "rarity":"レジェンド",
@@ -6008,7 +6009,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -6063,6 +6063,7 @@
     "cd":20010,
     "link":false,
     "link_cd":20010,
+    "display_order":200100,
     "CV":"柏木 智仁",
     "cv_kana":"かしわぎ ともひと",
     "rarity":"ブロンズ",
@@ -6090,7 +6091,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":"1,3",
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -6116,7 +6116,8 @@
       },
       "freeBurn":{
         "values":[
-
+          1,
+          3
         ],
         "repeat":null,
         "defaultOff":false
@@ -6142,6 +6143,7 @@
     "cd":20011,
     "link":false,
     "link_cd":20011,
+    "display_order":200110,
     "CV":"都帆 衿朱",
     "cv_kana":"とほ えりす",
     "rarity":"シルバー",
@@ -6169,7 +6171,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -6221,6 +6222,7 @@
     "cd":20012,
     "link":false,
     "link_cd":20012,
+    "display_order":200120,
     "CV":"橘高 けい",
     "cv_kana":"きだか けい",
     "rarity":"ゴールド",
@@ -6248,7 +6250,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":"2*",
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -6276,7 +6277,9 @@
         "values":[
 
         ],
-        "repeat":null,
+        "repeat":{
+          "value":2
+        },
         "defaultOff":false
       },
       "lethalBurn":{
@@ -6300,6 +6303,7 @@
     "cd":20013,
     "link":false,
     "link_cd":20013,
+    "display_order":200130,
     "CV":"朝香 心",
     "cv_kana":"あさか こころ",
     "rarity":"レジェンド",
@@ -6327,7 +6331,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -6379,6 +6382,7 @@
     "cd":20014,
     "link":false,
     "link_cd":20014,
+    "display_order":200140,
     "CV":"乙幡 美成",
     "cv_kana":"おとはた みなり",
     "rarity":"ゴールド",
@@ -6406,7 +6410,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -6458,6 +6461,7 @@
     "cd":20015,
     "link":false,
     "link_cd":20015,
+    "display_order":200150,
     "CV":"前内 孝文",
     "cv_kana":"まえうち たかふみ",
     "rarity":"シルバー",
@@ -6485,7 +6489,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -6537,6 +6540,7 @@
     "cd":20016,
     "link":false,
     "link_cd":20016,
+    "display_order":200160,
     "CV":"宮崎 綸",
     "cv_kana":"みやざき りん",
     "rarity":"ブロンズ",
@@ -6564,7 +6568,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -6616,6 +6619,7 @@
     "cd":20017,
     "link":true,
     "link_cd":20017,
+    "display_order":200170,
     "CV":"あまの あきこ",
     "cv_kana":"あまの あきこ",
     "rarity":"ゴールド",
@@ -6643,7 +6647,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -6695,6 +6698,7 @@
     "cd":20018,
     "link":false,
     "link_cd":20018,
+    "display_order":200180,
     "CV":"村上 紀生",
     "cv_kana":"むらかみ のりお",
     "rarity":"ゴールド",
@@ -6722,7 +6726,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -6774,6 +6777,7 @@
     "cd":20019,
     "link":false,
     "link_cd":20019,
+    "display_order":200190,
     "CV":"池辺 久美子",
     "cv_kana":"いけべ くみこ",
     "rarity":"レジェンド",
@@ -6801,7 +6805,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -6853,6 +6856,7 @@
     "cd":20020,
     "link":false,
     "link_cd":20020,
+    "display_order":200200,
     "CV":"池 ちさ子",
     "cv_kana":"いけ ちさこ",
     "rarity":"シルバー",
@@ -6880,7 +6884,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -6932,6 +6935,7 @@
     "cd":20021,
     "link":false,
     "link_cd":20021,
+    "display_order":200210,
     "CV":"CVなし",
     "cv_kana":"CVなし",
     "rarity":"ブロンズ",
@@ -6959,7 +6963,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -7011,6 +7014,7 @@
     "cd":20022,
     "link":false,
     "link_cd":20022,
+    "display_order":200220,
     "CV":"朝香 心",
     "cv_kana":"あさか こころ",
     "rarity":"ブロンズ",
@@ -7038,7 +7042,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -7090,6 +7093,7 @@
     "cd":20023,
     "link":false,
     "link_cd":20023,
+    "display_order":200230,
     "CV":"闇 子丹",
     "cv_kana":"えん したん",
     "rarity":"ブロンズ",
@@ -7117,7 +7121,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -7169,6 +7172,7 @@
     "cd":20024,
     "link":false,
     "link_cd":20024,
+    "display_order":200240,
     "CV":"福田 聖月",
     "cv_kana":"ふくだ みつき",
     "rarity":"ブロンズ",
@@ -7196,7 +7200,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -7248,6 +7251,7 @@
     "cd":20025,
     "link":false,
     "link_cd":20025,
+    "display_order":200250,
     "CV":"加藤 慎也",
     "cv_kana":"かとう しんや",
     "rarity":"レジェンド",
@@ -7275,7 +7279,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -7330,6 +7333,7 @@
     "cd":20026,
     "link":false,
     "link_cd":20026,
+    "display_order":200260,
     "CV":"彩月 ちさと",
     "cv_kana":"あやつき ちさと",
     "rarity":"ゴールド",
@@ -7357,7 +7361,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -7409,6 +7412,7 @@
     "cd":20027,
     "link":false,
     "link_cd":20027,
+    "display_order":200270,
     "CV":"土居 通聡",
     "cv_kana":"どい みちあき",
     "rarity":"シルバー",
@@ -7436,7 +7440,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -7488,6 +7491,7 @@
     "cd":20028,
     "link":false,
     "link_cd":20028,
+    "display_order":200280,
     "CV":"堂坂 有希",
     "cv_kana":"どうさか ゆうき",
     "rarity":"シルバー",
@@ -7515,7 +7519,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -7567,6 +7570,7 @@
     "cd":20029,
     "link":false,
     "link_cd":20029,
+    "display_order":200290,
     "CV":"さかえ りょう",
     "cv_kana":"さかえ りょう",
     "rarity":"ブロンズ",
@@ -7594,7 +7598,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -7646,6 +7649,7 @@
     "cd":20030,
     "link":false,
     "link_cd":20030,
+    "display_order":200300,
     "CV":"伊咲 いおり",
     "cv_kana":"いさき いおり",
     "rarity":"シルバー",
@@ -7673,7 +7677,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -7725,6 +7728,7 @@
     "cd":20101,
     "link":false,
     "link_cd":20101,
+    "display_order":201010,
     "CV":"小戸森 さらり",
     "cv_kana":"こともり さらり",
     "rarity":"シルバー",
@@ -7752,7 +7756,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -7804,6 +7807,7 @@
     "cd":20102,
     "link":false,
     "link_cd":20102,
+    "display_order":201020,
     "CV":"下鶴 直幸",
     "cv_kana":"しもづる なおゆき",
     "rarity":"シルバー",
@@ -7831,7 +7835,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -7883,6 +7886,7 @@
     "cd":20103,
     "link":false,
     "link_cd":20103,
+    "display_order":201030,
     "CV":"百瀬 安由未",
     "cv_kana":"ももせ あゆみ",
     "rarity":"シルバー",
@@ -7910,7 +7914,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -7962,6 +7965,7 @@
     "cd":20104,
     "link":false,
     "link_cd":20104,
+    "display_order":201040,
     "CV":"金田 智紀",
     "cv_kana":"かなだ ともき",
     "rarity":"ブロンズ",
@@ -7989,7 +7993,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -8041,6 +8044,7 @@
     "cd":20105,
     "link":false,
     "link_cd":20105,
+    "display_order":201050,
     "CV":"ましろ りょう",
     "cv_kana":"ましろ りょう",
     "rarity":"レジェンド",
@@ -8068,7 +8072,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -8120,6 +8123,7 @@
     "cd":20106,
     "link":true,
     "link_cd":20017,
+    "display_order":200175,
     "CV":"蓬莱 エマ",
     "cv_kana":"ほうらい えま",
     "rarity":"ゴールド",
@@ -8147,7 +8151,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -8199,6 +8202,7 @@
     "cd":20201,
     "link":false,
     "link_cd":20201,
+    "display_order":202010,
     "CV":"和泉 琴音",
     "cv_kana":"いずみ ことね",
     "rarity":"ゴールド",
@@ -8226,7 +8230,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -8278,6 +8281,7 @@
     "cd":20202,
     "link":false,
     "link_cd":20202,
+    "display_order":202020,
     "CV":"桃園 りえる",
     "cv_kana":"ももぞの りえる",
     "rarity":"シルバー",
@@ -8305,7 +8309,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -8357,6 +8360,7 @@
     "cd":20203,
     "link":false,
     "link_cd":20203,
+    "display_order":202030,
     "CV":"平尾 夏愛",
     "cv_kana":"ひらお なつめ",
     "rarity":"ブロンズ",
@@ -8384,7 +8388,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -8436,6 +8439,7 @@
     "cd":20204,
     "link":false,
     "link_cd":20204,
+    "display_order":202040,
     "CV":"鴉紋 ゆうく",
     "cv_kana":"あもん ゆうく",
     "rarity":"レジェンド",
@@ -8463,7 +8467,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -8515,6 +8518,7 @@
     "cd":20205,
     "link":false,
     "link_cd":20205,
+    "display_order":202050,
     "CV":"中島 弘輝",
     "cv_kana":"なかじま こうき",
     "rarity":"ゴールド",
@@ -8542,7 +8546,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -8597,6 +8600,7 @@
     "cd":20206,
     "link":false,
     "link_cd":20206,
+    "display_order":202060,
     "CV":"川島 慶嗣",
     "cv_kana":"かわしま よしつぐ",
     "rarity":"シルバー",
@@ -8624,7 +8628,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -8676,6 +8679,7 @@
     "cd":20207,
     "link":false,
     "link_cd":20207,
+    "display_order":202070,
     "CV":"法元 明菜",
     "cv_kana":"ほうもと あきな",
     "rarity":"レジェンド",
@@ -8703,7 +8707,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -8759,6 +8762,7 @@
     "cd":20208,
     "link":false,
     "link_cd":20208,
+    "display_order":202080,
     "CV":"中澤 宏佑",
     "cv_kana":"なかざわ こうすけ",
     "rarity":"ブロンズ",
@@ -8786,7 +8790,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -8838,6 +8841,7 @@
     "cd":20209,
     "link":false,
     "link_cd":20209,
+    "display_order":202090,
     "CV":"犬丸 義貴",
     "cv_kana":"いぬまる よしき",
     "rarity":"ブロンズ",
@@ -8865,7 +8869,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -8917,6 +8920,7 @@
     "cd":20210,
     "link":false,
     "link_cd":20210,
+    "display_order":202100,
     "CV":"篠原 なるみ",
     "cv_kana":"しのはら なるみ",
     "rarity":"シルバー",
@@ -8944,7 +8948,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -8996,6 +8999,7 @@
     "cd":20211,
     "link":false,
     "link_cd":20211,
+    "display_order":202110,
     "CV":"高川 みな",
     "cv_kana":"たかがわ みな",
     "rarity":"シルバー",
@@ -9023,7 +9027,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -9075,6 +9078,7 @@
     "cd":20212,
     "link":false,
     "link_cd":20212,
+    "display_order":202120,
     "CV":"島田 健司",
     "cv_kana":"しまだ けんじ",
     "rarity":"レジェンド",
@@ -9102,7 +9106,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -9157,6 +9160,7 @@
     "cd":20213,
     "link":false,
     "link_cd":20213,
+    "display_order":202130,
     "CV":"九条 尊",
     "cv_kana":"くじょう たける",
     "rarity":"ゴールド",
@@ -9184,7 +9188,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -9236,6 +9239,7 @@
     "cd":20301,
     "link":false,
     "link_cd":20301,
+    "display_order":203010,
     "CV":"宮咲 あかり",
     "cv_kana":"みやざき あかり",
     "rarity":"シルバー",
@@ -9263,7 +9267,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -9315,6 +9318,7 @@
     "cd":20302,
     "link":false,
     "link_cd":20302,
+    "display_order":203020,
     "CV":"阿部 開",
     "cv_kana":"あべ かい",
     "rarity":"ブロンズ",
@@ -9342,7 +9346,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -9394,6 +9397,7 @@
     "cd":20303,
     "link":false,
     "link_cd":20303,
+    "display_order":203030,
     "CV":"塙 有咲",
     "cv_kana":"はなわ ありさ",
     "rarity":"レジェンド",
@@ -9421,7 +9425,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -9473,6 +9476,7 @@
     "cd":20304,
     "link":false,
     "link_cd":20304,
+    "display_order":203040,
     "CV":"知杏 芽美",
     "cv_kana":"ちあん めみ",
     "rarity":"シルバー",
@@ -9500,7 +9504,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -9552,6 +9555,7 @@
     "cd":20305,
     "link":false,
     "link_cd":20305,
+    "display_order":203050,
     "CV":"守 将悟",
     "cv_kana":"もり しょうご",
     "rarity":"シルバー",
@@ -9579,7 +9583,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -9631,6 +9634,7 @@
     "cd":20401,
     "link":false,
     "link_cd":20401,
+    "display_order":204010,
     "CV":"西門 志織",
     "cv_kana":"さいもん しおり",
     "rarity":"ゴールド",
@@ -9658,7 +9662,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -9710,6 +9713,7 @@
     "cd":20402,
     "link":false,
     "link_cd":20402,
+    "display_order":204020,
     "CV":"酒井 玲",
     "cv_kana":"さかい れい",
     "rarity":"シルバー",
@@ -9737,7 +9741,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -9789,6 +9792,7 @@
     "cd":20403,
     "link":false,
     "link_cd":20403,
+    "display_order":204030,
     "CV":"レノ 聡",
     "cv_kana":"れの さとし",
     "rarity":"シルバー",
@@ -9816,7 +9820,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -9868,6 +9871,7 @@
     "cd":20404,
     "link":false,
     "link_cd":20404,
+    "display_order":204040,
     "CV":"川村 海乃",
     "cv_kana":"かわむら うみの",
     "rarity":"ブロンズ",
@@ -9895,7 +9899,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -9947,6 +9950,7 @@
     "cd":20405,
     "link":false,
     "link_cd":20405,
+    "display_order":204050,
     "CV":"新崎 瑞季",
     "cv_kana":"しんざき みずき",
     "rarity":"レジェンド",
@@ -9974,7 +9978,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -10027,6 +10030,7 @@
     "cd":20406,
     "link":false,
     "link_cd":20406,
+    "display_order":204060,
     "CV":"CVなし",
     "cv_kana":"CVなし",
     "rarity":"ゴールド",
@@ -10054,7 +10058,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -10106,6 +10109,7 @@
     "cd":30001,
     "link":false,
     "link_cd":30001,
+    "display_order":300010,
     "CV":"宮内 倖羽",
     "cv_kana":"みやうち こはね",
     "rarity":"ゴールド",
@@ -10133,7 +10137,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -10185,6 +10188,7 @@
     "cd":30002,
     "link":false,
     "link_cd":30002,
+    "display_order":300020,
     "CV":"橘 立夏",
     "cv_kana":"たちばな りっか",
     "rarity":"ブロンズ",
@@ -10212,7 +10216,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -10264,6 +10267,7 @@
     "cd":30003,
     "link":false,
     "link_cd":30003,
+    "display_order":300030,
     "CV":"成宮 杏",
     "cv_kana":"なるみや あん",
     "rarity":"シルバー",
@@ -10291,7 +10295,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -10343,6 +10346,7 @@
     "cd":30004,
     "link":false,
     "link_cd":30004,
+    "display_order":300040,
     "CV":"都帆 衿朱",
     "cv_kana":"とほ えりす",
     "rarity":"レジェンド",
@@ -10370,7 +10374,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -10422,6 +10425,7 @@
     "cd":30005,
     "link":false,
     "link_cd":30005,
+    "display_order":300050,
     "CV":"都帆 衿朱",
     "cv_kana":"とほ えりす",
     "rarity":"レジェンド",
@@ -10449,7 +10453,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -10501,6 +10504,7 @@
     "cd":30006,
     "link":false,
     "link_cd":30006,
+    "display_order":300060,
     "CV":"一寺 美穂",
     "cv_kana":"いちでら みほ",
     "rarity":"ブロンズ",
@@ -10528,7 +10532,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -10580,6 +10583,7 @@
     "cd":30007,
     "link":false,
     "link_cd":30007,
+    "display_order":300070,
     "CV":"二階堂 結",
     "cv_kana":"にかいどう ゆい",
     "rarity":"ゴールド",
@@ -10607,7 +10611,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -10659,6 +10662,7 @@
     "cd":30008,
     "link":false,
     "link_cd":30008,
+    "display_order":300080,
     "CV":"彩月 ちさと",
     "cv_kana":"あやつき ちさと",
     "rarity":"シルバー",
@@ -10686,7 +10690,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -10738,6 +10741,7 @@
     "cd":30009,
     "link":false,
     "link_cd":30009,
+    "display_order":300090,
     "CV":"一寺 美穂",
     "cv_kana":"いちでら みほ",
     "rarity":"レジェンド",
@@ -10765,7 +10769,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -10817,6 +10820,7 @@
     "cd":30010,
     "link":false,
     "link_cd":30010,
+    "display_order":300100,
     "CV":"前内 孝文",
     "cv_kana":"まえうち たかふみ",
     "rarity":"シルバー",
@@ -10844,7 +10848,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -10896,6 +10899,7 @@
     "cd":30011,
     "link":false,
     "link_cd":30011,
+    "display_order":300110,
     "CV":"福田 聖月",
     "cv_kana":"ふくだ みつき",
     "rarity":"ブロンズ",
@@ -10923,7 +10927,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -10975,6 +10978,7 @@
     "cd":30012,
     "link":false,
     "link_cd":30012,
+    "display_order":300120,
     "CV":"池 ちさ子",
     "cv_kana":"いけ ちさこ",
     "rarity":"シルバー",
@@ -11002,7 +11006,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -11054,6 +11057,7 @@
     "cd":30013,
     "link":false,
     "link_cd":30013,
+    "display_order":300130,
     "CV":"福田 聖月",
     "cv_kana":"ふくだ みつき",
     "rarity":"ゴールド",
@@ -11081,7 +11085,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -11133,6 +11136,7 @@
     "cd":30014,
     "link":false,
     "link_cd":30014,
+    "display_order":300140,
     "CV":"一 潤",
     "cv_kana":"いち じゅん",
     "rarity":"ブロンズ",
@@ -11160,7 +11164,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -11212,6 +11215,7 @@
     "cd":30015,
     "link":false,
     "link_cd":30015,
+    "display_order":300150,
     "CV":"柏木 智仁",
     "cv_kana":"かしわぎ ともひと",
     "rarity":"レジェンド",
@@ -11239,7 +11243,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -11291,6 +11294,7 @@
     "cd":30016,
     "link":false,
     "link_cd":30016,
+    "display_order":300160,
     "CV":"園枝 大輝",
     "cv_kana":"そのえだ だいき",
     "rarity":"ゴールド",
@@ -11318,7 +11322,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -11370,6 +11373,7 @@
     "cd":30017,
     "link":false,
     "link_cd":30017,
+    "display_order":300170,
     "CV":"小堀 真生",
     "cv_kana":"こぼり まお",
     "rarity":"レジェンド",
@@ -11397,7 +11401,6 @@
     "power_effect":"",
     "mana_effect":"UP",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -11449,6 +11452,7 @@
     "cd":30018,
     "link":false,
     "link_cd":30018,
+    "display_order":300180,
     "CV":"漢那 仁史",
     "cv_kana":"かんな ひとし",
     "rarity":"シルバー",
@@ -11476,7 +11480,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -11529,6 +11532,7 @@
     "cd":30019,
     "link":false,
     "link_cd":30019,
+    "display_order":300190,
     "CV":"津々良 篤",
     "cv_kana":"つづら あつし",
     "rarity":"レジェンド",
@@ -11556,7 +11560,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -11608,6 +11611,7 @@
     "cd":30020,
     "link":false,
     "link_cd":30020,
+    "display_order":300200,
     "CV":"槙野 旦",
     "cv_kana":"まきの だん",
     "rarity":"ブロンズ",
@@ -11635,7 +11639,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -11687,6 +11690,7 @@
     "cd":30021,
     "link":false,
     "link_cd":30021,
+    "display_order":300210,
     "CV":"音羽 れの",
     "cv_kana":"おとわ れの",
     "rarity":"ブロンズ",
@@ -11714,7 +11718,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -11766,6 +11769,7 @@
     "cd":30022,
     "link":false,
     "link_cd":30022,
+    "display_order":300220,
     "CV":"土居 通聡",
     "cv_kana":"どい みちあき",
     "rarity":"ブロンズ",
@@ -11793,7 +11797,6 @@
     "power_effect":"",
     "mana_effect":"UP",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -11845,6 +11848,7 @@
     "cd":30023,
     "link":false,
     "link_cd":30023,
+    "display_order":300230,
     "CV":"乾 真由璃",
     "cv_kana":"いぬい まゆり",
     "rarity":"ブロンズ",
@@ -11872,7 +11876,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -11924,6 +11927,7 @@
     "cd":30024,
     "link":true,
     "link_cd":30024,
+    "display_order":300240,
     "CV":"梶原 信也",
     "cv_kana":"かじわら しんや",
     "rarity":"ゴールド",
@@ -11951,7 +11955,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -12003,6 +12006,7 @@
     "cd":30025,
     "link":false,
     "link_cd":30025,
+    "display_order":300250,
     "CV":"積木 瑞希",
     "cv_kana":"つみき みずき",
     "rarity":"シルバー",
@@ -12030,7 +12034,6 @@
     "power_effect":"",
     "mana_effect":"UP",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -12082,6 +12085,7 @@
     "cd":30026,
     "link":false,
     "link_cd":30026,
+    "display_order":300260,
     "CV":"成宮 杏",
     "cv_kana":"なるみや あん",
     "rarity":"ゴールド",
@@ -12109,7 +12113,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -12161,6 +12164,7 @@
     "cd":30027,
     "link":false,
     "link_cd":30027,
+    "display_order":300270,
     "CV":"朝香 心",
     "cv_kana":"あさか こころ",
     "rarity":"ゴールド",
@@ -12188,7 +12192,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -12240,6 +12243,7 @@
     "cd":30028,
     "link":false,
     "link_cd":30028,
+    "display_order":300280,
     "CV":"飯嶋 涼夏",
     "cv_kana":"いいじま すずか",
     "rarity":"シルバー",
@@ -12267,7 +12271,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -12319,6 +12322,7 @@
     "cd":30029,
     "link":false,
     "link_cd":30029,
+    "display_order":300290,
     "CV":"林 祐人",
     "cv_kana":"はやし ゆうと",
     "rarity":"シルバー",
@@ -12346,7 +12350,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -12398,6 +12401,7 @@
     "cd":30030,
     "link":false,
     "link_cd":30030,
+    "display_order":300300,
     "CV":"槙野 旦",
     "cv_kana":"まきの だん",
     "rarity":"ブロンズ",
@@ -12425,7 +12429,6 @@
     "power_effect":"",
     "mana_effect":"UP",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -12471,12 +12474,13 @@
   },
   {
     "version":2,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-07-16",
     "pack_name":"Beyond the Sanctuary 「聖域の先へ」",
     "cd":30101,
     "link":false,
     "link_cd":30101,
+    "display_order":301010,
     "CV":"野花 ゆうか",
     "cv_kana":"のばな ゆうか",
     "rarity":"ブロンズ",
@@ -12504,7 +12508,6 @@
     "power_effect":"",
     "mana_effect":"UP",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -12544,9 +12547,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/30101.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/30101.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":2,
@@ -12556,6 +12559,7 @@
     "cd":30102,
     "link":false,
     "link_cd":30102,
+    "display_order":301020,
     "CV":"秋葉 恭平",
     "cv_kana":"あきば きょうへい",
     "rarity":"ゴールド",
@@ -12583,7 +12587,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -12635,6 +12638,7 @@
     "cd":30103,
     "link":false,
     "link_cd":30103,
+    "display_order":301030,
     "CV":"藤咲 果乃",
     "cv_kana":"ふじさき かの",
     "rarity":"シルバー",
@@ -12662,7 +12666,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -12714,6 +12717,7 @@
     "cd":30104,
     "link":false,
     "link_cd":30104,
+    "display_order":301040,
     "CV":"村井 雄治",
     "cv_kana":"むらい ゆうじ",
     "rarity":"レジェンド",
@@ -12741,7 +12745,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -12787,12 +12790,13 @@
   },
   {
     "version":2,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-07-16",
     "pack_name":"Beyond the Sanctuary 「聖域の先へ」",
     "cd":30105,
     "link":false,
     "link_cd":30105,
+    "display_order":301050,
     "CV":"日笠 陽子",
     "cv_kana":"ひかさ ようこ",
     "rarity":"レジェンド",
@@ -12820,7 +12824,6 @@
     "power_effect":"",
     "mana_effect":"DOWN",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -12872,6 +12875,7 @@
     "cd":30106,
     "link":false,
     "link_cd":30106,
+    "display_order":301060,
     "CV":"関口 理咲",
     "cv_kana":"せきぐち りさき",
     "rarity":"ゴールド",
@@ -12899,7 +12903,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -12951,6 +12954,7 @@
     "cd":30107,
     "link":false,
     "link_cd":30107,
+    "display_order":301070,
     "CV":"森永 翼",
     "cv_kana":"もりなが つばさ",
     "rarity":"シルバー",
@@ -12978,7 +12982,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -13031,6 +13034,7 @@
     "cd":30108,
     "link":false,
     "link_cd":30108,
+    "display_order":301080,
     "CV":"宮白 桃子",
     "cv_kana":"みやしろ ももこ",
     "rarity":"シルバー",
@@ -13058,7 +13062,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -13110,6 +13113,7 @@
     "cd":30109,
     "link":false,
     "link_cd":30109,
+    "display_order":301090,
     "CV":"荒木 藍加",
     "cv_kana":"あらき あいか",
     "rarity":"ゴールド",
@@ -13137,7 +13141,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -13189,6 +13192,7 @@
     "cd":30110,
     "link":false,
     "link_cd":30110,
+    "display_order":301100,
     "CV":"ましろ りょう",
     "cv_kana":"ましろ りょう",
     "rarity":"ブロンズ",
@@ -13197,7 +13201,7 @@
     "type":"ブロッカー",
     "name":"風花森の門番",
     "cost":4,
-    "power":16,
+    "power":14,
     "effect_name1":"■手札発動■",
     "effect_text1":"相手の効果でカードを選ぶ時、自分の手札に「風花森の聖獣」があれば、可能であればこのカードを選択する。",
     "effect_name2":null,
@@ -13216,7 +13220,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -13268,6 +13271,7 @@
     "cd":30111,
     "link":false,
     "link_cd":30111,
+    "display_order":301110,
     "CV":"百瀬 安由未",
     "cv_kana":"ももせ あゆみ",
     "rarity":"レジェンド",
@@ -13295,7 +13299,6 @@
     "power_effect":"",
     "mana_effect":"UP",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -13347,6 +13350,7 @@
     "cd":30112,
     "link":false,
     "link_cd":30112,
+    "display_order":301120,
     "CV":"冠 尚輝",
     "cv_kana":"かんむり なおき",
     "rarity":"ブロンズ",
@@ -13374,7 +13378,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -13426,6 +13429,7 @@
     "cd":30113,
     "link":false,
     "link_cd":30113,
+    "display_order":301130,
     "CV":"小泉 龍之介",
     "cv_kana":"こいずみ りゅうのすけ",
     "rarity":"シルバー",
@@ -13453,7 +13457,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -13500,12 +13503,13 @@
   },
   {
     "version":3,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-09-15",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":30201,
     "link":false,
     "link_cd":30201,
+    "display_order":302010,
     "CV":"ユルドゥズ 香音",
     "cv_kana":"ゆるどぅず かのん",
     "rarity":"シルバー",
@@ -13533,7 +13537,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -13573,9 +13576,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/30201.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/30201.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":3,
@@ -13585,6 +13588,7 @@
     "cd":30202,
     "link":false,
     "link_cd":30202,
+    "display_order":302020,
     "CV":"中澤 宏佑",
     "cv_kana":"なかざわ こうすけ",
     "rarity":"ブロンズ",
@@ -13612,7 +13616,6 @@
     "power_effect":"BOTH",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -13664,6 +13667,7 @@
     "cd":30203,
     "link":false,
     "link_cd":30203,
+    "display_order":302030,
     "CV":"森浦 啓悟",
     "cv_kana":"もりうら けいご",
     "rarity":"シルバー",
@@ -13691,7 +13695,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"UP",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -13743,6 +13746,7 @@
     "cd":30204,
     "link":false,
     "link_cd":30204,
+    "display_order":302040,
     "CV":"和泉 琴音",
     "cv_kana":"いずみ ことね",
     "rarity":"レジェンド",
@@ -13770,7 +13774,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -13822,6 +13825,7 @@
     "cd":30205,
     "link":false,
     "link_cd":30205,
+    "display_order":302050,
     "CV":"鴉紋 ゆうく",
     "cv_kana":"あもん ゆうく",
     "rarity":"ゴールド",
@@ -13849,7 +13853,6 @@
     "power_effect":"",
     "mana_effect":"UP",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -13901,6 +13904,7 @@
     "cd":30214,
     "link":true,
     "link_cd":30024,
+    "display_order":300245,
     "CV":"ゆぴぴ",
     "cv_kana":"ゆぴぴ",
     "rarity":"ゴールド",
@@ -13928,7 +13932,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -13980,6 +13983,7 @@
     "cd":30301,
     "link":false,
     "link_cd":30301,
+    "display_order":303010,
     "CV":"小林 全",
     "cv_kana":"こばやし ぜん",
     "rarity":"ブロンズ",
@@ -14007,7 +14011,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -14053,12 +14056,13 @@
   },
   {
     "version":6,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-23",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":30302,
     "link":false,
     "link_cd":30302,
+    "display_order":303020,
     "CV":"宮咲 あかり",
     "cv_kana":"みやざき あかり",
     "rarity":"レジェンド",
@@ -14069,10 +14073,10 @@
     "cost":6,
     "power":0,
     "effect_name1":"■手札発動■",
-    "effect_text1":"相手のカードのパワーを減らした分、これのパワーを増やす。",
+    "effect_text1":"相手のカードのパワーを減らした分、これのパワーを1増やす。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"相手のカードのパワーを減らした分、これのパワーを増やす。 ",
+    "effect_text_all":"相手のカードのパワーを減らした分、これのパワーを1増やす。 ",
     "field":"フィールド関係なし",
     "BP_flag":false,
     "ability_burn":false,
@@ -14086,7 +14090,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -14126,18 +14129,19 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/30302.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/30302.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":6,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-23",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":30303,
     "link":false,
     "link_cd":30303,
+    "display_order":303030,
     "CV":"福本 悠",
     "cv_kana":"ふくもと ゆう",
     "rarity":"シルバー",
@@ -14165,7 +14169,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -14205,9 +14208,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/30303.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/30303.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":6,
@@ -14217,6 +14220,7 @@
     "cd":30304,
     "link":false,
     "link_cd":30304,
+    "display_order":303040,
     "CV":"菅原 もも",
     "cv_kana":"すがわら もも",
     "rarity":"ゴールド",
@@ -14244,7 +14248,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -14296,6 +14299,7 @@
     "cd":30305,
     "link":false,
     "link_cd":30305,
+    "display_order":303050,
     "CV":"阿部 開",
     "cv_kana":"あべ かい",
     "rarity":"シルバー",
@@ -14323,7 +14327,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -14375,6 +14378,7 @@
     "cd":30401,
     "link":false,
     "link_cd":30401,
+    "display_order":304010,
     "CV":"小澤 麗那",
     "cv_kana":"おざわ れいな",
     "rarity":"ゴールド",
@@ -14402,7 +14406,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -14454,6 +14457,7 @@
     "cd":30402,
     "link":false,
     "link_cd":30402,
+    "display_order":304020,
     "CV":"一宮 功樹",
     "cv_kana":"いちみや こうき",
     "rarity":"シルバー",
@@ -14481,7 +14485,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -14533,6 +14536,7 @@
     "cd":30403,
     "link":false,
     "link_cd":30403,
+    "display_order":304030,
     "CV":"小泉 龍之介 \/ 木立 萌子",
     "cv_kana":"こいずみ りゅうのすけ \/ きだち もえこ",
     "rarity":"ブロンズ",
@@ -14560,7 +14564,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -14612,6 +14615,7 @@
     "cd":30404,
     "link":false,
     "link_cd":30404,
+    "display_order":304040,
     "CV":"レノ 聡",
     "cv_kana":"れの さとし",
     "rarity":"レジェンド",
@@ -14639,7 +14643,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -14685,12 +14688,13 @@
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":30405,
     "link":false,
     "link_cd":30405,
+    "display_order":304050,
     "CV":"廣庭 渓斗",
     "cv_kana":"ひろにわ けいと",
     "rarity":"レジェンド",
@@ -14718,7 +14722,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -14764,9 +14767,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/30405.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/30405.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":7,
@@ -14776,6 +14779,7 @@
     "cd":30406,
     "link":false,
     "link_cd":30406,
+    "display_order":304060,
     "CV":"加藤 健",
     "cv_kana":"かとう けん",
     "rarity":"シルバー",
@@ -14803,7 +14807,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -14856,6 +14859,7 @@
     "cd":30407,
     "link":false,
     "link_cd":30407,
+    "display_order":304070,
     "CV":"綾野 情司",
     "cv_kana":"あやの じょうじ",
     "rarity":"ブロンズ",
@@ -14883,7 +14887,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -14935,6 +14938,7 @@
     "cd":30408,
     "link":false,
     "link_cd":30408,
+    "display_order":304080,
     "CV":"眞對 友樹也",
     "cv_kana":"まつい ゆきや",
     "rarity":"ゴールド",
@@ -14962,7 +14966,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -15014,6 +15017,7 @@
     "cd":30409,
     "link":false,
     "link_cd":30409,
+    "display_order":304090,
     "CV":"新崎 瑞季",
     "cv_kana":"しんざき みずき",
     "rarity":"ゴールド",
@@ -15041,7 +15045,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -15093,6 +15096,7 @@
     "cd":30410,
     "link":false,
     "link_cd":30410,
+    "display_order":304100,
     "CV":"一宮 功樹",
     "cv_kana":"いちみや こうき",
     "rarity":"シルバー",
@@ -15120,7 +15124,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -15172,6 +15175,7 @@
     "cd":30411,
     "link":false,
     "link_cd":30411,
+    "display_order":304110,
     "CV":"川村 海乃",
     "cv_kana":"かわむら うみの",
     "rarity":"シルバー",
@@ -15199,7 +15203,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -15245,12 +15248,13 @@
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":30412,
     "link":false,
     "link_cd":30412,
+    "display_order":304120,
     "CV":"嶋原 彩心",
     "cv_kana":"しまはら あやみ",
     "rarity":"ブロンズ",
@@ -15278,7 +15282,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -15318,18 +15321,19 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/30412.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/30412.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":30413,
     "link":false,
     "link_cd":30413,
+    "display_order":304130,
     "CV":"加藤 健",
     "cv_kana":"かとう けん",
     "rarity":"レジェンド",
@@ -15357,7 +15361,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -15399,9 +15402,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/30413.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/30413.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":1,
@@ -15411,6 +15414,7 @@
     "cd":40001,
     "link":false,
     "link_cd":40001,
+    "display_order":400010,
     "CV":"槙野 旦",
     "cv_kana":"まきの だん",
     "rarity":"レジェンド",
@@ -15438,7 +15442,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -15490,6 +15493,7 @@
     "cd":40002,
     "link":false,
     "link_cd":40002,
+    "display_order":400020,
     "CV":"北原 知奈",
     "cv_kana":"きたはら ちな",
     "rarity":"ゴールド",
@@ -15517,7 +15521,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -15569,6 +15572,7 @@
     "cd":40003,
     "link":false,
     "link_cd":40003,
+    "display_order":400030,
     "CV":"日々 優理香",
     "cv_kana":"ひび ゆりこ",
     "rarity":"レジェンド",
@@ -15596,7 +15600,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":6,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -15622,7 +15625,7 @@
       },
       "freeBurn":{
         "values":[
-
+          6
         ],
         "repeat":null,
         "defaultOff":false
@@ -15648,6 +15651,7 @@
     "cd":40004,
     "link":false,
     "link_cd":40004,
+    "display_order":400040,
     "CV":"砂田 佑樹",
     "cv_kana":"すなだ ゆうき",
     "rarity":"シルバー",
@@ -15675,7 +15679,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -15727,6 +15730,7 @@
     "cd":40005,
     "link":false,
     "link_cd":40005,
+    "display_order":400050,
     "CV":"生井沢 優太",
     "cv_kana":"なまいざわ ゆうた",
     "rarity":"ブロンズ",
@@ -15754,7 +15758,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -15806,6 +15809,7 @@
     "cd":40006,
     "link":false,
     "link_cd":40006,
+    "display_order":400060,
     "CV":"鳴島 萌華",
     "cv_kana":"なるしま もえか",
     "rarity":"レジェンド",
@@ -15833,7 +15837,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -15885,6 +15888,7 @@
     "cd":40007,
     "link":false,
     "link_cd":40007,
+    "display_order":400070,
     "CV":"紀ノ 貴紀",
     "cv_kana":"きの たかのり",
     "rarity":"シルバー",
@@ -15912,7 +15916,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -15964,6 +15967,7 @@
     "cd":40008,
     "link":false,
     "link_cd":40008,
+    "display_order":400080,
     "CV":"石川 栄一",
     "cv_kana":"いしかわ えいいち",
     "rarity":"ブロンズ",
@@ -15991,7 +15995,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -16043,6 +16046,7 @@
     "cd":40009,
     "link":false,
     "link_cd":40009,
+    "display_order":400090,
     "CV":"あまの あきこ",
     "cv_kana":"あまの あきこ",
     "rarity":"レジェンド",
@@ -16070,7 +16074,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -16122,6 +16125,7 @@
     "cd":40010,
     "link":false,
     "link_cd":40010,
+    "display_order":400100,
     "CV":"土居 通聡",
     "cv_kana":"どい みちあき",
     "rarity":"レジェンド",
@@ -16149,7 +16153,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -16201,6 +16204,7 @@
     "cd":40011,
     "link":false,
     "link_cd":40011,
+    "display_order":400110,
     "CV":"宮元 悠里",
     "cv_kana":"みやもと ゆうり",
     "rarity":"ゴールド",
@@ -16228,7 +16232,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -16280,6 +16283,7 @@
     "cd":40012,
     "link":false,
     "link_cd":40012,
+    "display_order":400120,
     "CV":"堂坂 有希",
     "cv_kana":"どうさか ゆうき",
     "rarity":"シルバー",
@@ -16307,7 +16311,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -16359,6 +16362,7 @@
     "cd":40013,
     "link":false,
     "link_cd":40013,
+    "display_order":400130,
     "CV":"小堀 真生",
     "cv_kana":"こぼり まお",
     "rarity":"ゴールド",
@@ -16386,7 +16390,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -16438,6 +16441,7 @@
     "cd":40014,
     "link":false,
     "link_cd":40014,
+    "display_order":400140,
     "CV":"さかえ りょう",
     "cv_kana":"さかえ りょう",
     "rarity":"ブロンズ",
@@ -16465,7 +16469,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -16505,9 +16508,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/40014.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/40014.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":1,
@@ -16517,6 +16520,7 @@
     "cd":40015,
     "link":false,
     "link_cd":40015,
+    "display_order":400150,
     "CV":"茶熊 にじ",
     "cv_kana":"ちゃぐま にじ",
     "rarity":"シルバー",
@@ -16544,7 +16548,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -16596,6 +16599,7 @@
     "cd":40016,
     "link":false,
     "link_cd":40016,
+    "display_order":400160,
     "CV":"嶺本 翔馬",
     "cv_kana":"みねもと しょうま",
     "rarity":"ブロンズ",
@@ -16623,7 +16627,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -16675,6 +16678,7 @@
     "cd":40017,
     "link":false,
     "link_cd":40017,
+    "display_order":400170,
     "CV":"梶原 信也",
     "cv_kana":"かじわら しんや",
     "rarity":"レジェンド",
@@ -16702,7 +16706,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"UP",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -16754,6 +16757,7 @@
     "cd":40018,
     "link":false,
     "link_cd":40018,
+    "display_order":400180,
     "CV":"橘 立夏",
     "cv_kana":"たちばな りっか",
     "rarity":"レジェンド",
@@ -16781,7 +16785,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -16833,6 +16836,7 @@
     "cd":40019,
     "link":false,
     "link_cd":40019,
+    "display_order":400190,
     "CV":"漢那 仁史",
     "cv_kana":"かんな ひとし",
     "rarity":"ゴールド",
@@ -16860,7 +16864,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -16912,6 +16915,7 @@
     "cd":40020,
     "link":true,
     "link_cd":40020,
+    "display_order":400200,
     "CV":"八木 大貴",
     "cv_kana":"やぎ ひろき",
     "rarity":"ゴールド",
@@ -16939,7 +16943,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -16991,6 +16994,7 @@
     "cd":40021,
     "link":false,
     "link_cd":40021,
+    "display_order":400210,
     "CV":"新田 純輝",
     "cv_kana":"にった じゅんき",
     "rarity":"ブロンズ",
@@ -17018,7 +17022,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -17070,6 +17073,7 @@
     "cd":40022,
     "link":false,
     "link_cd":40022,
+    "display_order":400220,
     "CV":"二階堂 結",
     "cv_kana":"にかいどう ゆい",
     "rarity":"ブロンズ",
@@ -17097,7 +17101,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"UP",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -17149,6 +17152,7 @@
     "cd":40023,
     "link":false,
     "link_cd":40023,
+    "display_order":400230,
     "CV":"堀内 祐花",
     "cv_kana":"ほりうち ゆうか",
     "rarity":"ブロンズ",
@@ -17176,7 +17180,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -17228,6 +17231,7 @@
     "cd":40024,
     "link":false,
     "link_cd":40024,
+    "display_order":400240,
     "CV":"池辺 久美子",
     "cv_kana":"いけべ くみこ",
     "rarity":"シルバー",
@@ -17255,7 +17259,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -17307,6 +17310,7 @@
     "cd":40025,
     "link":false,
     "link_cd":40025,
+    "display_order":400250,
     "CV":"さかえ りょう",
     "cv_kana":"さかえ りょう",
     "rarity":"シルバー",
@@ -17334,7 +17338,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -17386,6 +17389,7 @@
     "cd":40026,
     "link":false,
     "link_cd":40026,
+    "display_order":400260,
     "CV":"前内 孝文",
     "cv_kana":"まえうち たかふみ",
     "rarity":"ブロンズ",
@@ -17413,7 +17417,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -17465,6 +17468,7 @@
     "cd":40027,
     "link":false,
     "link_cd":40027,
+    "display_order":400270,
     "CV":"CVなし",
     "cv_kana":"CVなし",
     "rarity":"ゴールド",
@@ -17492,7 +17496,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -17544,6 +17547,7 @@
     "cd":40028,
     "link":false,
     "link_cd":40028,
+    "display_order":400280,
     "CV":"こりす",
     "cv_kana":"こりす",
     "rarity":"シルバー",
@@ -17571,7 +17575,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -17623,6 +17626,7 @@
     "cd":40029,
     "link":false,
     "link_cd":40029,
+    "display_order":400290,
     "CV":"津々良 篤",
     "cv_kana":"つづら あつし",
     "rarity":"シルバー",
@@ -17650,7 +17654,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -17702,6 +17705,7 @@
     "cd":40030,
     "link":false,
     "link_cd":40030,
+    "display_order":400300,
     "CV":"齋藤 響",
     "cv_kana":"さいとう ひびき",
     "rarity":"ブロンズ",
@@ -17729,7 +17733,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -17781,6 +17784,7 @@
     "cd":40101,
     "link":false,
     "link_cd":40101,
+    "display_order":401010,
     "CV":"藤咲 果乃",
     "cv_kana":"ふじさき かの",
     "rarity":"ブロンズ",
@@ -17808,7 +17812,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -17860,6 +17863,7 @@
     "cd":40102,
     "link":false,
     "link_cd":40102,
+    "display_order":401020,
     "CV":"ましろ りょう",
     "cv_kana":"ましろ りょう",
     "rarity":"ゴールド",
@@ -17887,7 +17891,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -17939,6 +17942,7 @@
     "cd":40103,
     "link":false,
     "link_cd":40103,
+    "display_order":401030,
     "CV":"森永 翼",
     "cv_kana":"もりなが つばさ",
     "rarity":"ブロンズ",
@@ -17966,7 +17970,6 @@
     "power_effect":"",
     "mana_effect":"UP",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -18018,6 +18021,7 @@
     "cd":40104,
     "link":false,
     "link_cd":40104,
+    "display_order":401040,
     "CV":"小泉 龍之介",
     "cv_kana":"こいずみ りゅうのすけ",
     "rarity":"ブロンズ",
@@ -18045,7 +18049,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -18097,6 +18100,7 @@
     "cd":40105,
     "link":false,
     "link_cd":40105,
+    "display_order":401050,
     "CV":"百瀬 安由未",
     "cv_kana":"ももせ あゆみ",
     "rarity":"ゴールド",
@@ -18124,7 +18128,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":"4,8,12",
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -18150,7 +18153,9 @@
       },
       "freeBurn":{
         "values":[
-
+          4,
+          8,
+          12
         ],
         "repeat":null,
         "defaultOff":false
@@ -18176,6 +18181,7 @@
     "cd":40106,
     "link":false,
     "link_cd":40106,
+    "display_order":401060,
     "CV":"景浦 大輔",
     "cv_kana":"かげうら だいすけ",
     "rarity":"レジェンド",
@@ -18203,7 +18209,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":"8,12,16",
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -18229,7 +18234,9 @@
       },
       "freeBurn":{
         "values":[
-
+          8,
+          12,
+          16
         ],
         "repeat":null,
         "defaultOff":false
@@ -18255,6 +18262,7 @@
     "cd":40107,
     "link":false,
     "link_cd":40107,
+    "display_order":401070,
     "CV":"関口 理咲",
     "cv_kana":"せきぐち りさき",
     "rarity":"レジェンド",
@@ -18282,7 +18290,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -18334,6 +18341,7 @@
     "cd":40108,
     "link":false,
     "link_cd":40108,
+    "display_order":401080,
     "CV":"野花 ゆうか",
     "cv_kana":"のばな ゆうか",
     "rarity":"シルバー",
@@ -18361,7 +18369,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -18413,6 +18420,7 @@
     "cd":40109,
     "link":false,
     "link_cd":40109,
+    "display_order":401090,
     "CV":"小戸森 さらり",
     "cv_kana":"こともり さらり",
     "rarity":"ゴールド",
@@ -18440,7 +18448,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -18493,6 +18500,7 @@
     "cd":40110,
     "link":false,
     "link_cd":40110,
+    "display_order":401100,
     "CV":"秋葉 恭平",
     "cv_kana":"あきば きょうへい",
     "rarity":"シルバー",
@@ -18520,7 +18528,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -18572,6 +18579,7 @@
     "cd":40111,
     "link":false,
     "link_cd":40111,
+    "display_order":401110,
     "CV":"森中 葵",
     "cv_kana":"もりなか あおい",
     "rarity":"ブロンズ",
@@ -18599,7 +18607,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -18651,6 +18658,7 @@
     "cd":40112,
     "link":false,
     "link_cd":40112,
+    "display_order":401120,
     "CV":"金田 智紀",
     "cv_kana":"かなだ ともき",
     "rarity":"ゴールド",
@@ -18678,7 +18686,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -18730,6 +18737,7 @@
     "cd":40113,
     "link":false,
     "link_cd":40113,
+    "display_order":401130,
     "CV":"村井 雄治",
     "cv_kana":"むらい ゆうじ",
     "rarity":"ブロンズ",
@@ -18757,7 +18765,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -18809,6 +18816,7 @@
     "cd":40201,
     "link":false,
     "link_cd":40201,
+    "display_order":402010,
     "CV":"中澤 宏佑",
     "cv_kana":"なかざわ こうすけ",
     "rarity":"シルバー",
@@ -18836,7 +18844,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -18888,6 +18895,7 @@
     "cd":40202,
     "link":false,
     "link_cd":40202,
+    "display_order":402020,
     "CV":"九条 尊",
     "cv_kana":"くじょう たける",
     "rarity":"ブロンズ",
@@ -18915,7 +18923,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -18967,6 +18974,7 @@
     "cd":40203,
     "link":false,
     "link_cd":40203,
+    "display_order":402030,
     "CV":"平尾 夏愛",
     "cv_kana":"ひらお なつめ",
     "rarity":"シルバー",
@@ -18994,7 +19002,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -19046,6 +19053,7 @@
     "cd":40204,
     "link":false,
     "link_cd":40204,
+    "display_order":402040,
     "CV":"ユルドゥズ 香音",
     "cv_kana":"ゆるどぅず かのん",
     "rarity":"レジェンド",
@@ -19073,7 +19081,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -19125,6 +19132,7 @@
     "cd":40205,
     "link":false,
     "link_cd":40205,
+    "display_order":402050,
     "CV":"山内 璃久亜",
     "cv_kana":"やまうち りくあ",
     "rarity":"ゴールド",
@@ -19152,7 +19160,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -19204,6 +19211,7 @@
     "cd":40206,
     "link":true,
     "link_cd":40020,
+    "display_order":400205,
     "CV":"まぐねっこ・つなかん",
     "cv_kana":"まぐねっこ・つなかん",
     "rarity":"ゴールド",
@@ -19231,7 +19239,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -19283,6 +19290,7 @@
     "cd":40301,
     "link":false,
     "link_cd":40301,
+    "display_order":403010,
     "CV":"宮沢 拓弥",
     "cv_kana":"みやざわ たくみ",
     "rarity":"シルバー",
@@ -19310,7 +19318,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -19362,6 +19369,7 @@
     "cd":40302,
     "link":false,
     "link_cd":40302,
+    "display_order":403020,
     "CV":"白城 もえの",
     "cv_kana":"しらき もえの",
     "rarity":"ゴールド",
@@ -19389,7 +19397,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -19441,6 +19448,7 @@
     "cd":40303,
     "link":false,
     "link_cd":40303,
+    "display_order":403030,
     "CV":"菅原 もも",
     "cv_kana":"すがわら もも",
     "rarity":"ブロンズ",
@@ -19468,7 +19476,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -19520,6 +19527,7 @@
     "cd":40304,
     "link":false,
     "link_cd":40304,
+    "display_order":403040,
     "CV":"伊藤 翔",
     "cv_kana":"いとう しょう",
     "rarity":"シルバー",
@@ -19547,7 +19555,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -19599,6 +19606,7 @@
     "cd":40305,
     "link":false,
     "link_cd":40305,
+    "display_order":403050,
     "CV":"阿部 開",
     "cv_kana":"あべ かい",
     "rarity":"レジェンド",
@@ -19626,7 +19634,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -19678,6 +19685,7 @@
     "cd":40306,
     "link":false,
     "link_cd":40306,
+    "display_order":403060,
     "CV":"長月 あおい",
     "cv_kana":"ながつき あおい",
     "rarity":"レジェンド",
@@ -19705,7 +19713,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -19757,6 +19764,7 @@
     "cd":40307,
     "link":false,
     "link_cd":40307,
+    "display_order":403055,
     "CV":"蒼井 陽葵",
     "cv_kana":"あおい ひまり",
     "rarity":"ブロンズ",
@@ -19784,7 +19792,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -19836,6 +19843,7 @@
     "cd":40308,
     "link":false,
     "link_cd":40308,
+    "display_order":403080,
     "CV":"木目沢 昌吾",
     "cv_kana":"きめざわ しょうご",
     "rarity":"ゴールド",
@@ -19863,7 +19871,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -19915,6 +19922,7 @@
     "cd":40309,
     "link":false,
     "link_cd":40309,
+    "display_order":403090,
     "CV":"守 将悟",
     "cv_kana":"もり しょうご",
     "rarity":"ブロンズ",
@@ -19942,7 +19950,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -19994,6 +20001,7 @@
     "cd":40310,
     "link":false,
     "link_cd":40310,
+    "display_order":403100,
     "CV":"荒木 藍加",
     "cv_kana":"あらき あいか",
     "rarity":"レジェンド",
@@ -20021,7 +20029,6 @@
     "power_effect":"DOWN",
     "mana_effect":"UP",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -20073,6 +20080,7 @@
     "cd":40311,
     "link":false,
     "link_cd":40311,
+    "display_order":403110,
     "CV":"小林 全",
     "cv_kana":"こばやし ぜん",
     "rarity":"シルバー",
@@ -20100,7 +20108,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -20152,6 +20159,7 @@
     "cd":40312,
     "link":false,
     "link_cd":40312,
+    "display_order":403120,
     "CV":"福本 悠",
     "cv_kana":"ふくもと ゆう",
     "rarity":"シルバー",
@@ -20179,7 +20187,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -20231,6 +20238,7 @@
     "cd":40313,
     "link":false,
     "link_cd":40313,
+    "display_order":403130,
     "CV":"知杏 芽美",
     "cv_kana":"ちあん めみ",
     "rarity":"ゴールド",
@@ -20258,7 +20266,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -20311,6 +20318,7 @@
     "cd":40401,
     "link":false,
     "link_cd":40401,
+    "display_order":404010,
     "CV":"木立 萌子 \/ 綾野 情司",
     "cv_kana":"きだち もえこ \/ あやの じょうじ",
     "rarity":"ゴールド",
@@ -20338,7 +20346,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -20391,6 +20398,7 @@
     "cd":40402,
     "link":false,
     "link_cd":40402,
+    "display_order":404020,
     "CV":"嶋原 彩心",
     "cv_kana":"しまはら あやみ",
     "rarity":"シルバー",
@@ -20418,7 +20426,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -20470,6 +20477,7 @@
     "cd":40403,
     "link":false,
     "link_cd":40403,
+    "display_order":404030,
     "CV":"小澤 麗那",
     "cv_kana":"おざわ れいな",
     "rarity":"シルバー",
@@ -20497,7 +20505,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -20552,6 +20559,7 @@
     "cd":40404,
     "link":false,
     "link_cd":40404,
+    "display_order":404040,
     "CV":"西門 志織",
     "cv_kana":"さいもん しおり",
     "rarity":"ブロンズ",
@@ -20579,7 +20587,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -20631,6 +20638,7 @@
     "cd":40405,
     "link":false,
     "link_cd":40405,
+    "display_order":404050,
     "CV":"矢野 優美華",
     "cv_kana":"やの ゆみか",
     "rarity":"ブロンズ",
@@ -20658,7 +20666,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -20710,6 +20717,7 @@
     "cd":40406,
     "link":false,
     "link_cd":40406,
+    "display_order":404060,
     "CV":"眞對 友樹也",
     "cv_kana":"まつい ゆきや",
     "rarity":"レジェンド",
@@ -20737,7 +20745,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -20783,12 +20790,13 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":50001,
     "link":false,
     "link_cd":50001,
+    "display_order":500010,
     "CV":"砂田 佑樹",
     "cv_kana":"すなだ ゆうき",
     "rarity":"ゴールド",
@@ -20816,7 +20824,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -20856,18 +20863,19 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/50001.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/50001.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":50002,
     "link":false,
     "link_cd":50002,
+    "display_order":500020,
     "CV":"堀内 祐花",
     "cv_kana":"ほりうち ゆうか",
     "rarity":"シルバー",
@@ -20895,7 +20903,6 @@
     "power_effect":"",
     "mana_effect":"DOWN",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -20935,9 +20942,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/50002.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/50002.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":1,
@@ -20947,6 +20954,7 @@
     "cd":50003,
     "link":false,
     "link_cd":50003,
+    "display_order":500030,
     "CV":"生井沢 優太",
     "cv_kana":"なまいざわ ゆうた",
     "rarity":"ゴールド",
@@ -20974,7 +20982,6 @@
     "power_effect":"",
     "mana_effect":"DOWN",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -21026,6 +21033,7 @@
     "cd":50004,
     "link":false,
     "link_cd":50004,
+    "display_order":500040,
     "CV":"林 祐人",
     "cv_kana":"はやし ゆうと",
     "rarity":"ブロンズ",
@@ -21053,7 +21061,6 @@
     "power_effect":"",
     "mana_effect":"DOWN",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -21105,6 +21112,7 @@
     "cd":50005,
     "link":false,
     "link_cd":50005,
+    "display_order":500050,
     "CV":"石川 栄一",
     "cv_kana":"いしかわ えいいち",
     "rarity":"ブロンズ",
@@ -21132,7 +21140,6 @@
     "power_effect":"",
     "mana_effect":"DOWN",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -21184,6 +21191,7 @@
     "cd":50006,
     "link":false,
     "link_cd":50006,
+    "display_order":500060,
     "CV":"音羽 れの",
     "cv_kana":"おとわ れの",
     "rarity":"シルバー",
@@ -21211,7 +21219,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -21263,6 +21270,7 @@
     "cd":50007,
     "link":false,
     "link_cd":50007,
+    "display_order":500070,
     "CV":"飯嶋 涼夏",
     "cv_kana":"いいじま すずか",
     "rarity":"レジェンド",
@@ -21290,7 +21298,6 @@
     "power_effect":"",
     "mana_effect":"DOWN",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -21342,6 +21349,7 @@
     "cd":50008,
     "link":false,
     "link_cd":50008,
+    "display_order":500080,
     "CV":"鳴島 萌華",
     "cv_kana":"なるしま もえか",
     "rarity":"レジェンド",
@@ -21369,7 +21377,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -21421,6 +21428,7 @@
     "cd":50009,
     "link":false,
     "link_cd":50009,
+    "display_order":500090,
     "CV":"橘高 けい",
     "cv_kana":"きだか けい",
     "rarity":"ゴールド",
@@ -21448,7 +21456,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -21500,6 +21507,7 @@
     "cd":50010,
     "link":false,
     "link_cd":50010,
+    "display_order":500100,
     "CV":"都帆 衿朱",
     "cv_kana":"とほ えりす",
     "rarity":"シルバー",
@@ -21527,7 +21535,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -21579,6 +21586,7 @@
     "cd":50011,
     "link":false,
     "link_cd":50011,
+    "display_order":500110,
     "CV":"積木 瑞希",
     "cv_kana":"つみき みずき",
     "rarity":"ブロンズ",
@@ -21606,7 +21614,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -21658,6 +21665,7 @@
     "cd":50012,
     "link":false,
     "link_cd":50012,
+    "display_order":500120,
     "CV":"星乃 真衣",
     "cv_kana":"ほしの まい",
     "rarity":"ゴールド",
@@ -21685,7 +21693,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -21737,6 +21744,7 @@
     "cd":50013,
     "link":false,
     "link_cd":50013,
+    "display_order":500130,
     "CV":"橋本 千明",
     "cv_kana":"はしもと ちあき",
     "rarity":"レジェンド",
@@ -21764,7 +21772,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -21816,6 +21823,7 @@
     "cd":50014,
     "link":false,
     "link_cd":50014,
+    "display_order":500140,
     "CV":"こりす",
     "cv_kana":"こりす",
     "rarity":"シルバー",
@@ -21843,7 +21851,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -21895,6 +21902,7 @@
     "cd":50015,
     "link":false,
     "link_cd":50015,
+    "display_order":500150,
     "CV":"鷲尾 侑南",
     "cv_kana":"わしお ゆうな",
     "rarity":"ゴールド",
@@ -21922,7 +21930,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -21974,6 +21981,7 @@
     "cd":50016,
     "link":false,
     "link_cd":50016,
+    "display_order":500160,
     "CV":"乾 真由璃",
     "cv_kana":"いぬい まゆり",
     "rarity":"ブロンズ",
@@ -22001,7 +22009,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -22053,6 +22060,7 @@
     "cd":50017,
     "link":false,
     "link_cd":50017,
+    "display_order":500170,
     "CV":"北原 知奈",
     "cv_kana":"きたはら ちな",
     "rarity":"レジェンド",
@@ -22080,7 +22088,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -22132,6 +22139,7 @@
     "cd":50018,
     "link":true,
     "link_cd":50018,
+    "display_order":500180,
     "CV":"津々良 篤",
     "cv_kana":"つづら あつし",
     "rarity":"ゴールド",
@@ -22159,7 +22167,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -22205,12 +22212,13 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":50019,
     "link":false,
     "link_cd":50019,
+    "display_order":500190,
     "CV":"村上 紀生",
     "cv_kana":"むらかみ のりお",
     "rarity":"レジェンド",
@@ -22238,7 +22246,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -22278,18 +22285,19 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/50019.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/50019.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":50020,
     "link":false,
     "link_cd":50020,
+    "display_order":500200,
     "CV":"闇 子丹",
     "cv_kana":"えん したん",
     "rarity":"レジェンド",
@@ -22317,7 +22325,6 @@
     "power_effect":"",
     "mana_effect":"DOWN",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -22357,9 +22364,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/50020.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/50020.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":1,
@@ -22369,6 +22376,7 @@
     "cd":50021,
     "link":false,
     "link_cd":50021,
+    "display_order":500210,
     "CV":"加藤 慎也",
     "cv_kana":"かとう しんや",
     "rarity":"ブロンズ",
@@ -22396,7 +22404,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -22448,6 +22455,7 @@
     "cd":50022,
     "link":false,
     "link_cd":50022,
+    "display_order":500220,
     "CV":"八木 大貴",
     "cv_kana":"やぎ ひろき",
     "rarity":"ブロンズ",
@@ -22475,7 +22483,6 @@
     "power_effect":"",
     "mana_effect":"DOWN",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -22527,6 +22534,7 @@
     "cd":50023,
     "link":false,
     "link_cd":50023,
+    "display_order":500230,
     "CV":"八木 大貴",
     "cv_kana":"やぎ ひろき",
     "rarity":"シルバー",
@@ -22554,7 +22562,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":3,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -22580,7 +22587,7 @@
       },
       "freeBurn":{
         "values":[
-
+          3
         ],
         "repeat":null,
         "defaultOff":false
@@ -22606,6 +22613,7 @@
     "cd":50024,
     "link":false,
     "link_cd":50024,
+    "display_order":500240,
     "CV":"北原 知奈",
     "cv_kana":"きたはら ちな",
     "rarity":"ブロンズ",
@@ -22633,7 +22641,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -22685,6 +22692,7 @@
     "cd":50025,
     "link":false,
     "link_cd":50025,
+    "display_order":500250,
     "CV":"前内 孝文",
     "cv_kana":"まえうち たかふみ",
     "rarity":"ブロンズ",
@@ -22712,7 +22720,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -22764,6 +22771,7 @@
     "cd":50026,
     "link":false,
     "link_cd":50026,
+    "display_order":500260,
     "CV":"鷲尾 侑南",
     "cv_kana":"わしお ゆうな",
     "rarity":"シルバー",
@@ -22791,7 +22799,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -22843,6 +22850,7 @@
     "cd":50027,
     "link":false,
     "link_cd":50027,
+    "display_order":500270,
     "CV":"伊咲 いおり",
     "cv_kana":"いさき いおり",
     "rarity":"ゴールド",
@@ -22870,7 +22878,6 @@
     "power_effect":"",
     "mana_effect":"DOWN",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -22922,6 +22929,7 @@
     "cd":50028,
     "link":false,
     "link_cd":50028,
+    "display_order":500280,
     "CV":"宮崎 綸",
     "cv_kana":"みやざき りん",
     "rarity":"レジェンド",
@@ -22949,7 +22957,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -23001,6 +23008,7 @@
     "cd":50029,
     "link":false,
     "link_cd":50029,
+    "display_order":500290,
     "CV":"あまの あきこ",
     "cv_kana":"あまの あきこ",
     "rarity":"シルバー",
@@ -23028,7 +23036,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -23080,6 +23087,7 @@
     "cd":50030,
     "link":false,
     "link_cd":50030,
+    "display_order":500300,
     "CV":"新田 純輝",
     "cv_kana":"にった じゅんき",
     "rarity":"シルバー",
@@ -23107,7 +23115,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -23159,6 +23166,7 @@
     "cd":50031,
     "link":false,
     "link_cd":50031,
+    "display_order":500310,
     "CV":"小堀 真生",
     "cv_kana":"こぼり まお",
     "rarity":"ブロンズ",
@@ -23186,7 +23194,6 @@
     "power_effect":"",
     "mana_effect":"DOWN",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -23238,6 +23245,7 @@
     "cd":50101,
     "link":false,
     "link_cd":50101,
+    "display_order":501010,
     "CV":"藤咲 果乃",
     "cv_kana":"ふじさき かの",
     "rarity":"ゴールド",
@@ -23265,7 +23273,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -23317,6 +23324,7 @@
     "cd":50102,
     "link":false,
     "link_cd":50102,
+    "display_order":501020,
     "CV":"森永 翼",
     "cv_kana":"もりなが つばさ",
     "rarity":"ゴールド",
@@ -23344,7 +23352,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -23391,12 +23398,13 @@
   },
   {
     "version":2,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-07-16",
     "pack_name":"Beyond the Sanctuary 「聖域の先へ」",
     "cd":50103,
     "link":false,
     "link_cd":50103,
+    "display_order":501030,
     "CV":"下鶴 直幸",
     "cv_kana":"しもづる なおゆき",
     "rarity":"ブロンズ",
@@ -23424,7 +23432,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -23464,9 +23471,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/50103.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/50103.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":2,
@@ -23476,6 +23483,7 @@
     "cd":50104,
     "link":false,
     "link_cd":50104,
+    "display_order":501040,
     "CV":"宮白 桃子",
     "cv_kana":"みやしろ ももこ",
     "rarity":"レジェンド",
@@ -23503,7 +23511,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -23555,6 +23562,7 @@
     "cd":50105,
     "link":false,
     "link_cd":50105,
+    "display_order":501050,
     "CV":"景浦 大輔",
     "cv_kana":"かげうら だいすけ",
     "rarity":"シルバー",
@@ -23582,7 +23590,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -23634,6 +23641,7 @@
     "cd":50201,
     "link":false,
     "link_cd":50201,
+    "display_order":502010,
     "CV":"村上裕哉",
     "cv_kana":"むらかみ ゆうや",
     "rarity":"シルバー",
@@ -23661,7 +23669,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -23713,6 +23720,7 @@
     "cd":50202,
     "link":false,
     "link_cd":50202,
+    "display_order":502020,
     "CV":"篠原 なるみ",
     "cv_kana":"しのはら なるみ",
     "rarity":"ゴールド",
@@ -23740,7 +23748,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -23792,6 +23799,7 @@
     "cd":50203,
     "link":false,
     "link_cd":50203,
+    "display_order":502030,
     "CV":"鴉紋 ゆうく",
     "cv_kana":"あもん ゆうく",
     "rarity":"シルバー",
@@ -23819,7 +23827,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -23871,6 +23878,7 @@
     "cd":50204,
     "link":false,
     "link_cd":50204,
+    "display_order":502040,
     "CV":"柊 優花",
     "cv_kana":"ひいらぎ ゆか",
     "rarity":"レジェンド",
@@ -23898,7 +23906,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":4,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -23924,7 +23931,7 @@
       },
       "freeBurn":{
         "values":[
-
+          4
         ],
         "repeat":null,
         "defaultOff":false
@@ -23950,6 +23957,7 @@
     "cd":50205,
     "link":false,
     "link_cd":50205,
+    "display_order":502050,
     "CV":"高川 みな",
     "cv_kana":"たかがわ みな",
     "rarity":"ゴールド",
@@ -23977,7 +23985,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":"2*",
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -24005,7 +24012,9 @@
         "values":[
 
         ],
-        "repeat":null,
+        "repeat":{
+          "value":2
+        },
         "defaultOff":false
       },
       "lethalBurn":{
@@ -24029,6 +24038,7 @@
     "cd":50206,
     "link":true,
     "link_cd":50206,
+    "display_order":502060,
     "CV":"森浦 啓悟",
     "cv_kana":"もりうら けいご",
     "rarity":"ブロンズ",
@@ -24056,7 +24066,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -24108,6 +24117,7 @@
     "cd":50207,
     "link":false,
     "link_cd":50207,
+    "display_order":502070,
     "CV":"山内 璃久亜",
     "cv_kana":"やまうち りくあ",
     "rarity":"レジェンド",
@@ -24135,7 +24145,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -24190,6 +24199,7 @@
     "cd":50208,
     "link":false,
     "link_cd":50208,
+    "display_order":502080,
     "CV":"中島 弘輝",
     "cv_kana":"なかじま こうき",
     "rarity":"ブロンズ",
@@ -24217,7 +24227,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -24269,6 +24278,7 @@
     "cd":50209,
     "link":false,
     "link_cd":50209,
+    "display_order":502090,
     "CV":"山内 璃久亜",
     "cv_kana":"やまうち りくあ",
     "rarity":"シルバー",
@@ -24296,7 +24306,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -24342,12 +24351,13 @@
   },
   {
     "version":3,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-09-15",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":50210,
     "link":false,
     "link_cd":50210,
+    "display_order":502100,
     "CV":"島田 健司",
     "cv_kana":"しまだ けんじ",
     "rarity":"ブロンズ",
@@ -24375,7 +24385,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -24427,6 +24436,7 @@
     "cd":50211,
     "link":false,
     "link_cd":50211,
+    "display_order":502110,
     "CV":"平尾 夏愛",
     "cv_kana":"ひらお なつめ",
     "rarity":"レジェンド",
@@ -24454,7 +24464,6 @@
     "power_effect":"",
     "mana_effect":"BOTH",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -24500,12 +24509,13 @@
   },
   {
     "version":3,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-09-15",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":50212,
     "link":false,
     "link_cd":50212,
+    "display_order":502120,
     "CV":"九条 尊",
     "cv_kana":"くじょう たける",
     "rarity":"ブロンズ",
@@ -24533,7 +24543,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -24573,9 +24582,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/50212.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/50212.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":3,
@@ -24585,6 +24594,7 @@
     "cd":50213,
     "link":false,
     "link_cd":50213,
+    "display_order":502130,
     "CV":"犬丸 義貴",
     "cv_kana":"いぬまる よしき",
     "rarity":"ゴールド",
@@ -24612,7 +24622,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -24664,6 +24673,7 @@
     "cd":50214,
     "link":true,
     "link_cd":50018,
+    "display_order":500185,
     "CV":"星乃ノワル",
     "cv_kana":"ほしの のわる",
     "rarity":"ゴールド",
@@ -24691,7 +24701,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -24743,6 +24752,7 @@
     "cd":50301,
     "link":false,
     "link_cd":50301,
+    "display_order":503010,
     "CV":"蒼井 陽葵",
     "cv_kana":"あおい ひまり",
     "rarity":"シルバー",
@@ -24770,7 +24780,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -24822,6 +24831,7 @@
     "cd":50302,
     "link":false,
     "link_cd":50302,
+    "display_order":503020,
     "CV":"塙 有咲",
     "cv_kana":"はなわ ありさ",
     "rarity":"ブロンズ",
@@ -24849,7 +24859,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -24895,12 +24904,13 @@
   },
   {
     "version":6,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-23",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":50303,
     "link":false,
     "link_cd":50303,
+    "display_order":503030,
     "CV":"宮沢 拓弥",
     "cv_kana":"みやざわ たくみ",
     "rarity":"シルバー",
@@ -24928,7 +24938,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -24980,6 +24989,7 @@
     "cd":50304,
     "link":false,
     "link_cd":50304,
+    "display_order":503040,
     "CV":"木目沢 昌吾",
     "cv_kana":"きめざわ しょうご",
     "rarity":"シルバー",
@@ -25007,7 +25017,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -25059,6 +25068,7 @@
     "cd":50305,
     "link":false,
     "link_cd":50305,
+    "display_order":503050,
     "CV":"福本 悠",
     "cv_kana":"ふくもと ゆう",
     "rarity":"レジェンド",
@@ -25086,7 +25096,6 @@
     "power_effect":"BOTH",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -25143,6 +25152,7 @@
     "cd":50401,
     "link":false,
     "link_cd":50401,
+    "display_order":504010,
     "CV":"矢野 優美華",
     "cv_kana":"やの ゆみか",
     "rarity":"シルバー",
@@ -25170,7 +25180,6 @@
     "power_effect":"",
     "mana_effect":"DOWN",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -25222,6 +25231,7 @@
     "cd":50402,
     "link":false,
     "link_cd":50402,
+    "display_order":504020,
     "CV":"夏生",
     "cv_kana":"なつき",
     "rarity":"ゴールド",
@@ -25249,7 +25259,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -25295,12 +25304,13 @@
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":50403,
     "link":false,
     "link_cd":50403,
+    "display_order":504030,
     "CV":"廣庭 渓斗",
     "cv_kana":"ひろにわ けいと",
     "rarity":"ゴールド",
@@ -25328,7 +25338,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -25368,18 +25377,19 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/50403.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/50403.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":50404,
     "link":false,
     "link_cd":50404,
+    "display_order":504040,
     "CV":"武笠 友美",
     "cv_kana":"たけがさ ともみ",
     "rarity":"ブロンズ",
@@ -25407,7 +25417,6 @@
     "power_effect":"",
     "mana_effect":"DOWN",
     "cost_effect":"",
-    "lethal_burn":3,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -25433,7 +25442,7 @@
       },
       "freeBurn":{
         "values":[
-
+          3
         ],
         "repeat":null,
         "defaultOff":false
@@ -25447,18 +25456,19 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/50404.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/50404.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":50405,
     "link":false,
     "link_cd":50405,
+    "display_order":504050,
     "CV":"眞對 友樹也",
     "cv_kana":"まつい ゆきや",
     "rarity":"ブロンズ",
@@ -25486,7 +25496,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -25526,18 +25535,19 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/50405.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/50405.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":50406,
     "link":false,
     "link_cd":50406,
+    "display_order":504060,
     "CV":"酒井 玲",
     "cv_kana":"さかい れい",
     "rarity":"レジェンド",
@@ -25565,7 +25575,6 @@
     "power_effect":"UP",
     "mana_effect":"DOWN",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -25605,9 +25614,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/50406.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/50406.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":1,
@@ -25617,6 +25626,7 @@
     "cd":80001,
     "link":false,
     "link_cd":80001,
+    "display_order":800010,
     "CV":"齋藤 響",
     "cv_kana":"さいとう ひびき",
     "rarity":"ゴールド",
@@ -25644,7 +25654,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -25690,12 +25699,13 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":80002,
     "link":false,
     "link_cd":80002,
+    "display_order":800020,
     "CV":"柏木 智仁",
     "cv_kana":"かしわぎ ともひと",
     "rarity":"レジェンド",
@@ -25723,7 +25733,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"UP",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -25775,6 +25784,7 @@
     "cd":80003,
     "link":false,
     "link_cd":80003,
+    "display_order":800030,
     "CV":"村上 紀生",
     "cv_kana":"むらかみ のりお",
     "rarity":"シルバー",
@@ -25802,7 +25812,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -25848,12 +25857,13 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":80005,
     "link":true,
     "link_cd":80005,
+    "display_order":800050,
     "CV":"五十嵐 鳴",
     "cv_kana":"いがらし めい",
     "rarity":"レジェンド",
@@ -25881,7 +25891,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -25933,6 +25942,7 @@
     "cd":80006,
     "link":false,
     "link_cd":80006,
+    "display_order":800060,
     "CV":"宮内 倖羽",
     "cv_kana":"みやうち こはね",
     "rarity":"ブロンズ",
@@ -25960,7 +25970,6 @@
     "power_effect":"",
     "mana_effect":"BOTH",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -26012,6 +26021,7 @@
     "cd":80007,
     "link":false,
     "link_cd":80007,
+    "display_order":800070,
     "CV":"飯嶋 涼夏",
     "cv_kana":"いいじま すずか",
     "rarity":"ブロンズ",
@@ -26039,7 +26049,6 @@
     "power_effect":"",
     "mana_effect":"DOWN",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -26091,6 +26100,7 @@
     "cd":80008,
     "link":false,
     "link_cd":80008,
+    "display_order":800080,
     "CV":"石川 栄一",
     "cv_kana":"いしかわ えいいち",
     "rarity":"ブロンズ",
@@ -26118,7 +26128,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -26170,6 +26179,7 @@
     "cd":80009,
     "link":false,
     "link_cd":80009,
+    "display_order":800090,
     "CV":"鳴島 萌華",
     "cv_kana":"なるしま もえか",
     "rarity":"シルバー",
@@ -26197,7 +26207,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -26249,6 +26258,7 @@
     "cd":80010,
     "link":false,
     "link_cd":80010,
+    "display_order":800100,
     "CV":"加藤 慎也",
     "cv_kana":"かとう しんや",
     "rarity":"ブロンズ",
@@ -26276,7 +26286,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -26328,6 +26337,7 @@
     "cd":80011,
     "link":false,
     "link_cd":80011,
+    "display_order":800110,
     "CV":"砂田 佑樹",
     "cv_kana":"すなだ ゆうき",
     "rarity":"ブロンズ",
@@ -26355,7 +26365,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -26407,6 +26416,7 @@
     "cd":80012,
     "link":false,
     "link_cd":80012,
+    "display_order":800120,
     "CV":"リア・アマリア",
     "cv_kana":"りあ あまりあ",
     "rarity":"シルバー",
@@ -26434,7 +26444,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -26486,6 +26495,7 @@
     "cd":80013,
     "link":false,
     "link_cd":80013,
+    "display_order":800130,
     "CV":"北原 知奈",
     "cv_kana":"きたはら ちな",
     "rarity":"シルバー",
@@ -26513,7 +26523,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -26565,6 +26574,7 @@
     "cd":80015,
     "link":false,
     "link_cd":80015,
+    "display_order":800150,
     "CV":"成宮 杏",
     "cv_kana":"なるみや あん",
     "rarity":"レジェンド",
@@ -26592,7 +26602,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -26644,6 +26653,7 @@
     "cd":80016,
     "link":false,
     "link_cd":80016,
+    "display_order":800160,
     "CV":"嶺本 翔馬",
     "cv_kana":"みねもと しょうま",
     "rarity":"ゴールド",
@@ -26671,7 +26681,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":3,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -26697,7 +26706,7 @@
       },
       "freeBurn":{
         "values":[
-
+          3
         ],
         "repeat":null,
         "defaultOff":false
@@ -26723,6 +26732,7 @@
     "cd":80017,
     "link":true,
     "link_cd":80017,
+    "display_order":800170,
     "CV":"積木 瑞希",
     "cv_kana":"つみき みずき",
     "rarity":"ブロンズ",
@@ -26750,7 +26760,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -26802,6 +26811,7 @@
     "cd":80018,
     "link":false,
     "link_cd":80018,
+    "display_order":800180,
     "CV":"朝香 心",
     "cv_kana":"あさか こころ",
     "rarity":"ゴールド",
@@ -26829,7 +26839,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -26881,6 +26890,7 @@
     "cd":80019,
     "link":false,
     "link_cd":80019,
+    "display_order":800190,
     "CV":"乙幡 美成",
     "cv_kana":"おとはた みなり",
     "rarity":"ブロンズ",
@@ -26908,7 +26918,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -26960,6 +26969,7 @@
     "cd":80021,
     "link":false,
     "link_cd":80021,
+    "display_order":800210,
     "CV":"橘 立夏",
     "cv_kana":"たちばな りっか",
     "rarity":"シルバー",
@@ -26987,7 +26997,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -27039,6 +27048,7 @@
     "cd":80023,
     "link":false,
     "link_cd":80023,
+    "display_order":800230,
     "CV":"橋本 千明",
     "cv_kana":"はしもと ちあき",
     "rarity":"ゴールド",
@@ -27066,7 +27076,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -27118,6 +27127,7 @@
     "cd":80024,
     "link":false,
     "link_cd":80024,
+    "display_order":800240,
     "CV":"宮内 倖羽",
     "cv_kana":"みやうち こはね",
     "rarity":"ブロンズ",
@@ -27145,7 +27155,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -27197,6 +27206,7 @@
     "cd":80025,
     "link":true,
     "link_cd":80025,
+    "display_order":800250,
     "CV":"CVなし",
     "cv_kana":"CVなし",
     "rarity":"ブロンズ",
@@ -27224,7 +27234,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -27276,6 +27285,7 @@
     "cd":80026,
     "link":false,
     "link_cd":80026,
+    "display_order":800260,
     "CV":"紫原 恒星",
     "cv_kana":"しはら こうせい",
     "rarity":"ブロンズ",
@@ -27303,7 +27313,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -27355,6 +27364,7 @@
     "cd":80027,
     "link":false,
     "link_cd":80027,
+    "display_order":800270,
     "CV":"犬丸 義貴",
     "cv_kana":"いぬまる よしき",
     "rarity":"ブロンズ",
@@ -27382,7 +27392,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -27434,6 +27443,7 @@
     "cd":80028,
     "link":false,
     "link_cd":80028,
+    "display_order":800280,
     "CV":"漢那 仁史",
     "cv_kana":"かんな ひとし",
     "rarity":"シルバー",
@@ -27461,7 +27471,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -27513,6 +27522,7 @@
     "cd":80029,
     "link":false,
     "link_cd":80029,
+    "display_order":800290,
     "CV":"闇 子丹",
     "cv_kana":"えん したん",
     "rarity":"ブロンズ",
@@ -27540,7 +27550,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -27586,12 +27595,13 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":80030,
     "link":false,
     "link_cd":80030,
+    "display_order":800300,
     "CV":"CVなし",
     "cv_kana":"CVなし",
     "rarity":"ブロンズ",
@@ -27619,7 +27629,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -27665,12 +27674,13 @@
   },
   {
     "version":2,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-07-16",
     "pack_name":"Beyond the Sanctuary 「聖域の先へ」",
     "cd":80101,
     "link":false,
     "link_cd":80101,
+    "display_order":801010,
     "CV":"小戸森 さらり",
     "cv_kana":"こともり さらり",
     "rarity":"ゴールド",
@@ -27698,7 +27708,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -27738,9 +27747,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/80101.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/80101.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":2,
@@ -27750,6 +27759,7 @@
     "cd":80102,
     "link":false,
     "link_cd":80102,
+    "display_order":801020,
     "CV":"野花 ゆうか",
     "cv_kana":"のばな ゆうか",
     "rarity":"シルバー",
@@ -27777,7 +27787,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -27829,6 +27838,7 @@
     "cd":80103,
     "link":false,
     "link_cd":80103,
+    "display_order":801030,
     "CV":"荒木 藍加",
     "cv_kana":"あらき あいか",
     "rarity":"ブロンズ",
@@ -27856,7 +27866,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -27908,6 +27917,7 @@
     "cd":80104,
     "link":false,
     "link_cd":80104,
+    "display_order":801040,
     "CV":"森永 翼",
     "cv_kana":"もりなが つばさ",
     "rarity":"ブロンズ",
@@ -27935,7 +27945,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -27987,6 +27996,7 @@
     "cd":80105,
     "link":false,
     "link_cd":80105,
+    "display_order":801050,
     "CV":"森中 葵",
     "cv_kana":"もりなか あおい",
     "rarity":"レジェンド",
@@ -28014,7 +28024,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -28066,6 +28075,7 @@
     "cd":80106,
     "link":false,
     "link_cd":80106,
+    "display_order":801060,
     "CV":"関口 理咲",
     "cv_kana":"せきぐち りさき",
     "rarity":"レジェンド",
@@ -28093,7 +28103,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -28145,6 +28154,7 @@
     "cd":80107,
     "link":false,
     "link_cd":80107,
+    "display_order":801070,
     "CV":"冠 尚輝",
     "cv_kana":"かんむり なおき",
     "rarity":"ブロンズ",
@@ -28172,7 +28182,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -28225,6 +28234,7 @@
     "cd":80108,
     "link":false,
     "link_cd":80108,
+    "display_order":801080,
     "CV":"景浦 大輔",
     "cv_kana":"かげうら だいすけ",
     "rarity":"ブロンズ",
@@ -28252,7 +28262,6 @@
     "power_effect":"",
     "mana_effect":"STEAL",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -28304,6 +28313,7 @@
     "cd":80201,
     "link":false,
     "link_cd":80201,
+    "display_order":802010,
     "CV":"川島 慶嗣",
     "cv_kana":"かわしま よしつぐ",
     "rarity":"ブロンズ",
@@ -28331,7 +28341,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -28383,6 +28392,7 @@
     "cd":80202,
     "link":false,
     "link_cd":80202,
+    "display_order":802020,
     "CV":"和泉 琴音",
     "cv_kana":"いずみ ことね",
     "rarity":"シルバー",
@@ -28410,7 +28420,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -28462,6 +28471,7 @@
     "cd":80203,
     "link":false,
     "link_cd":80203,
+    "display_order":802030,
     "CV":"ユルドゥズ 香音",
     "cv_kana":"ゆるどぅず かのん",
     "rarity":"ブロンズ",
@@ -28489,7 +28499,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -28541,6 +28550,7 @@
     "cd":80204,
     "link":false,
     "link_cd":80204,
+    "display_order":802040,
     "CV":"桃園 りえる",
     "cv_kana":"ももぞの りえる",
     "rarity":"シルバー",
@@ -28568,7 +28578,6 @@
     "power_effect":"",
     "mana_effect":"UP",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -28620,6 +28629,7 @@
     "cd":80205,
     "link":false,
     "link_cd":80205,
+    "display_order":802050,
     "CV":"平尾 夏愛",
     "cv_kana":"ひらお なつめ",
     "rarity":"ゴールド",
@@ -28647,7 +28657,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -28701,6 +28710,7 @@
     "cd":80206,
     "link":false,
     "link_cd":80206,
+    "display_order":802060,
     "CV":"篠原 なるみ",
     "cv_kana":"しのはら なるみ",
     "rarity":"レジェンド",
@@ -28728,7 +28738,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -28774,12 +28783,13 @@
   },
   {
     "version":3,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-09-15",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":80207,
     "link":false,
     "link_cd":80207,
+    "display_order":802070,
     "CV":"森浦 啓悟",
     "cv_kana":"もりうら けいご",
     "rarity":"レジェンド",
@@ -28807,7 +28817,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -28848,9 +28857,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/80207.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/80207.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":3,
@@ -28860,6 +28869,7 @@
     "cd":80208,
     "link":false,
     "link_cd":80208,
+    "display_order":802080,
     "CV":"村上裕哉",
     "cv_kana":"むらかみ ゆうや",
     "rarity":"シルバー",
@@ -28887,7 +28897,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -28939,6 +28948,7 @@
     "cd":80301,
     "link":false,
     "link_cd":80301,
+    "display_order":803010,
     "CV":"知杏 芽美",
     "cv_kana":"ちあん めみ",
     "rarity":"レジェンド",
@@ -28966,7 +28976,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -29018,6 +29027,7 @@
     "cd":80302,
     "link":false,
     "link_cd":80302,
+    "display_order":803020,
     "CV":"宮咲 あかり",
     "cv_kana":"みやざき あかり",
     "rarity":"シルバー",
@@ -29045,7 +29055,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -29097,6 +29106,7 @@
     "cd":80303,
     "link":false,
     "link_cd":80303,
+    "display_order":803030,
     "CV":"塙 有咲",
     "cv_kana":"はなわ ありさ",
     "rarity":"ブロンズ",
@@ -29124,7 +29134,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -29176,6 +29185,7 @@
     "cd":80304,
     "link":false,
     "link_cd":80304,
+    "display_order":803040,
     "CV":"白城 もえの",
     "cv_kana":"しらき もえの",
     "rarity":"シルバー",
@@ -29203,7 +29213,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -29255,6 +29264,7 @@
     "cd":80305,
     "link":false,
     "link_cd":80305,
+    "display_order":803050,
     "CV":"蒼井 陽葵",
     "cv_kana":"あおい ひまり",
     "rarity":"ブロンズ",
@@ -29282,7 +29292,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -29334,6 +29343,7 @@
     "cd":80306,
     "link":false,
     "link_cd":80306,
+    "display_order":803060,
     "CV":"木目沢 昌吾",
     "cv_kana":"きめざわ しょうご",
     "rarity":"ゴールド",
@@ -29361,7 +29371,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -29414,6 +29423,7 @@
     "cd":80307,
     "link":false,
     "link_cd":80307,
+    "display_order":803070,
     "CV":"宮沢 拓弥",
     "cv_kana":"みやざわ たくみ",
     "rarity":"レジェンド",
@@ -29441,7 +29451,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -29488,12 +29497,13 @@
   },
   {
     "version":6,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-23",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":80308,
     "link":false,
     "link_cd":80308,
+    "display_order":803080,
     "CV":"菅原 もも",
     "cv_kana":"すがわら もも",
     "rarity":"ゴールド",
@@ -29521,7 +29531,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -29561,9 +29570,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/80308.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/80308.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":7,
@@ -29573,6 +29582,7 @@
     "cd":80309,
     "link":true,
     "link_cd":80025,
+    "display_order":803090,
     "CV":"CVなし",
     "cv_kana":"CVなし",
     "rarity":"ブロンズ",
@@ -29600,7 +29610,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -29652,6 +29661,7 @@
     "cd":80401,
     "link":false,
     "link_cd":80401,
+    "display_order":804010,
     "CV":"武笠 友美",
     "cv_kana":"たけがさ ともみ",
     "rarity":"シルバー",
@@ -29679,7 +29689,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -29731,6 +29740,7 @@
     "cd":80402,
     "link":false,
     "link_cd":80402,
+    "display_order":804020,
     "CV":"一宮 功樹",
     "cv_kana":"いちみや こうき",
     "rarity":"ブロンズ",
@@ -29758,7 +29768,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -29804,12 +29813,13 @@
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":80403,
     "link":false,
     "link_cd":80403,
+    "display_order":804030,
     "CV":"木立 萌子",
     "cv_kana":"きだち もえこ",
     "rarity":"シルバー",
@@ -29837,7 +29847,6 @@
     "power_effect":"DOWN",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -29883,12 +29892,13 @@
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":80404,
     "link":false,
     "link_cd":80404,
+    "display_order":804040,
     "CV":"夏生",
     "cv_kana":"なつき",
     "rarity":"ゴールド",
@@ -29916,7 +29926,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -29969,6 +29978,7 @@
     "cd":80405,
     "link":false,
     "link_cd":80405,
+    "display_order":804050,
     "CV":"加藤 健",
     "cv_kana":"かとう けん",
     "rarity":"ブロンズ",
@@ -29996,7 +30006,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -30048,6 +30057,7 @@
     "cd":90001,
     "link":false,
     "link_cd":90001,
+    "display_order":900010,
     "CV":"齋藤 響",
     "cv_kana":"さいとう ひびき",
     "rarity":"レジェンド",
@@ -30075,7 +30085,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -30121,12 +30130,13 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":90002,
     "link":false,
     "link_cd":90002,
+    "display_order":900020,
     "CV":"石川 栄一",
     "cv_kana":"いしかわ えいいち",
     "rarity":"レジェンド",
@@ -30154,7 +30164,6 @@
     "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -30206,6 +30215,7 @@
     "cd":90003,
     "link":false,
     "link_cd":90003,
+    "display_order":900030,
     "CV":"星乃 真衣",
     "cv_kana":"ほしの まい",
     "rarity":"レジェンド",
@@ -30233,7 +30243,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -30285,6 +30294,7 @@
     "cd":90004,
     "link":false,
     "link_cd":90004,
+    "display_order":900040,
     "CV":"林 祐人",
     "cv_kana":"はやし ゆうと",
     "rarity":"レジェンド",
@@ -30312,7 +30322,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -30358,12 +30367,13 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":90005,
     "link":false,
     "link_cd":90005,
+    "display_order":900050,
     "CV":"堀内 祐花",
     "cv_kana":"ほりうち ゆうか",
     "rarity":"レジェンド",
@@ -30391,7 +30401,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -30431,18 +30440,19 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/90005.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/90005.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":90006,
     "link":false,
     "link_cd":90006,
+    "display_order":900060,
     "CV":"こりす",
     "cv_kana":"こりす",
     "rarity":"レジェンド",
@@ -30470,7 +30480,6 @@
     "power_effect":"",
     "mana_effect":"UP",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -30522,6 +30531,7 @@
     "cd":90007,
     "link":false,
     "link_cd":90007,
+    "display_order":900070,
     "CV":"茶熊 にじ",
     "cv_kana":"ちゃぐま にじ",
     "rarity":"レジェンド",
@@ -30549,7 +30559,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -30595,12 +30604,13 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":90008,
     "link":false,
     "link_cd":90008,
+    "display_order":900080,
     "CV":"生井沢 優太",
     "cv_kana":"なまいざわ ゆうた",
     "rarity":"レジェンド",
@@ -30628,7 +30638,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -30668,9 +30677,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/90008.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/90008.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":1,
@@ -30680,6 +30689,7 @@
     "cd":90009,
     "link":false,
     "link_cd":90009,
+    "display_order":900090,
     "CV":"橘高 けい",
     "cv_kana":"きだか けい",
     "rarity":"レジェンド",
@@ -30707,7 +30717,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -30753,12 +30762,13 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":90011,
     "link":false,
     "link_cd":90011,
+    "display_order":900110,
     "CV":"新田 純輝",
     "cv_kana":"にった じゅんき",
     "rarity":"レジェンド",
@@ -30786,7 +30796,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"DOWN",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -30826,9 +30835,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/90011.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/90011.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":2,
@@ -30838,6 +30847,7 @@
     "cd":90101,
     "link":false,
     "link_cd":90101,
+    "display_order":901010,
     "CV":"下鶴 直幸",
     "cv_kana":"しもづる なおゆき",
     "rarity":"レジェンド",
@@ -30865,7 +30875,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"UP",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -30917,6 +30926,7 @@
     "cd":90201,
     "link":false,
     "link_cd":90201,
+    "display_order":902010,
     "CV":"高川 みな",
     "cv_kana":"たかがわ みな",
     "rarity":"レジェンド",
@@ -30944,7 +30954,6 @@
     "power_effect":"",
     "mana_effect":"UP",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -30996,6 +31005,7 @@
     "cd":90301,
     "link":false,
     "link_cd":90301,
+    "display_order":903010,
     "CV":"伊藤 翔",
     "cv_kana":"いとう しょう",
     "rarity":"レジェンド",
@@ -31023,7 +31033,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -31075,6 +31084,7 @@
     "cd":90401,
     "link":false,
     "link_cd":90401,
+    "display_order":904010,
     "CV":"矢野 優美華",
     "cv_kana":"やの ゆみか",
     "rarity":"レジェンド",
@@ -31102,7 +31112,6 @@
     "power_effect":"",
     "mana_effect":"",
     "cost_effect":"",
-    "lethal_burn":0,
     "CHECK":"OK",
     "lethal":{
       "attack":{

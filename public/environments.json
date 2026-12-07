@@ -89,6 +89,33 @@
       "kind": "pack",
       "note": "Juggernaut Incarnate 「神威の顕現」実装",
       "is_enabled": true
+    },
+    {
+      "env_id": "2026-10-balance",
+      "label": "2026/10調整後環境",
+      "start_at": "2026-10-16",
+      "end_at": "",
+      "kind": "balance",
+      "note": "BPアタッカーなどが調整",
+      "is_enabled": true
+    },
+    {
+      "env_id": "2026-10-k-pack",
+      "label": "Kパック環境",
+      "start_at": "2026-10-31",
+      "end_at": "",
+      "kind": "pack",
+      "note": "Kryptos of the Abyss 「果てなき万象」実装",
+      "is_enabled": true
+    },
+    {
+      "env_id": "2026-12-balance",
+      "label": "2026/12調整後環境",
+      "start_at": "2026-12-11",
+      "end_at": "",
+      "kind": "balance",
+      "note": "130種類以上のカードが修正",
+      "is_enabled": true
     }
   ]
 }
