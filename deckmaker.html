@@ -33,11 +33,11 @@
     <meta name="twitter:image" content="https://mosurogia.github.io/mesorogia-cards/img/deckmakerOGP.png">
 
     <!-- ===== CSS ===== -->
-    <link rel="stylesheet" href="css/common.css?v=2026-12-08-card-images-001">
+    <link rel="stylesheet" href="css/common.css?v=2026-12-08-sidebar-tools-001">
     <link rel="stylesheet" href="css/common-page124.css?v=2026-10-31-k-pack-001">
     <link rel="stylesheet" href="css/common-page234.css?v=2026-05-05-007">
     <link rel="stylesheet" href="css/common-page24.css?v=2026-05-05-007">
-    <link rel="stylesheet" href="css/page2.css?v=2026-09-25-002">
+    <link rel="stylesheet" href="css/page2.css?v=2026-12-08-deck-analysis-image-001">
     <link rel="stylesheet" href="css/lethal-planner.css?v=2026-09-10-005">
 
     <!-- ===== 外部リソース（必要なら） ===== -->
@@ -275,7 +275,7 @@
 </div>
 
 
-<!--使用不可種族表示非表示ボタン-->
+<!-- デッキ構築の操作と種族選択 -->
 <div class="deck-filter-bar">
     <button type="button" class="filter-toggle-button deck-filter-action deck-filter-action-hand" onclick="goToDeckInfoTab()" aria-label="デッキ分析タブへ移動">分析へ</button>
     <div id="mulligan-analysis-guide" class="mulligan-analysis-guide" role="status" hidden>
@@ -283,8 +283,12 @@
     </div>
     <button type="button" class="filter-toggle-button deck-filter-action deck-filter-action-post" onclick="goToAnalyzeTab()" aria-label="デッキ投稿タブへ移動">投稿へ</button>
     <button id="resetDeckButton" type="button" class="filter-toggle-button deck-filter-action deck-filter-action-danger">リセット</button>
-    <button id="toggle-invalid-race" type="button" class="filter-toggle-button deck-filter-action deck-filter-action-invalid" aria-label="使用種族のみと全種族表示を切り替え">全種族表示</button>
-    <div id="invalid-race-guide" class="invalid-race-guide" hidden>使用種族だけ表示できます</div>
+    <button id="toggle-invalid-race" type="button" class="filter-toggle-button deck-filter-action deck-filter-action-invalid"
+        aria-haspopup="dialog" aria-controls="dm-race-picker">
+        <span class="dm-race-button-label"><span class="dm-race-button-prefix" aria-hidden="true">使用種族：</span><span id="dm-race-current">使用種族を選択</span></span>
+        <span class="dm-race-picker-indicator" aria-hidden="true">▾</span>
+        <span class="dm-race-picker-clear" aria-hidden="true">×</span>
+    </button>
 </div>
 
 </div>
@@ -304,6 +308,20 @@
     </div>
 </div>
 -->
+
+<!-- 種族・カテゴリ選択 -->
+<dialog class="dm-race-picker" id="dm-race-picker" aria-labelledby="dm-race-picker-title">
+    <form method="dialog">
+        <div class="dm-race-picker-heading">
+            <h2 id="dm-race-picker-title">使用種族を選択</h2>
+            <button type="submit" value="cancel" class="dm-race-picker-close" aria-label="閉じる">×</button>
+        </div>
+        <p>選んだ種族のカードに絞り込めます。イノセント・旧神は表示されます。</p>
+        <div id="dm-race-options" class="dm-race-options" role="group" aria-label="表示する種族">
+            <button type="button" data-race-mode="all">すべての種族</button>
+        </div>
+    </form>
+</dialog>
 
 <!-- スクショ保持ボタン -->
 <button id="screenshot-save-btn" class="floating-btn" aria-label="リスト画像を表示">
@@ -721,7 +739,7 @@
                     <div class="info-label any post-lethal-label">
                         <div class="post-lethal-label__title">リーサルプラン</div>
                         <div class="any-text">(任意)</div>
-                        
+
                     </div>
                     <div class="info-value post-lethal-editor">
                         <section class="lethal-planner post-lethal-planner" aria-labelledby="post-lethal-registered-title">
@@ -1369,7 +1387,7 @@
 <!-- 共通処理 -->
 <script src="js/common/core/defs.js?v=2026-11-05-category-will-001"></script>
 <script src="js/common/core/event-features.js?v=2026-10-31-k-pack-001"></script>
-<script src="js/common/core/card-core.js?v=2026-12-08-card-images-001"></script>
+<script src="js/common/core/card-core.js?v=2026-12-08-deck-analysis-image-001"></script>
 <script src="js/common/core/app-helpers.js?v=2026-10-25-004"></script>
 <script src="js/common/core/card-sort.js?v=2026-11-01-row-display-order-001"></script>
 
@@ -1382,12 +1400,12 @@
 <script src="js/common/account/auth-ui.js?v=2026-10-27-post-profile-001"></script>
 <script src="js/common/account/account.js?v=2026-10-27-profile-input-001"></script>
 <script src="js/common/account/account-app-data-sync.js?v=2026-10-26-meta-optional-001"></script>
-<script src="js/common/pwa/cache-config.js?v=2026-12-08-profile-entry-icon-001"></script>
+<script src="js/common/pwa/cache-config.js?v=2026-12-08-deck-analysis-image-001"></script>
 <script src="js/common/pwa/offline-cards.js?v=2026-05-06-003"></script>
 <script src="js/common/account/account-data-manager.js?v=2026-05-14-001"></script>
 <script src="js/common/account/account-match-results.js?v=2026-05-05-007"></script>
-<script src="js/common/ui/header-menu.js?v=2026-12-08-profile-news-001"></script>
-<script src="js/common/account/header-auth.js?v=2026-10-11-001"></script>
+<script src="js/common/ui/header-menu.js?v=2026-12-08-sidebar-tools-001"></script>
+<script src="js/common/account/header-auth.js?v=2026-12-08-sidebar-account-001"></script>
 <script src="js/common/ui/floating-button.js?v=2026-06-14-001"></script>
 
 <!-- UI -->
@@ -1401,7 +1419,7 @@
 
 <script src="js/common/filter/keyword-filter.js?v=2026-05-05-007"></script>
 <script src="js/common/filter/chip-bar.js?v=2026-05-05-007"></script>
-<script src="js/common/card/cardFilter.js?v=2026-12-08-adjustment-001"></script>
+<script src="js/common/card/cardFilter.js?v=2026-12-08-deck-race-picker-001"></script>
 
 
 <!-- デッキ保存 -->
@@ -1418,7 +1436,7 @@
 
 <!-- デッキメーカーページ専用 -->
 <script src="js/common/deck/lethal-planner.js?v=2026-09-10-005"></script>
-<script src="js/pages/deckmaker/deckmaker-loader.js?v=2026-11-01-row-display-order-001"></script>
+<script src="js/pages/deckmaker/deckmaker-loader.js?v=2026-12-08-deck-analysis-image-001"></script>
 <script src="js/common/pwa/install-ui.js?v=2026-12-08-profile-entry-icon-001"></script>
 <script src="js/common/pwa/register.js?v=2026-06-15-001"></script>
 

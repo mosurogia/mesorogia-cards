@@ -241,7 +241,7 @@
         if (cardImageRequests.get(img) !== request || img.getAttribute('src') !== candidate.src ||
             !candidate.info || !expected || sameCardImageStats(candidate.info, expected)) return;
         const host = img.parentElement;
-        if (!host?.matches('.card, .deck-card, .card-detail-modal-figure, .card-zoom, #card-preview-pop')) return;
+        if (!host?.matches('.card, .deck-card, .deck-entry-image, .tier-post-card, .post-decklist .deck-entry, .deckpeek-card, .carddetail-thumb, .card-detail-modal-figure, .card-zoom, #card-preview-pop')) return;
         removeBadge();
         const badge = document.createElement('span');
         badge.className = 'card-image-update-badge';

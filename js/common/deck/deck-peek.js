@@ -88,6 +88,7 @@
       card.appendChild(image);
       card.appendChild(badge);
       grid.appendChild(card);
+      if (item?.cardData) window.setCardImageSrc?.(image, item.cardData, { fallbackSrc });
     });
   }
 

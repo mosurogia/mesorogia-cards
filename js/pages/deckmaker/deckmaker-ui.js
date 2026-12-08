@@ -599,11 +599,19 @@
       cardEl.dataset.rarity = card.rarity || '';
       if (cd === nextRepresentative) cardEl.classList.add('representative');
 
+      const imageFrame = document.createElement('div');
+      imageFrame.className = 'deck-entry-image';
       const img = document.createElement('img');
-      img.src = `img/${cd}.webp`;
       img.alt = card.name || '';
-      img.onerror = () => { img.onerror = null; img.src = 'img/00000.webp'; };
-      cardEl.appendChild(img);
+      imageFrame.appendChild(img);
+      cardEl.appendChild(imageFrame);
+      // 構築タブと同じ画像の版を使い、カードデータとの差があれば注記する。
+      if (typeof window.setCardImageSrc === 'function') {
+        window.setCardImageSrc(img, card.cd ? card : { ...card, cd });
+      } else {
+        img.src = `img/${cd}.webp`;
+        img.onerror = () => { img.onerror = null; img.src = 'img/00000.webp'; };
+      }
 
       const badge = document.createElement('div');
       badge.className = 'count-badge';

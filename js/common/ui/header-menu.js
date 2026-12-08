@@ -149,9 +149,55 @@
         });
     }
 
+    // 主要ページはヘッダーに加え、サイドバーからも開けるようにする。
+    function addSidebarMainLinks(panel) {
+        const home = panel.querySelector('a[href="index.html"]');
+        if (!home) return;
+
+        const pageName = window.location.pathname.split('/').pop();
+        const pages = [
+            ['cards.html', '図鑑', 'cards.html#checker', '所持データ', 'owned-data'],
+            ['deckmaker.html', 'デッキメーカー', 'deckmaker.html#saved-deck', '保存デッキ', 'saved-deck'],
+            ['deck-post.html', 'デッキ投稿', 'deck-post.html#mine', 'マイ投稿', 'mine-posts']
+        ];
+        const links = document.createDocumentFragment();
+        pages.forEach(([href, name, subHref, subName, action]) => {
+            const link = document.createElement('a');
+            link.href = href;
+            link.textContent = name;
+            if (pageName === href) link.setAttribute('aria-current', 'page');
+
+            const subLink = document.createElement('a');
+            subLink.href = subHref;
+            subLink.textContent = subName;
+            subLink.className = 'header-sidebar-subpage';
+            subLink.dataset.headerAction = action;
+            subLink.hidden = true;
+            links.append(link, subLink);
+        });
+        home.after(links);
+
+        const matchResults = document.createElement('a');
+        matchResults.href = 'match-results.html';
+        matchResults.textContent = '戦績';
+        if (pageName === 'match-results.html') matchResults.setAttribute('aria-current', 'page');
+        const badge = document.createElement('span');
+        badge.className = 'header-menu-badge header-sidebar-login-badge';
+        badge.textContent = 'ログイン必須';
+        matchResults.append(badge);
+        const profile = Array.from(panel.querySelectorAll('a')).find((link) =>
+            new URL(link.href).pathname.endsWith('/profile-card.html'));
+        if (profile) profile.after(matchResults);
+        else panel.append(matchResults);
+    }
+
     // 既存のページ用アイコンを使い、未整備の項目だけ共通の線画を添える。
     function addSidebarPageIcons(panel) {
         const imageByPage = {
+            'cards.html': 'header_icon_1.webp',
+            'deckmaker.html': 'header_icon_2.webp',
+            'deck-post.html': 'header_icon_3.webp',
+            'match-results.html': 'header_icon_4.webp',
             'tier.html': 'header_icon_5.webp',
             'glossary.html': 'header_icon_6.webp',
             'profile-card.html': 'header_icon_7.webp',
@@ -159,12 +205,16 @@
         };
         const shapeByItem = {
             'index.html': 'M3 11 12 4l9 7M5 10v10h5v-5h4v5h5V10',
+            feedback: 'M4 4h16v12H9l-5 4zM8 8h8m-8 4h5',
+            subpage: 'M6 5v8a2 2 0 0 0 2 2h10m-3-3 3 3-3 3',
             planned: 'M4 6h3c4 0 6 12 10 12h3m-3-3 3 3-3 3M4 18h3c4 0 6-12 10-12h3m-3-3 3 3-3 3',
             page: 'M6 3h8l4 4v14H6zM9 12h6m-6 4h6'
         };
 
         panel.querySelectorAll(':scope > a, :scope > button').forEach((item) => {
-            const key = item.hasAttribute('data-header-disabled-link') ? 'planned'
+            const key = item.classList.contains('header-sidebar-subpage') ? 'subpage'
+                : item.hasAttribute('data-header-disabled-link') ? 'planned'
+                : item.hasAttribute('data-header-feedback') ? 'feedback'
                 : item.getAttribute('data-header-app-action') || new URL(item.href, document.baseURI).pathname.split('/').pop();
             const badge = item.querySelector('.header-menu-badge');
             const label = document.createElement('span');
@@ -198,6 +248,33 @@
         });
     }
 
+    // ページ移動ではない導線を一覧の下に分ける。
+    function buildSidebarTools(panel) {
+        const tools = document.createElement('nav');
+        tools.className = 'header-menu-panel header-sidebar-tools';
+        tools.setAttribute('aria-label', 'アプリとご意見');
+
+        const install = panel.querySelector('[data-header-app-action="install"]') || document.createElement('button');
+        install.type = 'button';
+        install.dataset.headerAppAction = 'install';
+        install.textContent = 'アプリ版の案内';
+        tools.append(install);
+
+        const feedbackSource = document.querySelector('.footer-link[href="https://forms.gle/qXwEivHAkVBqmZVt7"]');
+        if (feedbackSource) {
+            const feedback = document.createElement('a');
+            feedback.href = feedbackSource.href;
+            feedback.target = '_blank';
+            feedback.rel = 'noopener noreferrer';
+            feedback.dataset.headerFeedback = '';
+            feedback.textContent = 'ご意見・ご要望';
+            tools.append(feedback);
+        }
+
+        addSidebarPageIcons(tools);
+        return tools;
+    }
+
     // 既存のリンクと認証欄を移し、ページごとの内容は変更しない。
     function mountSidebar() {
         const root = document.querySelector('.main-header .header-explore-menu');
@@ -220,20 +297,19 @@
         links.setAttribute('aria-label', 'ページ一覧');
         nav.removeAttribute('role');
         nav.querySelectorAll('[role="menuitem"]').forEach((item) => item.removeAttribute('role'));
+        addSidebarMainLinks(nav);
+        const sidebarTools = buildSidebarTools(nav);
         addSidebarPageIcons(nav);
         links.append(nav);
         const account = trigger.closest('.main-header').querySelector('[data-header-auth]');
         if (account) {
             const section = document.createElement('section');
             section.className = 'header-sidebar-account';
-            section.setAttribute('aria-labelledby', 'header-sidebar-account-title');
-            const title = document.createElement('h3');
-            title.id = 'header-sidebar-account-title';
-            title.textContent = 'アカウント';
-            section.append(title, account);
+            section.setAttribute('aria-labelledby', 'header-sidebar-account-name');
+            section.append(account);
             dialog.append(section);
         }
-        dialog.append(links);
+        dialog.append(links, sidebarTools);
         document.body.append(dialog);
         nav.hidden = false;
 
@@ -286,7 +362,7 @@
                     event.clientY < rect.top || event.clientY >= rect.bottom) closeSidebar();
                 return;
             }
-            if (event.target.closest('[data-header-disabled-link]')) return;
+            if (event.target.closest('[data-header-disabled-link], [data-header-action="logout"]')) return;
             if (event.target.closest('.header-sidebar-close, a[href], [data-header-action], [data-header-app-action]')) {
                 closeSidebar();
             }

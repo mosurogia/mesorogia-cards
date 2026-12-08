@@ -6,7 +6,7 @@
  *
  * - キーワード検索（スペース区切りAND）
  * - タイプ即時フィルター（type-icon-btn：単一選択）
- * - 使用不可種族の非表示切替（grayscale → hidden-by-grayscale）
+ * - 種族の選択と、デッキの使用種族に連動する表示
  * - 所持枚数バッジ同期（OwnedUI に委譲）
  *
  * 【設計方針】
@@ -33,82 +33,117 @@
   }
 
   // =====================================================
-  // 1) 使用不可種族カードを「非表示」反映（grayscale → hidden-by-grayscale）
+  // 1) 種族とカテゴリの選択
   // =====================================================
-  let hideInvalidRace = false;
-  const INVALID_RACE_GUIDE_KEY = 'deckmaker_invalid_race_guide_seen_at';
-  const INVALID_RACE_GUIDE_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
-  const INVALID_RACE_GUIDE_HIDE_MS = 10000;
-  const INVALID_RACE_GUIDE_DISABLE_RECENT_CHECK = false;
-  let invalidRaceGuideTimer = 0;
+  let raceSelection = 'all';
 
-  // ✅ 新：役割名（hidden-by-grayscale の付け外し）
+  function getDeckRaces() {
+    return window.getMainRacesInDeck?.() || [];
+  }
+
+  function matchesRaceSelection(card) {
+    const mainRaces = window.MAIN_RACES || [];
+    if (!mainRaces.includes(raceSelection)) return true;
+    // 共通で採用できるカードも残す。
+    return card.race === raceSelection || card.race === 'イノセント' || card.race === '旧神';
+  }
+
   function applyHideInvalidRaceView() {
-    document.querySelectorAll('.card').forEach(card => {
+    if (raceSelection === 'deck' && !getDeckRaces().length) raceSelection = 'all';
+    syncRacePickerButton();
+    document.querySelectorAll('#grid .card').forEach(card => {
       const isGrayscale = card.classList.contains('grayscale') || card.classList.contains('grayscale-race');
-      if (hideInvalidRace && isGrayscale) card.classList.add('hidden-by-grayscale');
-      else card.classList.remove('hidden-by-grayscale');
+      card.classList.toggle('hidden-by-grayscale', raceSelection === 'deck' && isGrayscale);
     });
   }
 
-  function syncInvalidRaceToggleState() {
+  function syncRacePickerButton() {
     const btn = document.getElementById('toggle-invalid-race');
-    if (!btn) return;
-    btn.textContent = hideInvalidRace ? '使用種族表示' : '全種族表示';
-  }
-
-  function hasMainRace_() {
-    try {
-      const races = window.getMainRacesInDeck?.();
-      return Array.isArray(races) && races.length > 0;
-    } catch (_) {
-      return false;
+    const current = document.getElementById('dm-race-current');
+    if (!btn || !current) return;
+    const deckRaces = getDeckRaces();
+    const active = raceSelection !== 'all';
+    const directToggle = deckRaces.length > 0;
+    const selectedRace = raceSelection === 'deck' ? deckRaces[0] : active ? raceSelection : '';
+    const label = raceSelection === 'deck' && deckRaces.length > 1
+      ? 'デッキの種族' : selectedRace || '使用種族を選択';
+    current.textContent = label;
+    btn.dataset.selectedRace = selectedRace || '';
+    btn.classList.toggle('active', active);
+    btn.querySelector('.dm-race-picker-indicator').hidden = active || directToggle;
+    if (active || directToggle) {
+      btn.removeAttribute('aria-haspopup');
+      btn.removeAttribute('aria-controls');
+      btn.setAttribute('aria-pressed', String(active));
+      btn.setAttribute('aria-label', active
+        ? '使用種族：' + label + '、絞り込みを解除'
+        : '使用種族を選択：' + deckRaces.join('・'));
+    } else {
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.setAttribute('aria-controls', 'dm-race-picker');
+      btn.removeAttribute('aria-pressed');
+      btn.setAttribute('aria-label', label);
     }
   }
 
-  function hasRecentlyShownInvalidRaceGuide_() {
-    if (INVALID_RACE_GUIDE_DISABLE_RECENT_CHECK) return false;
-    try {
-      const last = Number(localStorage.getItem(INVALID_RACE_GUIDE_KEY) || 0);
-      return last > 0 && Date.now() - last < INVALID_RACE_GUIDE_INTERVAL_MS;
-    } catch (_) {
-      return true;
+  function applyRaceSelection(next) {
+    raceSelection = next;
+    syncRacePickerButton();
+    (window.applyFilters || applyFilters)();
+  }
+
+  function bindRacePicker() {
+    const trigger = document.getElementById('toggle-invalid-race');
+    const modal = document.getElementById('dm-race-picker');
+    const options = document.getElementById('dm-race-options');
+    if (!trigger || !modal || !options) return;
+
+    const mainRaces = window.MAIN_RACES || [];
+    const allRaces = options.querySelector('[data-race-mode="all"]');
+    for (const race of mainRaces) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'race-' + race;
+      btn.dataset.raceMode = race;
+      btn.textContent = race;
+      options.insertBefore(btn, allRaces);
     }
+
+    trigger.addEventListener('click', () => {
+      if (raceSelection !== 'all') {
+        applyRaceSelection('all');
+        return;
+      }
+      if (getDeckRaces().length) {
+        applyRaceSelection('deck');
+        return;
+      }
+      if (modal.open) return;
+      options.querySelectorAll('[data-race-mode]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.raceMode === raceSelection));
+      });
+      modal.showModal();
+      document.documentElement.classList.add('dm-race-picker-open');
+      modal.querySelector('[aria-pressed="true"]')?.focus();
+    });
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) {
+        modal.close('cancel');
+        return;
+      }
+      const button = event.target.closest('[data-race-mode]');
+      if (!button) return;
+      modal.close();
+      applyRaceSelection(button.dataset.raceMode);
+    });
+    modal.addEventListener('close', () => {
+      document.documentElement.classList.remove('dm-race-picker-open');
+      trigger.focus({ preventScroll: true });
+    });
+    syncRacePickerButton();
   }
 
-  function markInvalidRaceGuideShown_() {
-    try { localStorage.setItem(INVALID_RACE_GUIDE_KEY, String(Date.now())); } catch (_) {}
-  }
-
-  function updateInvalidRaceGuide() {
-    const guide = document.getElementById('invalid-race-guide');
-    if (!guide) return;
-
-    const shouldShow = hasMainRace_() && !hideInvalidRace && !hasRecentlyShownInvalidRaceGuide_();
-    if (invalidRaceGuideTimer) {
-      clearTimeout(invalidRaceGuideTimer);
-      invalidRaceGuideTimer = 0;
-    }
-    guide.hidden = !shouldShow;
-    if (shouldShow) {
-      markInvalidRaceGuideShown_();
-      invalidRaceGuideTimer = window.setTimeout(() => {
-        guide.hidden = true;
-        invalidRaceGuideTimer = 0;
-      }, INVALID_RACE_GUIDE_HIDE_MS);
-    }
-  }
-
-  function toggleInvalidRace_(btn) {
-    hideInvalidRace = !hideInvalidRace;
-    btn.classList.toggle('active', hideInvalidRace);
-    syncInvalidRaceToggleState();
-    applyHideInvalidRaceView();
-    updateInvalidRaceGuide();
-  }
-
-  // ✅ deckmaker ではこれを「正式API」にする（cardFilter.js が呼ぶため）
-  // - grayscale が付いているカードを、hideInvalidRace ON の時だけ hidden-by-grayscale にする
+  // デッキの編集時には、従来どおり使用不可種族を再判定する。
   window.applyGrayscaleFilter ??= applyHideInvalidRaceView;
 
   // =====================================================
@@ -145,7 +180,7 @@
       const haystack = window.buildKeywordHaystack?.(cardEl) || '';
       const cvHaystack = buildCvHaystack_(cardEl);
 
-      let visible = true;
+      let visible = matchesRaceSelection(cardEl.dataset);
 
       if (!(window.matchesKeywordTokens?.(haystack, tokens) ?? true)) visible = false;
       if (visible && !(window.matchesKeywordTokens?.(cvHaystack, cvTokens) ?? true)) visible = false;
@@ -167,11 +202,7 @@
   // 3) イベント結線
   // =====================================================
   onReady_(() => {
-    const toggleBtn = document.getElementById('toggle-invalid-race');
-    if (toggleBtn) {
-      toggleBtn.removeAttribute('onclick');
-      toggleBtn.addEventListener('click', () => toggleInvalidRace_(toggleBtn));
-    }
+    bindRacePicker();
 
     document.getElementById('keyword')?.addEventListener('input', applyFilters);
 
@@ -192,8 +223,6 @@
     try { window.OwnedUI?.bind?.('#grid', { skipSummary: true, skipOwnedTotal: true }); } catch {}
 
     applyFilters();
-    syncInvalidRaceToggleState();
-    updateInvalidRaceGuide();
   });
 
   // =====================================================
@@ -201,15 +230,12 @@
   // =====================================================
   window.DeckmakerFilter = window.DeckmakerFilter || {};
   window.DeckmakerFilter.applyFilters = applyFilters;
-  window.DeckmakerFilter.toggleInvalidRace = toggleInvalidRace_;
+  window.DeckmakerFilter.matchesRaceSelection = matchesRaceSelection;
   window.DeckmakerFilter.applyHideInvalidRaceView = applyHideInvalidRaceView;
-  window.DeckmakerFilter.syncInvalidRaceToggleState = syncInvalidRaceToggleState;
-  window.DeckmakerFilter.updateInvalidRaceGuide = updateInvalidRaceGuide;
 
   // ✅ 互換：旧 page2.js が applyFilters 前提でも動くように --- IGNORE ---
   window.applyFilters ??= applyFilters;
 
-  // ✅ 互換：旧 page2.js が toggleInvalidRace 前提でも動くように --- IGNORE ---
   window.readOwnedMapForDeckmaker ??= function readOwnedMapForDeckmakerCompat() {
     // 1) OwnedStore があるなら最優先
     try {

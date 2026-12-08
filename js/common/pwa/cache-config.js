@@ -2,9 +2,9 @@
   'use strict';
 
   var config = {
-    version: '2026-12-08-card-images-001',
-    staticCacheName: 'mesorogia-static-2026-12-08-card-images-001',
-    runtimeCacheName: 'mesorogia-runtime-2026-12-08-card-images-001',
+    version: '2026-12-08-sidebar-tools-001',
+    staticCacheName: 'mesorogia-static-2026-12-08-sidebar-tools-001',
+    runtimeCacheName: 'mesorogia-runtime-2026-12-08-sidebar-tools-001',
     navigationNetworkTimeoutMs: 4000,
     assetNetworkTimeoutMs: 4000,
     appShell: [

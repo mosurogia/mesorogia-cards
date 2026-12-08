@@ -2362,7 +2362,8 @@
         const matchesCost = cardData.cost >= costMin && cardData.cost <= costMax;
         const matchesPower = cardData.power >= powerMin && cardData.power <= powerMax;
 
-        let visible = matchesKeyword && matchesCv && matchesFilters && matchesCost && matchesPower;
+        const matchesRaceSelection = window.DeckmakerFilter?.matchesRaceSelection?.(cardData) ?? true;
+        let visible = matchesKeyword && matchesCv && matchesFilters && matchesCost && matchesPower && matchesRaceSelection;
 
         // ✅ グループフィルター（activeId があるなら空でも適用）
         if (visible && groupFilterActive) {

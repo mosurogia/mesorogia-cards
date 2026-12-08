@@ -723,6 +723,17 @@
     return `<div class="post-decklist">${tiles}</div>`;
   }
 
+  // 投稿時点のスナップショットを渡し、画像だけが別の版なら差を表示する。
+  function applyPostDeckListImages_(root, cardMap) {
+    if (typeof window.setCardImageSrc !== 'function') return;
+    root?.querySelectorAll('.post-decklist .deck-entry[data-cd]').forEach(tile => {
+      const cd = normCd5_(tile.dataset.cd);
+      const card = cardMap?.[cd];
+      const image = tile.querySelector('img');
+      if (card && image) window.setCardImageSrc(image, card.cd ? card : { ...card, cd });
+    });
+  }
+
   // =========================
   // 所持カード比較
   // =========================
@@ -1968,29 +1979,36 @@
       console.warn('[deck-post] 最新カードJSON読み込み失敗:', err);
       window.__latestCardMapForNotice = {};
     }
-    let html = '';
-    if (item) {
-      const isAdjusted = await withCardMapForPostDate_(item, async () => {
+    const getDetail = (isAdjusted) => ({
+      html: buildCardDetailHtml_(cd, { isAdjusted }),
+      card: (window.cardMap || {})[cd],
+    });
+    const detail = item
+      ? await withCardMapForPostDate_(item, async () => {
         const snapshotCard = (window.cardMap || {})[cd] || null;
-        return await isCardUsingAdjustedVersion_(cd, snapshotCard);
-      });
-      html = await withCardMapForPostDate_(item, () => buildCardDetailHtml_(cd, { isAdjusted }));
-    } else {
-      html = buildCardDetailHtml_(cd, { isAdjusted: false });
-    }
+        return getDetail(await isCardUsingAdjustedVersion_(cd, snapshotCard));
+      })
+      : getDetail(false);
+    const applyDetail = (inner) => {
+      if (!inner) return;
+      inner.innerHTML = detail.html;
+      const image = inner.querySelector('.carddetail-thumb-img');
+      const card = detail.card;
+      if (image && card) window.setCardImageSrc?.(image, card.cd ? card : { ...card, cd });
+    };
 
     const isPcWide = window.matchMedia('(min-width: 1024px)').matches;
 
     if (isPcWide) {
       const dock = ensureCardDetailDockPc_(root);
       const inner = dock?.querySelector('.carddetail-inner');
-      if (inner) inner.innerHTML = html;
+      applyDetail(inner);
       return;
     }
 
     const drawer = ensureCardDetailDrawerSp_();
     const inner = drawer.querySelector('.carddetail-inner');
-    if (inner) inner.innerHTML = html;
+    applyDetail(inner);
     drawer.style.display = 'block';
   }
 
@@ -2684,6 +2702,7 @@ function renderDetailPaneForItem(item, basePaneId, opts = {}) {
   }
 
   if (root) {
+    applyPostDeckListImages_(root, snapshotMap);
     renderDeckAdjustmentNotice_(root, item, snapshotMap);
   }
 
@@ -2851,6 +2870,7 @@ function renderDetailPaneForItem(item, basePaneId, opts = {}) {
         code: cd5,
         count: n,
         imageSrc: cardImageSrc_(cardForImage),
+        cardData: cardForImage,
       };
     });
   }
@@ -2903,7 +2923,13 @@ function renderDetailPaneForItem(item, basePaneId, opts = {}) {
     if (!body) return;
 
     overlay.dataset.postid = postId;
-    body.innerHTML = await withCardMapForPostDate_(item, () => buildDeckListHtml(item));
+    const snapshot = await withCardMapForPostDate_(item, () => ({
+      html: buildDeckListHtml(item),
+      cardMap: window.cardMap || {},
+    }));
+    if (overlay.dataset.postid !== postId) return;
+    body.innerHTML = snapshot.html;
+    applyPostDeckListImages_(body, snapshot.cardMap);
     overlay.style.display = 'block';
     overlay.style.left = '';
     overlay.style.top = '';

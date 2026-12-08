@@ -63,6 +63,12 @@
 
     function render(){
         const loggedIn = isLoggedIn();
+        document.querySelectorAll('.header-sidebar-login-badge').forEach((badge) => {
+            badge.hidden = loggedIn;
+        });
+        document.querySelectorAll('.header-sidebar-subpage').forEach((link) => {
+            link.hidden = !loggedIn;
+        });
         // 認証済みかどうかを、サイドバーを開く前にも確認できるようにする。
         document.querySelectorAll('.header-menu-button--sidebar').forEach((button) => {
             button.classList.toggle('is-header-authenticated', loggedIn);
@@ -78,6 +84,7 @@
             if (!loggedIn) {
                 if (inSidebar) {
                     root.innerHTML = `
+                        <h3 class="header-auth-name" id="header-sidebar-account-name">アカウント</h3>
                         <div class="header-sidebar-auth-actions">
                             <button type="button" class="header-auth-login" data-header-action="login">ログイン</button>
                             <button type="button" class="header-auth-signup" data-header-action="signup">新規登録</button>
@@ -95,7 +102,7 @@
 
             root.innerHTML = `
                 <div class="header-auth-dropdown">
-                    ${inSidebar ? '<span class="header-auth-name"></span>' : `
+                    ${inSidebar ? '<h3 class="header-auth-name" id="header-sidebar-account-name"></h3>' : `
                     <button type="button" class="header-auth-user" aria-label="アカウントメニュー" aria-haspopup="true" aria-expanded="false" aria-controls="${menuId}">
                         <span aria-hidden="true">👤</span>
                         <span class="header-auth-name"></span>
@@ -112,21 +119,17 @@
             `;
             root.querySelector('.header-auth-name').textContent = getUserLabel();
             if (inSidebar) {
-                // 設定とログアウトは常時表示し、ページへのリンクだけを折りたたむ。
+                // サイドバーのアカウント欄には設定とログアウトだけを残す。
                 const menu = root.querySelector('.header-auth-menu');
-                menu.querySelectorAll('[role="menuitem"]').forEach((item) => item.removeAttribute('role'));
                 const settings = menu.querySelector('[data-header-action="account"]');
                 const logoutButton = menu.querySelector('[data-header-action="logout"]');
                 const actions = document.createElement('div');
                 actions.className = 'header-sidebar-auth-actions';
+                settings.removeAttribute('role');
+                logoutButton.removeAttribute('role');
                 settings.textContent = 'アカウント設定';
                 actions.append(settings, logoutButton);
-                const links = document.createElement('details');
-                links.className = 'header-sidebar-account-links';
-                const summary = document.createElement('summary');
-                summary.textContent = 'アカウント関連ページ';
-                menu.replaceWith(actions, links);
-                links.append(summary, menu);
+                menu.replaceWith(actions);
             }
         });
     }
@@ -142,6 +145,9 @@
             await Auth?.logout?.();
             try { window.onDeckPostAuthChanged?.(); } catch(_) {}
             closeMenu(root);
+            if (root?.closest('.header-sidebar[open]')) {
+                root.querySelector('[data-header-action="login"]')?.focus({ preventScroll: true });
+            }
             alert('ログアウトしました');
         } catch(e) {
             alert('ログアウト失敗：' + (e?.message || 'unknown'));
@@ -181,7 +187,8 @@
 
     function bindEvents(){
         document.addEventListener('click', (event) => {
-            const root = event.target.closest('[data-header-auth]');
+            const root = event.target.closest('[data-header-auth]') ||
+                event.target.closest('.header-sidebar-subpage')?.closest('.header-sidebar')?.querySelector('[data-header-auth]');
             const actionEl = event.target.closest('[data-header-action], .header-auth-user');
 
             if (!root || !actionEl) {

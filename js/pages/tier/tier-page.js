@@ -1648,7 +1648,7 @@
         const rarity = info.rarity || '';
         const rarityClass = getTierCardRarityClass(rarity);
         const adjustmentNotice = isAdjusted
-            ? '<div class="tier-card-history-notice">このカードは投稿当時の効果・画像で表示しています。最新版とはカードの性能が異なります。</div>'
+            ? '<div class="tier-card-history-notice">投稿当時のカードデータを表示しています。最新版とは性能が異なります。</div>'
             : (historyUnavailable
                 ? '<div class="tier-card-history-notice is-unavailable">カード履歴を確認できなかったため、最新版で表示しています。</div>'
                 : '');
@@ -1722,7 +1722,7 @@
             notice.classList.add('is-unavailable');
             notice.textContent = 'カード履歴を確認できなかったため、最新版で表示しています。';
         } else {
-            notice.textContent = 'このカードは投稿当時の効果・画像で表示しています。最新版とはカードの性能が異なります。';
+            notice.textContent = '投稿当時のカードデータを表示しています。最新版とは性能が異なります。';
         }
         effect.insertAdjacentElement('beforebegin', notice);
 

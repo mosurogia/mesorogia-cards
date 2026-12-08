@@ -489,7 +489,6 @@
   function syncAfterDeckUpdate_(deckCards) {
 
     updateCardDisabling();
-    window.DeckmakerFilter?.updateInvalidRaceGuide?.();
     window.updateMulliganAnalysisGuide?.();
     syncGeneratedDeckCode_();
     syncPostRaceFields_();
