@@ -176,48 +176,55 @@
     text-shadow: 0 1px 2px rgba(159, 18, 57, .45), 0 0 1px rgba(159, 18, 57, .75);
     box-shadow: 0 2px 6px rgba(244, 63, 94, 0.25);
 }
-/* 表示切替だけチェックボックス風 */
+/* 種族選択ボタン */
 .deck-filter-action-invalid {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-
+    flex: 1.25 1 0;
+    position: relative;
+    container-type: inline-size;
+    gap: .18rem;
+    padding-inline: .25rem;
+    white-space: normal;
     background-color: #f8fafc;
     border: 1px solid #cbd5e1;
     color: #475569;
     box-shadow: none;
 }
 
-/* OFF時：全種族表示 */
-.deck-filter-action-invalid::before {
-    content: "□";
-    font-weight: 900;
-    font-size: 1em;
-}
-
-/* ON時：使用種族のみ */
-.deck-filter-action-invalid.active {
-    background: #f5f3ff;
-    border-color: #8b5cf6;
-    color: #6d28d9;
-}
-
-.deck-filter-action-invalid.active::before {
-    content: "☑";
-}
 .filter-toggle-button.active {
     background-color: #6a5acd;
     color: white;
     border-color: #5a4cb5;
 }
-.deck-filter-action-invalid.active {
-    background: linear-gradient(90deg, #8b5cf6, #c4b5fd);
-    border-color: transparent;
-    color: #fff;
-    text-shadow: 0 1px 2px rgba(76, 29, 149, .45), 0 0 1px rgba(76, 29, 149, .75);
-    box-shadow: 0 2px 6px rgba(139, 92, 246, 0.25);
+.dm-race-button-prefix,
+.dm-race-picker-clear {
+    display: none;
 }
+
+.deck-filter-action-invalid.active {
+    padding-inline: 1.15rem;
+    background: var(--dm-race-color, #584088);
+    border-color: transparent;
+    color: var(--dm-race-ink, #fff);
+    box-shadow: 0 2px 6px rgb(31 24 48 / 18%);
+}
+.deck-filter-action-invalid.active .dm-race-picker-clear {
+    display: block;
+    position: absolute;
+    inset-inline-end: .35rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.15em;
+}
+
+@container (min-width: 10rem) {
+    .deck-filter-action-invalid.active .dm-race-button-prefix {
+        display: inline;
+    }
+}
+
 .deck-filter-action:hover {
     filter: brightness(1.03);
     transform: translateY(-1px);
@@ -225,42 +232,6 @@
 .deck-filter-action:active {
     transform: scale(.98);
 }
-.invalid-race-guide {
-    position: absolute;
-    right: 4px;
-    top: calc(100% + 9px);
-    padding: 7px 10px;
-    border-radius: 9px;
-    border: 1px solid #8b5cf6;
-    background: #ede9fe;
-    color: #5b21b6;
-    font-size: 13px;
-    font-weight: 800;
-    line-height: 1.3;
-    white-space: nowrap;
-    box-shadow: 0 6px 16px rgba(91, 33, 182, .22);
-    z-index: 1800;
-    pointer-events: none;
-}
-.invalid-race-guide::before {
-    content: "";
-    position: absolute;
-    top: -10px;
-    right: 24px;
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-bottom: 10px solid #8b5cf6;
-}
-.invalid-race-guide::after {
-    content: "";
-    position: absolute;
-    top: -8px;
-    right: 26px;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid #ede9fe;
-}
-
 .mulligan-analysis-guide {
     position: absolute;
     top: calc(100% + 9px);
@@ -1431,6 +1402,17 @@
     background: rgba(255, 255, 255, .76);
     box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
     cursor: pointer;
+}
+
+.deck-entry-image {
+    position: relative;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .deck-entry-image > .card-image-update-badge {
+        padding-inline: 3px;
+    }
 }
 
 .deck-entry img {
@@ -5476,4 +5458,130 @@ body.dm-restore-modal-open {
     #post-submit.is-posting .loading-spinner {
         animation: none;
     }
+}
+
+/* デッキメーカーの種族選択 */
+html.dm-race-picker-open {
+    overflow: hidden;
+}
+
+.dm-race-picker {
+    box-sizing: border-box;
+    width: min(calc(100% - 2rem), 540px);
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: clamp(14px, 4vw, 22px);
+    border: 1px solid #ddd6ed;
+    border-radius: 14px;
+    background: #fff;
+    color: #241b37;
+    box-shadow: 0 12px 28px rgb(10 14 28 / 22%);
+    overflow: auto;
+}
+
+.dm-race-picker::backdrop {
+    background: rgb(10 14 28 / 52%);
+}
+
+.dm-race-picker-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+.dm-race-picker h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.dm-race-picker p {
+    margin: .25rem 0 1rem;
+    color: #554b63;
+    font-size: .9rem;
+}
+
+.dm-race-picker button {
+    min-height: 44px;
+    font: inherit;
+}
+
+.dm-race-picker button {
+    border: 1px solid #d6cce6;
+    border-radius: 10px;
+    background: #faf8fd;
+    color: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dm-race-picker button:focus-visible,
+.deck-filter-action-invalid:focus-visible {
+    outline: 2px solid #6243a2;
+    outline-offset: 2px;
+}
+
+.dm-race-picker .dm-race-picker-close {
+    min-width: 44px;
+    border-color: transparent;
+    background: transparent;
+    font-size: 1.5rem;
+}
+
+.dm-race-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: .5rem;
+}
+
+.dm-race-options button {
+    min-height: 62px;
+    padding: .4rem .2rem;
+    border-block-start-width: 4px;
+    border-block-start-color: var(--dm-race-color, #a4a4ad);
+    font-size: clamp(.72rem, 3.4vw, 1rem);
+    overflow-wrap: anywhere;
+}
+
+.dm-race-options .race-ドラゴン,
+.deck-filter-action-invalid[data-selected-race="ドラゴン"] {
+    --dm-race-color: #d06162;
+    --dm-race-ink: #2e0b11;
+}
+.dm-race-options .race-アンドロイド,
+.deck-filter-action-invalid[data-selected-race="アンドロイド"] {
+    --dm-race-color: #77d7da;
+    --dm-race-ink: #153a3d;
+}
+.dm-race-options .race-エレメンタル,
+.deck-filter-action-invalid[data-selected-race="エレメンタル"] {
+    --dm-race-color: #54a674;
+    --dm-race-ink: #102c1e;
+}
+.dm-race-options .race-ルミナス,
+.deck-filter-action-invalid[data-selected-race="ルミナス"] {
+    --dm-race-color: #f6d46a;
+    --dm-race-ink: #423205;
+}
+.dm-race-options .race-シェイド,
+.deck-filter-action-invalid[data-selected-race="シェイド"] {
+    --dm-race-color: #9c76bf;
+    --dm-race-ink: #261339;
+}
+
+.dm-race-picker [aria-pressed="true"] {
+    background: #efe8fc;
+    color: #4f337e;
+    box-shadow: inset 0 0 0 1px #7959b5;
+}
+
+.dm-race-options [data-race-mode="all"] {
+    background: #f5f5f7;
+    color: #3e3e48;
+}
+
+.dm-race-options [data-race-mode="all"][aria-pressed="true"] {
+    background: #e8e8ed;
+    box-shadow: inset 0 0 0 1px #666670;
 }
