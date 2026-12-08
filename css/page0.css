@@ -998,7 +998,7 @@
 .home-event-desktop-card.has-card-image {
     background:
         linear-gradient(90deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .78) 52%, rgba(255, 255, 255, .12)),
-        var(--home-event-card-image) right center / auto 100% no-repeat,
+        var(--home-event-card-image) right center / min(60%, 280px) auto no-repeat,
         linear-gradient(90deg, var(--home-event-mobile-bg-start, rgba(238, 242, 255, .82)), rgba(255, 255, 255, .96) 120px),
         linear-gradient(135deg, var(--home-event-mobile-bg-soft, rgba(79, 70, 229, .08)), rgba(255, 255, 255, .98));
 }
@@ -1017,7 +1017,7 @@ body.is-pwa-standalone .home-event-desktop-card {
 body.is-pwa-standalone .home-event-desktop-card.has-card-image {
     background:
         linear-gradient(90deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .78) 52%, rgba(255, 255, 255, .12)),
-        var(--home-event-card-image) right center / auto 100% no-repeat,
+        var(--home-event-card-image) right center / min(60%, 280px) auto no-repeat,
         linear-gradient(90deg, var(--home-event-mobile-bg-start, rgba(238, 242, 255, .82)), rgba(255, 255, 255, .96) 120px),
         linear-gradient(135deg, var(--home-event-mobile-bg-soft, rgba(79, 70, 229, .08)), rgba(255, 255, 255, .98));
 }
@@ -2600,7 +2600,7 @@ body.is-pwa-standalone .home-event-calendar-summary__item.has-summary-image:firs
 }
 
 /* ===== 正式公開した用語集の紹介 ===== */
-.home-page-card--glossary {
+.home-page-card--new {
     border-color: var(--home-accent);
 }
 

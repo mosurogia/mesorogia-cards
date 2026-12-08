@@ -445,7 +445,10 @@
     /* 表示内容の幅が足りない場合は、文字を省略せず設定と状態を二段にする。 */
     #cards-groups-list .cg-head.is-auth-logged-in .cg-head-row-source { flex-wrap: wrap; }
     #cards-groups-list .cg-head.is-auth-logged-in .cg-head-row-source > .data-source-badge { flex: 0 0 auto; width: auto; min-width: max-content; box-sizing: content-box; white-space: nowrap; font-size: 12px; }
-    #cards-groups-list .cg-head > .cg-add { width: 100%; box-sizing: border-box; margin: 2px 0 0; }
+    #cards-groups-list .cg-pc-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+    #cards-groups-list .cg-pc-tools .cg-add { width: 100%; box-sizing: border-box; margin: 0; }
+    #cards-groups-list .cg-pc-tools #cg-mobile-order { border: 1px solid #b5d9f3; border-radius: 4px; background: #fff; color: #1f3f5f; font: inherit; font-size: 12px; cursor: pointer; }
+    #cards-groups-list .cg-pc-tools #cg-mobile-order:disabled { opacity: .55; cursor: default; }
 
     #cards-groups-list .cg-head:not(.is-auth-logged-in) .cg-head-row-source { flex-wrap: wrap; row-gap: 4px; }
     #cards-groups-list .cg-auth-actions { flex: 0 0 auto; flex-wrap: nowrap; gap: 4px; }

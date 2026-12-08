@@ -193,6 +193,51 @@ body {
     cursor:pointer;
     aspect-ratio: 424/532;
 }
+
+/* カードの数値と掲載画像が異なる場合の案内 */
+.card-detail-modal-figure {
+    position: relative;
+}
+
+.card-image-update-badge {
+    --card-image-update-bg: #352454;
+    --card-image-update-fg: #fff;
+    position: absolute;
+    z-index: 4;
+    top: 53%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    gap: 2px;
+    width: max-content;
+    max-width: calc(100% - 8px);
+    padding: 3px 5px;
+    box-sizing: border-box;
+    border: 1px solid rgb(255 255 255 / 75%);
+    border-radius: 5px;
+    background: var(--card-image-update-bg);
+    color: var(--card-image-update-fg);
+    font-size: 9px;
+    line-height: 1.15;
+    font-weight: 700;
+    text-align: center;
+    pointer-events: none;
+}
+
+.card-zoom > .card-image-update-badge,
+.card-detail-modal-figure > .card-image-update-badge,
+#card-preview-pop > .card-image-update-badge {
+    padding: 5px 8px;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .card > .card-image-update-badge,
+    .deck-card > .card-image-update-badge {
+        padding-inline: 3px;
+    }
+}
+
 /*カードでのダブルタップ防止（スマホ）*/
 button,
 .card {
@@ -3347,4 +3392,257 @@ body.is-pwa-standalone .app-back-to-top.is-visible {
 @keyframes auth-button-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
     .auth-button-spinner { animation: none; }
+}
+
+/* ===== 共通ヘッダーの右サイドバー ===== */
+html.is-header-sidebar-open {
+    overflow: hidden;
+}
+
+.header-sidebar {
+    --sidebar-ink: #241b37;
+    --sidebar-accent: #514185;
+    --sidebar-accent-strong: #3c2d68;
+    --sidebar-highlight: #eae3f7;
+    --sidebar-gold-border: #dbcca3;
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(100%, 22rem);
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    box-sizing: border-box;
+    margin: 0;
+    padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+        max(1rem, env(safe-area-inset-bottom)) 1rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    background: linear-gradient(165deg, #f7f3fc, #fffaf0);
+    color: var(--sidebar-ink);
+    box-shadow: -8px 0 30px rgb(25 16 45 / 26%);
+}
+
+.header-sidebar::backdrop {
+    background: rgb(25 16 45 / 56%);
+}
+
+.header-sidebar-heading {
+    position: absolute;
+    top: max(1rem, env(safe-area-inset-top));
+    right: max(1rem, env(safe-area-inset-right));
+}
+
+.header-sidebar .header-menu-panel > :is(a, button) {
+    display: grid;
+    grid-template-columns: 1.375rem minmax(0, 1fr) auto;
+    justify-content: initial;
+}
+
+.header-sidebar-page-icon {
+    display: grid;
+    place-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    color: var(--sidebar-accent);
+}
+
+.header-sidebar-page-icon > :is(img, svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.header-sidebar-page-label {
+    min-width: 0;
+}
+
+.header-sidebar [aria-disabled="true"] .header-sidebar-page-icon {
+    color: inherit;
+}
+
+.header-sidebar .header-menu-panel,
+.header-sidebar .header-auth-menu {
+    display: grid;
+    gap: .25rem;
+}
+
+/* 右上のサイドバーボタンだけ押しやすくする。 */
+.main-header .header-menu-button--sidebar {
+    min-height: 2.4rem;
+    padding-inline: .75rem;
+    gap: 5px;
+    font-size: var(--header-nav-font-size, 1rem);
+}
+
+.main-header .header-menu-button--sidebar .header-sidebar-account-icon {
+    width: 16px;
+    height: 16px;
+}
+
+@media (max-width: 768px) {
+    .main-header .header-menu-button--sidebar {
+        min-height: 2.125rem;
+        padding-inline: 9px;
+    }
+}
+
+.main-header .header-menu-button--sidebar .header-sidebar-account-mark {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+}
+
+.header-sidebar-account-check {
+    position: absolute;
+    right: -.2rem;
+    bottom: -.2rem;
+    display: none;
+    place-items: center;
+    width: .65rem;
+    height: .65rem;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #166534;
+    box-shadow: 0 0 0 1px #4f46e5;
+    font-size: .5rem;
+    line-height: 1;
+}
+
+.is-header-authenticated .header-sidebar-account-check {
+    display: grid;
+}
+
+.header-sidebar-account h3 {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-right: 3rem;
+    margin: 0 0 .35rem;
+    font-size: .92rem;
+    font-weight: 700;
+}
+
+.header-sidebar-account {
+    margin-bottom: .75rem;
+    padding: 0 .65rem .65rem;
+    border: 1px solid var(--sidebar-gold-border);
+    border-radius: .75rem;
+    background: rgb(255 255 255 / 56%);
+}
+
+.header-sidebar-auth-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+}
+
+.header-sidebar .header-auth-name {
+    display: block;
+    padding: .45rem .7rem;
+    overflow-wrap: anywhere;
+    font-weight: 700;
+}
+
+.header-sidebar a,
+.header-sidebar button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    min-height: 2.75rem;
+    box-sizing: border-box;
+    padding: .45rem .7rem;
+    border: 0;
+    border-radius: .5rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.header-sidebar a:hover,
+.header-sidebar button:hover {
+    background: var(--sidebar-highlight);
+}
+
+.header-sidebar .header-sidebar-close {
+    justify-content: center;
+    min-width: 2.75rem;
+    font-size: 1.5rem;
+}
+
+.header-sidebar .header-auth-login,
+.header-sidebar [data-header-action="account"] {
+    width: 100%;
+    background: var(--sidebar-accent);
+    color: #fff;
+    font-weight: 700;
+}
+
+.header-sidebar .header-auth-login:hover,
+.header-sidebar [data-header-action="account"]:hover {
+    background: var(--sidebar-accent-strong);
+}
+
+/* ログアウトは各ページの共通ログアウト色に合わせる。 */
+.header-sidebar .header-sidebar-auth-actions .header-auth-logout {
+    background: var(--account-settings-background, linear-gradient(90deg, #ef4444, #f97316));
+    color: #fff;
+}
+
+.header-sidebar .header-sidebar-auth-actions .header-auth-logout:hover {
+    filter: brightness(.94);
+}
+
+.header-sidebar .header-sidebar-auth-actions button {
+    justify-content: center;
+    text-align: center;
+    font-weight: 700;
+}
+
+.header-sidebar .header-auth-signup {
+    border: 1px solid var(--sidebar-gold-border);
+    color: var(--sidebar-accent-strong);
+}
+
+.header-sidebar-account-links {
+    margin-top: .35rem;
+}
+
+.header-sidebar-account-links summary {
+    padding: .45rem .7rem;
+    border-radius: .5rem;
+    cursor: pointer;
+}
+
+.header-sidebar-account-links summary:hover {
+    background: var(--sidebar-highlight);
+}
+
+.header-sidebar a[aria-disabled="true"] {
+    color: #64748b;
+    cursor: default;
+}
+
+.header-sidebar .header-menu-badge {
+    background: #f2e8c9;
+    color: #584524;
+}
+
+.header-sidebar [data-header-app-action="install"] .header-sidebar-page-icon img {
+    border-radius: .3rem;
+}
+
+.header-sidebar :focus-visible {
+    outline: 2px solid var(--sidebar-accent-strong);
+    outline-offset: 2px;
+}
+
+.main-header .header-menu-button:focus-visible {
+    outline: 2px solid #4338ca;
+    outline-offset: 2px;
 }

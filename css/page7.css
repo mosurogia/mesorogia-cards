@@ -210,22 +210,28 @@ body.is-pwa-standalone .info-app-glossary-card {
     box-shadow: none;
 }
 
-.info-chip-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+/* 今後予定のカード */
+.info-plan-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.info-chip-list span {
-    display: inline-flex;
-    align-items: center;
-    min-height: 30px;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: #f1f5f9;
-    color: #334155;
-    font-size: .86rem;
-    font-weight: 800;
+.info-plan-list li {
+    padding: 12px 14px;
+    border: 1px solid var(--home-line, #ddd6ee);
+    border-radius: 10px;
+}
+
+.info-plan-list h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.info-plan-list p {
+    margin: 5px 0 0;
+    color: var(--home-muted);
+    font-size: .9rem;
 }
 
 .info-mini-action-card {
