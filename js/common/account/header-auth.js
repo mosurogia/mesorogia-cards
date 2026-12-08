@@ -44,6 +44,7 @@
     }
 
     function closeMenu(root){
+        if (root?.closest('.header-sidebar')) return;
         const menu = root?.querySelector('.header-auth-menu');
         const button = root?.querySelector('.header-auth-user');
         if (menu) menu.hidden = true;
@@ -61,10 +62,29 @@
     }
 
     function render(){
+        const loggedIn = isLoggedIn();
+        // 認証済みかどうかを、サイドバーを開く前にも確認できるようにする。
+        document.querySelectorAll('.header-menu-button--sidebar').forEach((button) => {
+            button.classList.toggle('is-header-authenticated', loggedIn);
+            const label = button.querySelector('.header-sidebar-auth-state');
+            const status = loggedIn ? 'ログイン済み' : '未ログイン';
+            if (label) label.textContent = status;
+            button.title = status;
+        });
         document.querySelectorAll('[data-header-auth]').forEach((root, index) => {
+            const inSidebar = !!root.closest('.header-sidebar');
             const menuId = `${MENU_ID}-${index + 1}`;
 
-            if (!isLoggedIn()) {
+            if (!loggedIn) {
+                if (inSidebar) {
+                    root.innerHTML = `
+                        <div class="header-sidebar-auth-actions">
+                            <button type="button" class="header-auth-login" data-header-action="login">ログイン</button>
+                            <button type="button" class="header-auth-signup" data-header-action="signup">新規登録</button>
+                        </div>
+                    `;
+                    return;
+                }
                 root.innerHTML = `
                     <button type="button" class="header-auth-login" data-header-action="login" aria-label="ログイン">
                         ログイン
@@ -73,23 +93,41 @@
                 return;
             }
 
-            const label = window.escapeHtml_ ? window.escapeHtml_(getUserLabel()) : getUserLabel();
             root.innerHTML = `
                 <div class="header-auth-dropdown">
+                    ${inSidebar ? '<span class="header-auth-name"></span>' : `
                     <button type="button" class="header-auth-user" aria-label="アカウントメニュー" aria-haspopup="true" aria-expanded="false" aria-controls="${menuId}">
                         <span aria-hidden="true">👤</span>
-                        <span class="header-auth-name">${label}</span>
-                    </button>
-                    <div class="header-auth-menu" id="${menuId}" role="menu" hidden>
+                        <span class="header-auth-name"></span>
+                    </button>`}
+                    <div class="header-auth-menu" id="${menuId}" ${inSidebar ? '' : 'role="menu" hidden'}>
                         <button type="button" role="menuitem" data-header-action="account">アカウントデータ</button>
                         <a role="menuitem" href="cards.html#checker" data-header-action="owned-data">所持データ</a>
                         <a role="menuitem" href="deckmaker.html#saved-deck" data-header-action="saved-deck">保存デッキ</a>
                         <a role="menuitem" href="match-results.html" data-header-action="match-results">戦績ページへ</a>
-                        <a role="menuitem" href="deck-post.html#mine" data-header-action="mine-posts">マイページ</a>
+                        <a role="menuitem" href="deck-post.html#mine" data-header-action="mine-posts">マイ投稿</a>
                         <button type="button" role="menuitem" class="header-auth-logout" data-header-action="logout">ログアウト</button>
                     </div>
                 </div>
             `;
+            root.querySelector('.header-auth-name').textContent = getUserLabel();
+            if (inSidebar) {
+                // 設定とログアウトは常時表示し、ページへのリンクだけを折りたたむ。
+                const menu = root.querySelector('.header-auth-menu');
+                menu.querySelectorAll('[role="menuitem"]').forEach((item) => item.removeAttribute('role'));
+                const settings = menu.querySelector('[data-header-action="account"]');
+                const logoutButton = menu.querySelector('[data-header-action="logout"]');
+                const actions = document.createElement('div');
+                actions.className = 'header-sidebar-auth-actions';
+                settings.textContent = 'アカウント設定';
+                actions.append(settings, logoutButton);
+                const links = document.createElement('details');
+                links.className = 'header-sidebar-account-links';
+                const summary = document.createElement('summary');
+                summary.textContent = 'アカウント関連ページ';
+                menu.replaceWith(actions, links);
+                links.append(summary, menu);
+            }
         });
     }
 
@@ -158,11 +196,12 @@
             }
 
             const action = actionEl.getAttribute('data-header-action');
-            if (action === 'login') {
+            if (action === 'login' || action === 'signup') {
                 event.preventDefault();
                 if (typeof window.openAuthModal === 'function') {
-                    window.openAuthModal('login');
+                    window.openAuthModal(action);
                 } else {
+                    window.setAuthModalMode?.(action);
                     openModal('authLoginModal');
                 }
                 return;

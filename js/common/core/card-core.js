@@ -139,7 +139,10 @@
     if (__latestCardsPromise) return __latestCardsPromise;
 
     __latestCardsPromise = (async () => {
-      const allCards = await fetchJsonStrict_(withDataCacheVersion_(window.CARDS_JSON_URL));
+      const [allCards] = await Promise.all([
+        fetchJsonStrict_(withDataCacheVersion_(window.CARDS_JSON_URL)),
+        loadCardImageVersions(),
+      ]);
       if (!Array.isArray(allCards)) return [];
       // latest 以外のスナップショットは、その時点で有効なカードをそのまま使う
       if (!isLatestCardsUrl_(window.CARDS_JSON_URL)) return allCards.filter(Boolean);
@@ -157,15 +160,44 @@
   // 2.5) カード画像パス解決
   // =====================================================
 
-  function getCardImageSrc(cardOrCd, options = {}) {
+  let cardImageVersions = null;
+  let cardImageVersionsPromise = null;
+  const cardImageRequests = new WeakMap();
+
+  function loadCardImageVersions() {
+    if (!cardImageVersionsPromise) {
+      cardImageVersionsPromise = fetchJsonStrict_('./public/card_image_versions.json')
+        .then(data => { cardImageVersions = data.cards || {}; })
+        .catch(() => { cardImageVersions = {}; });
+    }
+    return cardImageVersionsPromise;
+  }
+
+  function cardImageStats(card) {
+    if (!card || card.cost == null || card.power == null || card.cost === '' || card.power === '') return null;
+    const cost = Number(card.cost);
+    const power = Number(card.power);
+    return Number.isInteger(cost) && Number.isInteger(power) ? { cost, power } : null;
+  }
+
+  function sameCardImageStats(left, right) {
+    return left && right && left.cost === right.cost && left.power === right.power;
+  }
+
+  function versionedCardImage(path, info) {
+    return { src: info?.sha256 ? `${path}?v=${info.sha256.slice(0, 16)}` : path, info };
+  }
+
+  function resolveCardImage(cardOrCd, options = {}) {
     const card = (cardOrCd && typeof cardOrCd === 'object') ? cardOrCd : null;
     const cd = normalizeCd5ForCore_(card ? (card.cd ?? card.id) : cardOrCd);
     const fallback = String(options.fallbackSrc || 'img/00000.webp');
-    if (!cd) return fallback;
+    if (!cd) return { primary: { src: fallback }, normal: { src: fallback } };
 
+    const normalPath = `img/${cd}.webp`;
+    const entry = cardImageVersions?.[cd];
+    const normal = versionedCardImage(normalPath, entry?.current);
     const explicit = card?.image_path || card?.imagePath || card?.img || card?.image;
-    if (explicit) return String(explicit);
-
     const variant = String(card?.image_variant || card?.imageVariant || '').trim();
     const preferPreAdjustment =
       options.preferPreAdjustment === true ||
@@ -174,30 +206,70 @@
       card?.has_pre_adjustment_image === true ||
       card?.hasPreAdjustmentImage === true ||
       card?.is_latest === false;
+    const legacyPath = `img/調整前/${cd}.webp`;
+    const path = explicit ? String(explicit) : preferPreAdjustment ? legacyPath : normalPath;
+    const key = path.replace(/^\.\//, '');
+    const expected = cardImageStats(card);
+    if (key !== normalPath && key !== legacyPath) return { primary: { src: path }, normal };
+    if (key === normalPath && sameCardImageStats(expected, entry?.current)) return { primary: normal, normal };
 
-    const base = preferPreAdjustment ? 'img/調整前/' : 'img/';
-    return `${base}${cd}.webp`;
+    // 過去環境の数値と一致する保存画像を優先し、既存の調整前フォルダも引き続き使う。
+    const archive = expected && Object.keys(entry?.history || {}).sort().reverse().find(date =>
+      /^\d{4}-\d{2}-\d{2}$/.test(date) && sameCardImageStats(expected, entry.history[date]));
+    const primary = archive ? versionedCardImage(`img/調整前/${archive}/${cd}.webp`, entry.history[archive])
+      : key === normalPath ? normal : { src: path };
+    return { primary, normal };
+  }
+
+  function getCardImageSrc(cardOrCd, options = {}) {
+    return resolveCardImage(cardOrCd, options).primary.src;
   }
 
   function setCardImageSrc(img, cardOrCd, options = {}) {
     if (!img) return;
     const fallback = String(options.fallbackSrc || 'img/00000.webp');
-    const primary = getCardImageSrc(cardOrCd, options);
-    const cd = normalizeCd5ForCore_((cardOrCd && typeof cardOrCd === 'object') ? (cardOrCd.cd ?? cardOrCd.id) : cardOrCd);
-    const normal = cd ? `img/${cd}.webp` : fallback;
+    const request = {};
+    cardImageRequests.set(img, request);
+    const expected = cardImageStats(cardOrCd);
+    let removeBadge = () => {};
 
-    delete img.dataset.cardImageFallbackStep;
-    img.onerror = () => {
-      const step = Number(img.dataset.cardImageFallbackStep || 0);
-      img.dataset.cardImageFallbackStep = String(step + 1);
-      if (step === 0 && primary !== normal) {
-        img.src = normal;
-        return;
-      }
-      img.onerror = null;
-      img.src = fallback;
-    };
-    img.src = primary;
+    function renderImage(candidate, next) {
+      removeBadge();
+      img.onerror = next;
+      if (img.getAttribute('src') !== candidate.src) img.src = candidate.src;
+      function renderBadge() {
+        if (cardImageRequests.get(img) !== request || img.getAttribute('src') !== candidate.src ||
+            !candidate.info || !expected || sameCardImageStats(candidate.info, expected)) return;
+        const host = img.parentElement;
+        if (!host?.matches('.card, .deck-card, .card-detail-modal-figure, .card-zoom, #card-preview-pop')) return;
+        removeBadge();
+        const badge = document.createElement('span');
+        badge.className = 'card-image-update-badge';
+        const label = document.createElement('span');
+        label.textContent = '画像未更新';
+        const values = document.createElement('span');
+        values.textContent = `コスト ${expected.cost} / パワー ${expected.power}`;
+        badge.append(label, values);
+        host.appendChild(badge);
+        removeBadge = () => badge.remove();
+        }
+      img.onload = renderBadge;
+      if (img.complete && img.naturalWidth > 0) queueMicrotask(renderBadge);
+    }
+
+    function apply() {
+      if (cardImageRequests.get(img) !== request) return;
+      const { primary, normal } = resolveCardImage(cardOrCd, options);
+      function useFallback() { renderImage({ src: fallback }, null); }
+      renderImage(primary, primary.src === fallback ? null : () => {
+        if (primary.src !== normal.src && normal.src !== fallback) renderImage(normal, useFallback);
+        else useFallback();
+      });
+    }
+
+    img.parentElement?.querySelector(':scope > .card-image-update-badge')?.remove();
+    if (cardImageVersions) apply();
+    else loadCardImageVersions().then(apply);
   }
 
   window.getCardImageSrc = window.getCardImageSrc || getCardImageSrc;

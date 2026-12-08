@@ -730,14 +730,17 @@
       cardEl.dataset.race = card.race || '';
 
       const img = document.createElement('img');
-      img.src = imgSrcOf(cd);
       img.alt = card.name || '';
-      img.onerror = () => {
-        if (img.dataset.fallbackApplied) return;
-        img.dataset.fallbackApplied = '1';
-        img.src = FALLBACK_IMG;
-      };
       cardEl.appendChild(img);
+      if (typeof window.setCardImageSrc === 'function') {
+        window.setCardImageSrc(img, card, { fallbackSrc: FALLBACK_IMG });
+      } else {
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = FALLBACK_IMG;
+        };
+        img.src = imgSrcOf(cd);
+      }
 
       const badge = document.createElement('div');
       badge.className = 'count-badge';

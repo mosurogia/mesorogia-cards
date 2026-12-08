@@ -1961,7 +1961,7 @@
         const resultActions = document.createElement('span');
         resultActions.className = 'cards-result-actions';
         const sourceEdit = document.getElementById('cg-op-edit');
-        if (window.matchMedia('(max-width: 900px)').matches && sourceEdit && (groups?.getState?.().activeId || groups?.getState?.().editingId)) {
+        if (sourceEdit && (groups?.getState?.().activeId || groups?.getState?.().editingId)) {
             const editActions = document.createElement('span');
             editActions.className = 'cards-result-edit-actions';
             const edit = document.createElement('button');

@@ -1171,11 +1171,7 @@
             );
             appendEventLinkAction_(body, item);
 
-            const eventImageUrl = getEventImageCssUrl_(item);
-            if (eventImageUrl) {
-                row.classList.add('has-summary-image');
-                row.style.setProperty('--home-event-summary-image', `url("${eventImageUrl}")`);
-            }
+            applyEventBackground_(row, item, 'has-summary-image', '--home-event-summary-image');
             row.append(meta, body);
             list.append(row);
         });
@@ -1450,31 +1446,47 @@
         return element;
     }
 
-    function getEventImageUrl_(item) {
-        return String(item?.image || '').trim();
+    const eventImageFallbacks_ = new Map();
+    const EVENT_IMAGE_EXTENSIONS = ['png', 'webp', 'jpg', 'jpeg'];
+
+    // 未指定の画像だけ、同名ファイルを一度ずつ調べる。失敗時は画像なしの表示を維持。
+    function findEventImageByTitle_(title) {
+        if (!title || /[\\/]/.test(title)) return Promise.resolve('');
+        if (!eventImageFallbacks_.has(title)) {
+            const match = (async () => {
+                const base = new URL('img/イベントカレンダー/', document.baseURI);
+                for (const extension of EVENT_IMAGE_EXTENSIONS) {
+                    const path = new URL(encodeURIComponent(title) + '.' + extension, base).href;
+                    const image = new Image();
+                    image.src = path;
+                    try {
+                        await image.decode();
+                        return path;
+                    } catch {
+                        // この拡張子で表示できない場合は、次の候補を確認する。
+                    }
+                }
+                return '';
+            })();
+            eventImageFallbacks_.set(title, match);
+        }
+        return eventImageFallbacks_.get(title);
     }
 
-    function getEventImageCssUrl_(item) {
-        const imageUrl = getEventImageUrl_(item);
-        if (!imageUrl) return '';
-        return new URL(encodeURI(imageUrl), document.baseURI).href.replace(/"/g, '\\"');
-    }
-
-    function createEventImageElement_(item, className = 'home-event-image') {
-        const imageUrl = getEventImageUrl_(item);
-        if (!imageUrl) return null;
-
-        const imageWrap = document.createElement('div');
-        imageWrap.className = className;
-
-        const image = document.createElement('img');
-        image.src = encodeURI(imageUrl);
-        image.alt = `${item?.title || 'イベント'}の画像`;
-        image.loading = 'lazy';
-        image.decoding = 'async';
-
-        imageWrap.append(image);
-        return imageWrap;
+    // 背景画像だけを差し替え、カレンダーのタブや選択日には触らない。
+    function applyEventBackground_(element, item, flag, property) {
+        const apply = (url) => {
+            element.classList.add(flag);
+            element.style.setProperty(property, 'url(' + JSON.stringify(url) + ')');
+        };
+        const explicitImage = String(item?.image || '').trim();
+        if (explicitImage) {
+            apply(new URL(encodeURI(explicitImage), document.baseURI).href);
+            return;
+        }
+        findEventImageByTitle_(String(item?.title || '').trim()).then(url => {
+            if (url && element.isConnected) apply(url);
+        });
     }
 
     function appendEventLinkAction_(container, item) {
@@ -1670,11 +1682,7 @@
         }
         appendEventLinkAction_(body, item);
 
-        const eventImageUrl = getEventImageCssUrl_(item);
-        if (eventImageUrl) {
-            card.classList.add('has-card-image');
-            card.style.setProperty('--home-event-card-image', `url("${eventImageUrl}")`);
-        }
+        applyEventBackground_(card, item, 'has-card-image', '--home-event-card-image');
         card.append(body);
         return card;
     }

@@ -4,10 +4,9 @@
  * - スマホの一括並び替えは保存前の下書きをモーダルで編集
  *
  * 新仕様：
- * - グループ選択（rowクリック）→ 選択行の操作が有効化
+ * - グループ選択（行クリック）と操作ボタンの表示場所を分離
  * - グループ名クリック → インラインで名前編集（Enter確定 / Escキャンセル）
- * - PCとスマホでカード選択・名前変更・削除のアイコンを共用
- * - PCの並べ替え矢印は通常グループだけに表示
+ * - カード選択は結果欄、名前変更は名前横、並び替え・削除は共通ダイアログ
  * - 画像保存は上部の「画像にまとめる」へ統一
  */
 (function () {
@@ -406,17 +405,16 @@ function scheduleHeavySync_() {
   });
 }
 
-// 選択行の内側へ操作を配置する。スマホでは既存の情報列を維持する。
-function attachGroupActions_(row, actions, mobile = false) {
-  if (!row) return;
-  if (mobile) {
-    const info = document.createElement('div');
-    info.className = 'cg-mobile-info';
-    info.append(...Array.from(row.children));
-    row.classList.add('has-mobile-actions');
-    row.append(info);
-  }
-  row.append(actions);
+// PCとスマホで共通のグループ管理ボタンを作る。
+function createGroupOrderButton_(canEditGroups, editingId) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.id = 'cg-mobile-order';
+    button.textContent = '並び替え・削除';
+    button.disabled = !canEditGroups || !!editingId;
+    button.title = editingId ? 'カードの選択を完了してから並び替えてください' : 'グループ全体の順番を編集';
+    button.addEventListener('click', openGroupOrderDialog_);
+    return button;
 }
 
 function renderSidebar_() {
@@ -452,14 +450,7 @@ function renderSidebar_() {
     }
 
     const previousList = qs('#cg-sidebar-list', host);
-    const focusedElement = host.contains(document.activeElement) ? document.activeElement : null;
-    const focusedOperationId = focusedElement?.id?.startsWith('cg-op-') ? focusedElement.id : '';
-    const focusedCommand = focusedElement?.dataset.cgCommand;
-    const focusedGroupId = focusedElement?.closest('.cg-row')?.dataset.gid;
     const previousScrollLeft = previousList?.scrollLeft || 0;
-    const previousActionId = qs('.cg-mobile-actions', host)?.dataset.gid || '';
-    const previousActionIndex = Array.from(previousList?.querySelectorAll('.cg-row') || []).findIndex((row) => row.dataset.gid === previousActionId);
-    const previousActionOffset = Array.from(previousList?.querySelectorAll('.cg-row') || []).find((row) => row.dataset.gid === previousActionId)?.offsetLeft;
 
     host.innerHTML = `
     <div class="cg-head${loggedIn ? ' is-auth-logged-in' : ''}">
@@ -474,28 +465,9 @@ function renderSidebar_() {
         <div class="cg-storage-status data-source-badge is-${storageStatus.modifier}" aria-live="polite" title="${escapeHtml_(storageStatus.title)}"${buildLocalStorageTooltipAttr_(storageStatus.modifier, 'カードグループはブラウザに保存されます。\nキャッシュを削除するとデータが消えるのでご注意ください。')}>${storageStatus.label}</div>
         </div>
 
-        <div class="cg-head-row cg-head-row-ops cg-ops-grid">
-            <!-- カード選択 / 名前変更 / 削除 -->
-            <div class="cg-ops-row cg-ops-row-top">
-                <button type="button"
-                class="${st.editingId ? 'cg-head-btn cg-op-edit-done' : 'cg-icon-btn cg-card-edit-btn'}"
-                id="cg-op-edit"
-                title="${st.editingId ? '編集を終了（選択完了）' : 'グループカード編集'}"
-                data-mode="${st.editingId ? 'done' : 'edit'}"
-                aria-label="${st.editingId ? '選択完了' : 'カード選択'}"
-                >${st.editingId ? '選択完了' : GROUP_CARD_EDIT_ICON_}</button>
-
-                <button type="button" class="cg-icon-btn" id="cg-op-rename" data-cg-command="rename" aria-label="名前を変更" title="名前を変更"><span class="cg-rename-icon" aria-hidden="true"></span></button>
-                <button type="button" class="cg-icon-btn" id="cg-op-del" aria-label="グループを削除" title="グループを削除（確認あり）">${GROUP_DELETE_ICON_}</button>
-            </div>
-
-            ${st.editingId || isDefaultGroup_(uiSelectedId) || st.groups[uiSelectedId]?.fixed ? '' : `
-            <!-- 2段目：↑ / ↓（編集中は非表示） -->
-            <div class="cg-ops-row cg-ops-row-bottom">
-                <button type="button" class="cg-icon-btn" id="cg-op-up" title="上へ">↑</button>
-                <button type="button" class="cg-icon-btn" id="cg-op-down" title="下へ">↓</button>
-            </div>
-            `}
+        <!-- 結果欄の編集ボタンの操作先。グループ一覧には表示しない -->
+        <div class="cg-head-row-ops" hidden>
+            <button type="button" id="cg-op-edit" data-mode="${st.editingId ? 'done' : 'edit'}">${st.editingId ? '選択完了' : GROUP_CARD_EDIT_ICON_}</button>
         </div>
     </div>
 
@@ -517,10 +489,13 @@ function renderSidebar_() {
         source.prepend(accountButton);
         accountRow?.remove();
       }
-      head?.append(qs('#cg-sidebar-add', host));
+      const tools = document.createElement('div');
+      tools.className = 'cg-head-row cg-pc-tools';
+      tools.append(qs('#cg-sidebar-add', host), createGroupOrderButton_(canEditGroups, st.editingId));
+      head?.append(tools);
     }
 
-    // スマホの操作を選択タイルの同じ枠内へまとめ、既存操作へ委譲する。
+    // スマホはアカウントと管理ボタンを一覧末尾のツール枠に置く。
     if (window.matchMedia('(max-width: 900px)').matches) {
       const list = qs('#cg-sidebar-list', host);
       const tools = document.createElement('div');
@@ -551,13 +526,7 @@ function renderSidebar_() {
       });
       const toolActions = document.createElement('div');
       toolActions.className = 'cg-tools-actions';
-      const orderButton = document.createElement('button');
-      orderButton.type = 'button';
-      orderButton.id = 'cg-mobile-order';
-      orderButton.textContent = '並び替え・削除';
-      orderButton.disabled = !canEditGroups || !!st.editingId;
-      orderButton.title = st.editingId ? 'カードの選択を完了してから並び替えてください' : 'グループ全体の順番を編集';
-      orderButton.addEventListener('click', openGroupOrderDialog_);
+      const orderButton = createGroupOrderButton_(canEditGroups, st.editingId);
       const addButton = qs('#cg-sidebar-add', host);
       addButton.textContent = '＋グループ追加';
       toolActions.append(addButton, orderButton);
@@ -565,86 +534,9 @@ function renderSidebar_() {
       list.appendChild(tools);
       requestAnimationFrame(() => { if (list.isConnected) list.scrollLeft = previousScrollLeft; });
     }
-    // 旧操作はイベントの委譲先として保持し、一覧には表示しない。
-    const legacyActions = qs('.cg-head-row-ops', host);
-    if (legacyActions) {
-      legacyActions.hidden = true;
-      if (window.matchMedia('(min-width: 901px)').matches) {
-        const targetId = st.editingId || uiSelectedId;
-        const targetRow = Array.from(host.querySelectorAll('.cg-row')).find(row => row.dataset.gid === targetId);
-        if (targetRow) {
-          legacyActions.hidden = false;
-          legacyActions.classList.remove('cg-head-row', 'cg-head-row-ops');
-          legacyActions.classList.add('cg-group-actions');
-          legacyActions.dataset.gid = targetId;
-          legacyActions.querySelector('#cg-op-rename')?.remove();
-          const topActions = legacyActions.querySelector('.cg-ops-row-top');
-          let bottomActions = legacyActions.querySelector('.cg-ops-row-bottom');
-          if (!bottomActions) {
-            bottomActions = document.createElement('div');
-            bottomActions.className = 'cg-ops-row cg-ops-row-bottom';
-            legacyActions.append(bottomActions);
-          }
-          // 下段は上移動・下移動・削除の順でまとめる。
-          bottomActions.append(legacyActions.querySelector('#cg-op-del'));
-
-          const editButton = legacyActions.querySelector('#cg-op-edit');
-          editButton.innerHTML = st.editingId ? '✓ 完了' : `編集 ${GROUP_CARD_EDIT_ICON_}`;
-          if (st.editingId) {
-            const selectionActions = document.createElement('div');
-            selectionActions.className = 'cg-ops-row';
-            [['全選択', 'group-select-all-btn'], ['解除', 'group-reset-btn']].forEach(([label, id]) => {
-              const button = document.createElement('button');
-              button.type = 'button';
-              button.className = 'cg-head-btn';
-              button.textContent = label;
-              button.addEventListener('click', () => document.getElementById(id)?.click());
-              selectionActions.append(button);
-            });
-            topActions.append(...Array.from(selectionActions.children));
-          }
-          attachGroupActions_(targetRow, legacyActions);
-        }
-      }
-    }
-    // --- 選択グループ操作の有効・無効
-    const hasSel = !!uiSelectedId;
-    const isEditing = !!st.editingId;
-    const selectedGroup = hasSel ? st.groups[uiSelectedId] : null;
-    const selectedCardTotal = sumGroupCards_(selectedGroup?.cards || {});
-    const selectedFixedLocked = isDefaultGroup_(uiSelectedId);
-    const selectedAutoLocked = !!selectedGroup?.autoLocked;
-
-    // 編集ボタン：通常は「選択が必要」／編集中は「終了ボタン」なので常に押せる
-    {
-    const b = qs('#cg-op-edit', host);
-    if (b) {
-        b.disabled = !canEditGroups || (!hasSel && !isEditing) || (!isEditing && selectedAutoLocked);
-        b.classList.toggle('is-disabled', b.disabled);
-        if (selectedAutoLocked) b.title = '自動更新グループは編集できません';
-    }
-    }
-
-    // 削除：選択が必要（編集中でも許可）
-    {
-    const b = qs('#cg-op-del', host);
-    if (b) {
-        b.disabled = !canEditGroups || !hasSel || selectedFixedLocked || selectedAutoLocked;
-        b.classList.toggle('is-disabled', b.disabled);
-        if (selectedAutoLocked) b.title = '自動更新グループは削除できません';
-    }
-    }
-
-    // ↑↓：選択が必要、かつ編集中は無効
-    ['#cg-op-up', '#cg-op-down'].forEach(sel => {
-    const b = qs(sel, host);
-    if (!b) return;
-    const movableIds = st.order.filter(id => !isDefaultGroup_(id));
-    const selectedIndex = movableIds.indexOf(uiSelectedId);
-    const atEdge = sel === '#cg-op-up' ? selectedIndex <= 0 : selectedIndex === movableIds.length - 1;
-    b.disabled = !canEditGroups || (!hasSel) || isEditing || selectedFixedLocked || atEdge;
-    b.classList.toggle('is-disabled', b.disabled);
-    });
+    const editTargetId = st.editingId || uiSelectedId || st.activeId;
+    const editButton = qs('#cg-op-edit', host);
+    editButton.disabled = !canEditGroups || !editTargetId || (!st.editingId && !!st.groups[editTargetId]?.autoLocked);
 
     {
     const b = qs('#cg-sidebar-add', host);
@@ -672,41 +564,14 @@ function renderSidebar_() {
     }
 
     // 通常 → 編集開始
-    if (!uiSelectedId) return showSelectWarn_();
-    const res = window.CardGroups.startEditing(uiSelectedId);
+    const groupId = uiSelectedId || st2.activeId;
+    if (!groupId) return;
+    const res = window.CardGroups.startEditing(groupId);
     if (res && res.ok === false) return;
     markEditStarted_();
 
     scheduleHeavySync_();
     });
-
-    // 名前変更はスマホと同じ既存の行内編集へつなぐ。
-    qs('#cg-op-rename', host)?.addEventListener('click', () => {
-      const row = Array.from(host.querySelectorAll('.cg-row')).find(item => item.dataset.gid === uiSelectedId);
-      row?.querySelector('.cg-name-text')?.click();
-    });
-
-    // 削除（confirm）
-    qs('#cg-op-del', host)?.addEventListener('click', () => {
-    const st2 = window.CardGroups.getState();
-    if (!uiSelectedId) return showSelectWarn_();
-
-    const g = st2.groups[uiSelectedId];
-    if (!g) return;
-
-    const count = Object.keys(g.cards || {}).length;
-    const ok = confirm(`「${g.name}」を削除しますか？\n（登録カード：${count}枚）`);
-    if (!ok) return;
-
-    const result = window.CardGroups.deleteGroup(uiSelectedId);
-    if (result?.ok === false) return;
-    uiSelectedId = '';
-    scheduleHeavySync_();
-    });
-
-    // ↑/↓（1つだけ移動）
-    qs('#cg-op-up', host)?.addEventListener('click', () => moveSelectedBy_(-1));
-    qs('#cg-op-down', host)?.addEventListener('click', () => moveSelectedBy_(+1));
 
     // 追加
     qs('#cg-sidebar-add', host)?.addEventListener('click', () => {
@@ -724,84 +589,7 @@ function renderSidebar_() {
     // onChange → scheduleHeavySync_
     });
 
-    // スマホでは非表示の旧操作欄へ委譲するボタンを、選択中のタイル内に設ける。
-    if (window.matchMedia('(max-width: 900px)').matches) {
-      const targetId = st.editingId || uiSelectedId;
-      const targetRow = Array.from(host.querySelectorAll('.cg-row')).find(row => row.dataset.gid === targetId);
-      if (targetRow) {
-        const actions = document.createElement('div');
-        actions.className = 'cg-mobile-actions' + (st.editingId ? ' is-editing' : '');
-        actions.dataset.gid = targetId;
-        const buttons = document.createElement('div');
-        buttons.className = 'cg-mobile-buttons';
-        const commands = [
-          ['edit', st.editingId ? '✓ 完了' : 'カード選択', 'cg-op-edit'],
-          ['rename', '名前変更', 'cg-op-rename'],
-          ['del', '削除', 'cg-op-del'],
-        ];
-        if (st.editingId) commands.push(
-          ['select-all', '全選択', 'group-select-all-btn'],
-          ['reset-cards', '解除', 'group-reset-btn'],
-        );
-        commands.forEach(([command, label, sourceId]) => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.dataset.cgCommand = command;
-          button.textContent = label;
-          button.addEventListener('click', event => {
-            event.stopPropagation();
-            document.getElementById(sourceId)?.click();
-          });
-          buttons.append(button);
-        });
-        actions.append(buttons);
-        attachGroupActions_(targetRow, actions, true);
-      }
-    }
-
-    host.querySelectorAll('[data-cg-command]').forEach((button) => {
-      const command = button.dataset.cgCommand;
-      button.disabled = command === 'rename'
-        ? !canEditGroups || isDefaultGroup_(uiSelectedId) || !!st.editingId
-        : command === 'select-all' || command === 'reset-cards'
-          ? !canEditGroups || !st.editingId
-          : !!qs('#cg-op-' + command, host)?.disabled;
-      if (command === 'up' || command === 'down') {
-        const index = st.order.indexOf(uiSelectedId);
-        button.disabled = button.disabled || !!st.editingId || (command === 'up' ? index <= 0 : index >= st.order.length - 1);
-      }
-    });
     bindRowEvents_(host);
-    if (focusedOperationId || focusedCommand) {
-      const row = Array.from(host.querySelectorAll('.cg-row')).find(item => item.dataset.gid === focusedGroupId);
-      const next = focusedOperationId ? qs('#' + focusedOperationId, host)
-        : Array.from(row?.querySelectorAll('[data-cg-command]') || []).find(button => button.dataset.cgCommand === focusedCommand);
-      const fallback = row?.querySelector('.cg-name-btn') || host.querySelector('.cg-name-btn');
-      (next && !next.disabled ? next : fallback)?.focus({ preventScroll: true });
-    }
-}
-
-function showSelectWarn_() {
-    // status行に出す方針：再描画せずに簡易表示
-    const cur = document.querySelector('#cards-groups-list .cg-current');
-    if (!cur) return;
-    cur.classList.add('cg-pulse-warn');
-    setTimeout(() => { try { cur.classList.remove('cg-pulse-warn'); } catch {} }, 650);
-}
-
-function moveSelectedBy_(delta) {
-    const st = window.CardGroups.getState();
-    if (!uiSelectedId) return showSelectWarn_();
-    if (st.editingId) return; // 編集中は移動禁止
-
-    const fromIndex = st.order.indexOf(uiSelectedId);
-    if (fromIndex < 0) return;
-
-    const toIndex = Math.max(0, Math.min(st.order.length - 1, fromIndex + delta));
-    if (toIndex === fromIndex) return;
-
-    window.CardGroups.moveGroup(uiSelectedId, toIndex);
-    // onChangeで再描画される
 }
 
 function rowHtml_(g, st) {
@@ -873,7 +661,7 @@ function bindRowEvents_(root) {
   root.addEventListener('click', (e) => {
     const row = e.target.closest('.cg-row');
     if (!row) return;
-    if (e.target.closest('.cg-mobile-actions, .cg-group-actions, .cg-name-input')) return;
+    if (e.target.closest('.cg-name-input')) return;
     const gid = row.dataset.gid;
     if (!gid) return;
     if (window.CardGroups.canEdit?.() === false) return;
