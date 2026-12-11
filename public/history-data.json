@@ -1,0 +1,293 @@
+{
+  "entries": [
+    {
+      "key": "2026-12-11",
+      "date": "2026-12-11",
+      "comment": "過去類を見ない調整カード130枚越え。前環境までに不満が多かったカードのナーフと採用率の低かったカードのバフ、テキスト訂正などが入りました。",
+      "type": "adjustment",
+      "title": "12月のカード調整",
+      "snapshot": "2026-12-11",
+      "before": "2026-10-31",
+      "count": 142,
+      "partial": true,
+      "tokens": [
+        {
+          "before": {
+            "name": "ノイズ",
+            "race": "アンドロイド",
+            "cost": 12,
+            "power": 12,
+            "effectNotice": "効果は告知に記載なし"
+          },
+          "card": {
+            "name": "ノイズ",
+            "race": "アンドロイド",
+            "cost": 8,
+            "power": 10,
+            "effectNotice": "効果は告知に記載なし"
+          }
+        },
+        {
+          "before": {
+            "name": "星装の木馬",
+            "race": "アンドロイド",
+            "cost": 4,
+            "power": 6,
+            "effect_name1": "■手札発動■",
+            "effect_text1": "ターン開始時、相手のマナを2増やし、これを破壊する。"
+          },
+          "card": {
+            "name": "星装の木馬",
+            "race": "アンドロイド",
+            "cost": 4,
+            "power": 6,
+            "effect_name1": "■手札発動■",
+            "effect_text1": "ターン開始時、相手のマナを2増やし、これを破壊する。自分の墓地に「星装の木馬」が2枚以上あれば、自分のライフを1減らす。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "kryptos-of-the-abyss",
+      "date": "2026-10-30",
+      "comment": "エレメンタルに新カテゴリ「ウィルドルーン」が登場。BP軸のカードが多く収録されました。",
+      "type": "pack",
+      "snapshot": "2026-10-31",
+      "packName": "Kryptos of the Abyss",
+      "count": 50,
+      "title": "Kryptos of the Abyss ～果てなき万象～",
+      "banner": "img/パック/kryptos-of-the-abyss.jpg",
+      "seriesLabel": "メインパック第6弾"
+    },
+    {
+      "key": "2026-10-16",
+      "date": "2026-10-16",
+      "comment": "Dパックで収録されていたBP消費10アタッカーが主に上方修正。下方修正はありませんでした。",
+      "type": "adjustment",
+      "title": "10月のカード調整",
+      "snapshot": "2026-10-16",
+      "before": "2026-10-01",
+      "count": 9,
+      "partial": false
+    },
+    {
+      "key": "juggernaut-incarnate",
+      "date": "2026-09-04",
+      "comment": "ドラゴンに汎用性の高い「契神導師」が登場。新カテゴリが1つとなり、旧神が2枚収録になりました。",
+      "type": "pack",
+      "snapshot": "2026-09-04",
+      "packName": "Juggernaut Incarnate",
+      "count": 50,
+      "title": "Juggernaut Incarnate ～神威の顕現～",
+      "banner": "img/パック/juggernaut-incarnate.jpg",
+      "seriesLabel": "アディショナルパック第5弾"
+    },
+    {
+      "key": "2026-09-04",
+      "date": "2026-09-04",
+      "comment": "「純血の咎人狩 メアリー」が下方修正。逆に「始祖なる大蛇ゴーゴン」を筆頭にいくつかのカードが生まれ変わるレベルで上方修正されています。",
+      "type": "adjustment",
+      "title": "9月のカード調整",
+      "snapshot": "2026-09-04",
+      "before": "2026-07-16",
+      "count": 13,
+      "partial": false
+    },
+    {
+      "key": "illustrated-illusion",
+      "date": "2026-07-16",
+      "comment": "ルミナスに相手の特殊能力を封じる「アルテアス」、シェイドに破壊や削減などの多彩な妨害を得意とする「ヴォルグリム」が登場。待望の「金妖魔 フーラ」も登場し、曜日シリーズ（？）が完結しました。",
+      "type": "pack",
+      "snapshot": "2026-07-16",
+      "packName": "Illustrated Illusion",
+      "count": 50,
+      "title": "Illustrated Illusion ～描画された幻想～",
+      "banner": "img/パック/illustrated-illusion.jpg",
+      "seriesLabel": "メインパック第5弾"
+    },
+    {
+      "key": "honor-of-the-brave-heart",
+      "date": "2026-06-01",
+      "comment": "ドラゴンにハイリスクハイリターンの「翔舞士」、アンドロイドに手札から攻めて戦う「発命家」が登場。強力なアタッカーとして「旧神　ニュクス」が登場。",
+      "type": "pack",
+      "snapshot": "2026-06-01",
+      "packName": "Honor of the Brave Heart",
+      "count": 50,
+      "title": "Honor of the Brave Heart ～不屈の誇り～",
+      "banner": "img/パック/honor-of-the-brave-heart.webp",
+      "seriesLabel": "アディショナルパック第4弾"
+    },
+    {
+      "key": "2026-05-12",
+      "date": "2026-05-12",
+      "comment": "環境で猛威を振るっていた「マディスキア・クイーン・モルゲン」、「風花森の精霊」が下方修正。環境が激変しコラボにも多大な影響を与えました。",
+      "type": "adjustment",
+      "title": "5月のカード調整",
+      "snapshot": "2026-05-12",
+      "before": "2026-04-07",
+      "count": 4,
+      "partial": false
+    },
+    {
+      "key": "glory-of-the-gods",
+      "date": "2026-04-07",
+      "comment": "エレメンタルにスタッツを強化して戦う「アルケミクルス」、ルミナスにフィールド変更を駆使して戦う「歪祝」が登場。「神翼騎士」の2枚も前作を連想させる強力なアタッカーとして登場。",
+      "type": "pack",
+      "snapshot": "2026-04-07",
+      "packName": "Glory of the Gods",
+      "count": 50,
+      "title": "Glory of the Gods ～神々の栄光～",
+      "banner": "img/パック/glory-of-the-gods.webp",
+      "seriesLabel": "メインパック第4弾"
+    },
+    {
+      "key": "2026-03-11",
+      "date": "2026-03-11",
+      "comment": "環境上位の「愚者愚者」、「電竜」デッキに採用されていたカードが多数下方修正。「ヴァントム アルル」や「星装群騎 アルファラス」の新カテゴリも調整されました。",
+      "type": "adjustment",
+      "title": "3月のカード調整",
+      "snapshot": "2026-03-11",
+      "before": "2026-02-17",
+      "count": 6,
+      "partial": false
+    },
+    {
+      "key": "fallen-fate",
+      "date": "2026-02-16",
+      "comment": "アンドロイドに相手の墓地に妨害カードを送り込み戦う「星装」、シェイドに奪うという新仕様をもった「ヴァントム」が登場。新汎用アタッカーとして「紅ノ巫剣 ヒナギ」も登場しました。",
+      "type": "pack",
+      "snapshot": "2026-02-17",
+      "packName": "Fallen Fate",
+      "count": 50,
+      "title": "Fallen Fate ～堕ちた宿命～",
+      "banner": "img/パック/fallen-fate.webp",
+      "seriesLabel": "アディショナルパック第3弾"
+    },
+    {
+      "key": "2026-02-17",
+      "date": "2026-02-16",
+      "comment": "BPデッキでほぼ必須になっていた「ムーンシーカー」に調整が入りました。",
+      "type": "adjustment",
+      "title": "2月のカード調整",
+      "snapshot": "2026-02-17",
+      "before": "2026-01-01",
+      "count": 2,
+      "partial": false
+    },
+    {
+      "key": "ensemble-of-slience",
+      "date": "2026-01-01",
+      "comment": "ドラゴンに手札で固めるほど強くなり沈黙効果を持つ「メロウディア」、エレメンタルに小型アタッカーで立ち回る「秘饗」が登場。2種類のカードでコンボを狙うカードも全種族で登場。",
+      "type": "pack",
+      "snapshot": "2026-01-01",
+      "packName": "Ensemble of Slience",
+      "count": 50,
+      "title": "Ensemble of Slience ～無音の合唱曲～",
+      "banner": "img/パック/ensemble-of-slience.webp",
+      "seriesLabel": "メインパック第3弾"
+    },
+    {
+      "key": "2025-12-16",
+      "date": "2025-12-16",
+      "comment": "環境TOPの「アドミラルシップ」、「愚者愚者」、「電竜」の一部が下方修正されました。",
+      "type": "adjustment",
+      "title": "12月のカード調整",
+      "snapshot": "2025-12-16",
+      "before": "2025-10-23",
+      "count": 5,
+      "partial": false
+    },
+    {
+      "key": "drawn-sword",
+      "date": "2025-10-23",
+      "comment": "ドラゴンでBPを貯めつつ強力なアタッカーを生み出す「電竜」、ルミナスに拘束をばらまく「蒼ノ刀」が登場。BPデッキに汎用性のある「ムーンシーカー」も登場。",
+      "type": "pack",
+      "snapshot": "2025-10-23",
+      "packName": "Drawn Sword",
+      "count": 50,
+      "title": "Drawn Sword ～引き抜かれた剣～",
+      "banner": "img/パック/drawn-sword.webp",
+      "seriesLabel": "アディショナルパック第2弾"
+    },
+    {
+      "key": "2025-10-21",
+      "date": "2025-10-21",
+      "comment": "一部のカードに調整が入りました。「聖焔龍の威光 シャンブレイズ」は今後の「電竜」のための調整でした。",
+      "type": "adjustment",
+      "title": "10月のカード調整",
+      "snapshot": "2025-10-21",
+      "before": "2025-10-11",
+      "count": 4,
+      "partial": false
+    },
+    {
+      "key": "2025-10-09",
+      "date": "2025-10-09",
+      "comment": "「炎閻魔-猫又」の不具合が直り元の性能に戻りました。",
+      "type": "adjustment",
+      "title": "10月のカード調整",
+      "snapshot": "2025-10-09",
+      "before": "2025-09-18",
+      "count": 1,
+      "partial": false
+    },
+    {
+      "key": "2025-09-18",
+      "date": "2025-09-18",
+      "comment": "環境で暴れていた「神域のバトルメイド」と「ロスリステラー カーフ」の下方修正が入りました。「炎閻魔-猫又」は不具合が見つかったため性能が一時的に変更されました。",
+      "type": "adjustment",
+      "title": "9月のカード調整",
+      "snapshot": "2025-09-18",
+      "before": "2025-09-15",
+      "count": 3,
+      "partial": false
+    },
+    {
+      "key": "creeping-souls",
+      "date": "2025-09-15",
+      "comment": "アンドロイドに手札に「ノイズ」を貯めて戦う「テックノイズ」、シェイドに自傷をしながら強力効果を扱う「炎閻魔」が登場。フィールドメタに最強の「純血の咎人狩 メアリー」も登場。",
+      "type": "pack",
+      "snapshot": "2025-09-15",
+      "packName": "Creeping Souls",
+      "count": 50,
+      "title": "Creeping Souls ～忍び寄る魂達～",
+      "banner": "img/パック/creeping-souls.webp",
+      "seriesLabel": "メインパック第2弾"
+    },
+    {
+      "key": "beyond-the-sanctuary",
+      "date": "2025-07-16",
+      "comment": "エレメンタルに「風花森の聖獸」をかけながらアタッカーを叩き込む「風花森」、相手に妨害カードを送り込む「愚者愚者」が登場。アタッカー盛り盛りで戦う「神域のバトルメイド」により新しいデッキが確立されました。",
+      "type": "pack",
+      "snapshot": "2025-07-16",
+      "packName": "Beyond the Sanctuary",
+      "count": 50,
+      "title": "Beyond the Sanctuary ～聖域の先へ～",
+      "banner": "img/パック/beyond-the-sanctuary.webp",
+      "seriesLabel": "アディショナルパック第1弾"
+    },
+    {
+      "key": "2025-07-16",
+      "date": "2025-07-16",
+      "comment": "環境で強力だった2枚のカードに下方修正が入りました。",
+      "type": "adjustment",
+      "title": "7月のカード調整",
+      "snapshot": "2025-07-16",
+      "before": "2025-05-30",
+      "count": 2,
+      "partial": false
+    },
+    {
+      "key": "awakening-the-oracle",
+      "date": "2025-05-30",
+      "comment": "全187枚が収録された、初期パック。",
+      "type": "pack",
+      "snapshot": "2025-05-30",
+      "packName": "Awakening The Oracle",
+      "count": 187,
+      "title": "Awakening The Oracle ～神託者の覚醒～",
+      "banner": "img/パック/awakening-the-oracle.webp",
+      "seriesLabel": "メインパック第1弾"
+    }
+  ]
+}

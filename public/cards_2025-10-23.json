@@ -83,7 +83,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":10002,
@@ -1194,7 +1194,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":10016,
@@ -1273,7 +1273,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":10017,
@@ -3345,7 +3345,7 @@
   },
   {
     "version":6,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-23",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":10302,
@@ -3418,9 +3418,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/10302.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/10302.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":6,
@@ -4460,7 +4460,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":20003,
@@ -5493,7 +5493,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":20016,
@@ -5566,9 +5566,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/20016.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/20016.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":1,
@@ -6918,7 +6918,7 @@
   },
   {
     "version":2,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-07-16",
     "pack_name":"Beyond the Sanctuary 「聖域の先へ」",
     "cd":20104,
@@ -6997,7 +6997,7 @@
   },
   {
     "version":2,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-07-16",
     "pack_name":"Beyond the Sanctuary 「聖域の先へ」",
     "cd":20105,
@@ -7471,7 +7471,7 @@
   },
   {
     "version":3,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-21",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":20205,
@@ -7553,7 +7553,7 @@
   },
   {
     "version":3,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-21",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":20206,
@@ -7873,7 +7873,7 @@
   },
   {
     "version":3,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-09-15",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":20210,
@@ -8271,7 +8271,7 @@
   },
   {
     "version":6,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-23",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":20302,
@@ -8344,9 +8344,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/20302.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/20302.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":6,
@@ -12856,7 +12856,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":40001,
@@ -13172,7 +13172,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":40005,
@@ -13245,9 +13245,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/40005.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/40005.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":1,
@@ -13488,7 +13488,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":40009,
@@ -13561,9 +13561,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/40009.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/40009.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":1,
@@ -14120,7 +14120,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":40017,
@@ -14199,7 +14199,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":40018,
@@ -15226,7 +15226,7 @@
   },
   {
     "version":4,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-09-18",
     "pack_name":"Beyond the Sanctuary 「聖域の先へ」",
     "cd":40101,
@@ -16416,7 +16416,7 @@
   },
   {
     "version":3,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-09-15",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":40203,
@@ -17443,7 +17443,7 @@
   },
   {
     "version":6,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-23",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":40310,
@@ -17522,7 +17522,7 @@
   },
   {
     "version":6,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-23",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":40311,

@@ -82,9 +82,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":1,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-05-30",
+    "updated_at":"2026-12-11",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":10002,
     "link":false,
@@ -100,10 +100,10 @@
     "cost":8,
     "power":8,
     "effect_name1":"■攻撃成功時■",
-    "effect_text1":"自分のBPが2以上であれば、このカードよりパワーが小さい相手の手札をランダムで3枚まで破壊する。",
+    "effect_text1":"自分のBPが2以上であれば、このカードのパワー以下の相手の手札をランダムで3枚まで破壊する。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分のBPが2以上であれば、このカードよりパワーが小さい相手の手札をランダムで3枚まで破壊する。 ",
+    "effect_text_all":"自分のBPが2以上であれば、このカードのパワー以下の相手の手札をランダムで3枚まで破壊する。 ",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -1193,9 +1193,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":1,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-05-30",
+    "updated_at":"2026-12-11",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":10016,
     "link":false,
@@ -1211,10 +1211,10 @@
     "cost":4,
     "power":16,
     "effect_name1":"■召喚時■",
-    "effect_text1":"ドラゴンフィールドであれば、相手のアタッカーを全て燃焼状態にする。",
+    "effect_text1":"ドラゴンフィールドであれば、相手の手札のアタッカーをランダムに3枚燃焼にする。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"ドラゴンフィールドであれば、相手のアタッカーを全て燃焼状態にする。 ",
+    "effect_text_all":"ドラゴンフィールドであれば、相手の手札のアタッカーをランダムに3枚燃焼にする。 ",
     "field":"ドラゴンフィールド",
     "BP_flag":false,
     "ability_burn":true,
@@ -1272,9 +1272,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":1,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-05-30",
+    "updated_at":"2026-12-11",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":10017,
     "link":false,
@@ -1290,12 +1290,12 @@
     "cost":6,
     "power":16,
     "effect_name1":"■召喚時■",
-    "effect_text1":"相手の戦場のカードがチャージャーであれば、それのパワーを半減する。",
-    "effect_name2":null,
-    "effect_text2":null,
-    "effect_text_all":"相手の戦場のカードがチャージャーであれば、それのパワーを半減する。 ",
+    "effect_text1":"相手の戦場のカードがチャージャーであれば、それのパワーを0にする。",
+    "effect_name2":"■防御成功時■",
+    "effect_text2":"相手のBPを2減らす。",
+    "effect_text_all":"相手の戦場のカードがチャージャーであれば、それのパワーを0にする。 相手のBPを2減らす。",
     "field":"フィールド関係なし",
-    "BP_flag":false,
+    "BP_flag":true,
     "ability_burn":false,
     "ability_bind":false,
     "ability_silence":false,
@@ -2306,9 +2306,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":13,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-09-04",
+    "updated_at":"2026-12-11",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":10031,
     "link":false,
@@ -2322,12 +2322,12 @@
     "type":"アタッカー",
     "name":"始祖なる大蛇ゴーゴン",
     "cost":16,
-    "power":11,
+    "power":8,
     "effect_name1":"■手札発動■",
-    "effect_text1":"自分のドラゴンが召喚された時、これのパワーを2増やす。",
+    "effect_text1":"自分のドラゴンが召喚された時、これのパワーが17以下であれば、パワーを2増やす。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分のドラゴンが召喚された時、これのパワーを2増やす。 ",
+    "effect_text_all":"自分のドラゴンが召喚された時、これのパワーが17以下であれば、パワーを2増やす。 ",
     "field":"フィールド関係なし",
     "BP_flag":false,
     "ability_burn":false,
@@ -2345,18 +2345,12 @@
     "lethal":{
       "attack":{
         "values":[
-          11,
-          13,
-          15,
-          17,
-          19,
-          21,
-          2,
-          23,
-          25,
-          27,
-          29,
-          31
+          8,
+          10,
+          12,
+          14,
+          16,
+          18
         ],
         "repeat":null,
         "defaultOff":false
@@ -3345,9 +3339,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":6,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-10-23",
+    "updated_at":"2026-12-11",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":10302,
     "link":false,
@@ -3361,7 +3355,7 @@
     "type":"チャージャー",
     "name":"渦電竜 フ ー",
     "cost":0,
-    "power":6,
+    "power":7,
     "effect_name1":"■召喚時■",
     "effect_text1":"自分の手札の電竜を1枚選び、パワーを2増やす。BPを1増やす。",
     "effect_name2":null,
@@ -4303,9 +4297,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":7,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-01-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":10401,
     "link":false,
@@ -4321,10 +4315,10 @@
     "cost":0,
     "power":6,
     "effect_name1":"■召喚時■",
-    "effect_text1":"相手の手札を1枚選び、それのパワーを「自分の手札のメロウディアの枚数」分減らす。ドラゴンフィールドにする。",
+    "effect_text1":"相手の手札を1枚選び、パワーを「自分の手札のメロウディアの枚数×1（最大4まで）」減らす。ドラゴンフィールドにする。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"相手の手札を1枚選び、それのパワーを「自分の手札のメロウディアの枚数」分減らす。ドラゴンフィールドにする。 ",
+    "effect_text_all":"相手の手札を1枚選び、パワーを「自分の手札のメロウディアの枚数×1（最大4まで）」減らす。ドラゴンフィールドにする。 ",
     "field":"ドラゴンフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -4382,9 +4376,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":7,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-01-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":10402,
     "link":false,
@@ -4400,10 +4394,10 @@
     "cost":0,
     "power":6,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分の手札を1枚選び、それのパワーを「自分の手札のメロウディアの枚数」分増やす。ドラゴンフィールドにする。",
+    "effect_text1":"自分の手札を1枚選び、パワーを「自分の手札のメロウディアの枚数×1（最大4まで）」増やす。ドラゴンフィールドにする。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分の手札を1枚選び、それのパワーを「自分の手札のメロウディアの枚数」分増やす。ドラゴンフィールドにする。 ",
+    "effect_text_all":"自分の手札を1枚選び、パワーを「自分の手札のメロウディアの枚数×1（最大4まで）」増やす。ドラゴンフィールドにする。 ",
     "field":"ドラゴンフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -4543,9 +4537,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":7,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-01-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":10404,
     "link":false,
@@ -4561,10 +4555,10 @@
     "cost":6,
     "power":5,
     "effect_name1":"■特性■",
-    "effect_text1":"これのパワーを「自分の手札のメロウディアの枚数」分増やす。",
+    "effect_text1":"これのパワーを「自分の手札のメロウディアの枚数×1（最大4まで）」増やす。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"これのパワーを「自分の手札のメロウディアの枚数」分増やす。 ",
+    "effect_text_all":"これのパワーを「自分の手札のメロウディアの枚数×1（最大4まで）」増やす。 ",
     "field":"フィールド関係なし",
     "BP_flag":false,
     "ability_burn":false,
@@ -4784,9 +4778,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":7,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-01-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":10407,
     "link":false,
@@ -4802,10 +4796,10 @@
     "cost":8,
     "power":8,
     "effect_name1":"■召喚時■",
-    "effect_text1":"ドラゴンフィールドであれば、これのパワーを「自分の手札のメロウディアの枚数」分増やす。",
+    "effect_text1":"ドラゴンフィールドであれば、これのパワーを「自分の手札のメロウディアの枚数×1（最大5まで）」増やす。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"ドラゴンフィールドであれば、これのパワーを「自分の手札のメロウディアの枚数」分増やす。 ",
+    "effect_text_all":"ドラゴンフィールドであれば、これのパワーを「自分の手札のメロウディアの枚数×1（最大5まで）」増やす。 ",
     "field":"ドラゴンフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -4827,7 +4821,8 @@
           9,
           10,
           11,
-          12
+          12,
+          13
         ],
         "repeat":null,
         "defaultOff":false
@@ -5026,9 +5021,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":7,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-01-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":10410,
     "link":false,
@@ -5041,14 +5036,14 @@
     "category":"ドラゴライダー",
     "type":"アタッカー",
     "name":"ドラゴライダー・スケプト",
-    "cost":12,
-    "power":9,
-    "effect_name1":"■攻撃成功時■",
-    "effect_text1":"自分の手札全てのパワーを「両者の手札の燃焼の枚数」×2増やす。",
-    "effect_name2":null,
-    "effect_text2":null,
-    "effect_text_all":"自分の手札全てのパワーを「両者の手札の燃焼の枚数」×2増やす。 ",
-    "field":"フィールド関係なし",
+    "cost":10,
+    "power":8,
+    "effect_name1":"■召喚時■",
+    "effect_text1":"ドラゴンフィールドにする。",
+    "effect_name2":"■攻撃成功時■",
+    "effect_text2":"自分の手札すべてのパワーを「両者の手札の燃焼状態のカードの枚数×2」増やす。",
+    "effect_text_all":"ドラゴンフィールドにする。 自分の手札すべてのパワーを「両者の手札の燃焼状態のカードの枚数×2」増やす。",
+    "field":"ドラゴンフィールド",
     "BP_flag":false,
     "ability_burn":true,
     "ability_bind":false,
@@ -5065,7 +5060,7 @@
     "lethal":{
       "attack":{
         "values":[
-          9
+          8
         ],
         "repeat":null,
         "defaultOff":false
@@ -5080,7 +5075,10 @@
       "lethalBuff":{
         "values":[
           2,
-          4
+          4,
+          6,
+          8,
+          10
         ],
         "repeat":null,
         "defaultOff":false
@@ -5106,9 +5104,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":7,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-01-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":10411,
     "link":false,
@@ -5122,12 +5120,12 @@
     "type":"アタッカー",
     "name":"勅電竜 エトリ",
     "cost":12,
-    "power":6,
-    "effect_name1":"■攻撃成功時■",
-    "effect_text1":"自分のBPが5以上であれば、自分の山札から電竜を1枚選び、手札に加える。自分の手札の電竜アタッカー全てのパワーを2増やす。",
-    "effect_name2":null,
-    "effect_text2":null,
-    "effect_text_all":"自分のBPが5以上であれば、自分の山札から電竜を1枚選び、手札に加える。自分の手札の電竜アタッカー全てのパワーを2増やす。 ",
+    "power":10,
+    "effect_name1":"■召喚時■",
+    "effect_text1":"自分のBPを1増やす。",
+    "effect_name2":"■攻撃成功時■",
+    "effect_text2":"自分のBPが5以上であれば、自分の山札から電竜を1枚選び、自分の手札に加える。自分の手札の電竜アタッカーすべてのパワーを2増やす。",
+    "effect_text_all":"自分のBPを1増やす。 自分のBPが5以上であれば、自分の山札から電竜を1枚選び、自分の手札に加える。自分の手札の電竜アタッカーすべてのパワーを2増やす。",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -5145,7 +5143,7 @@
     "lethal":{
       "attack":{
         "values":[
-          6
+          10
         ],
         "repeat":null,
         "defaultOff":false
@@ -5159,9 +5157,11 @@
       },
       "lethalBuff":{
         "values":[
-          2
+
         ],
-        "repeat":null,
+        "repeat":{
+          "value":2
+        },
         "defaultOff":false
       },
       "freeBurn":{
@@ -5185,9 +5185,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":7,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-01-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":10412,
     "link":false,
@@ -5203,10 +5203,10 @@
     "cost":12,
     "power":10,
     "effect_name1":"■手札発動■",
-    "effect_text1":"自分の「竜宮を護る者」が召喚された時、自分のライフを2増やし、これのコストを3減らす。",
+    "effect_text1":"自分の「竜宮を護る者」が召喚された時、自分のライフを4増やし、これのコストを4減らす。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分の「竜宮を護る者」が召喚された時、自分のライフを2増やし、これのコストを3減らす。 ",
+    "effect_text_all":"自分の「竜宮を護る者」が召喚された時、自分のライフを4増やし、これのコストを4減らす。 ",
     "field":"フィールド関係なし",
     "BP_flag":false,
     "ability_burn":false,
@@ -5422,9 +5422,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":8,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-02-17",
+    "updated_at":"2026-12-11",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":10502,
     "link":false,
@@ -5438,7 +5438,7 @@
     "type":"チャージャー",
     "name":"虐電竜 ツェナー",
     "cost":0,
-    "power":6,
+    "power":7,
     "effect_name1":"■召喚時■",
     "effect_text1":"自分の手札全ての電竜のパワーを1増やす。",
     "effect_name2":null,
@@ -5468,9 +5468,11 @@
       },
       "freeBuff":{
         "values":[
-          1
+
         ],
-        "repeat":null,
+        "repeat":{
+          "value":1
+        },
         "defaultOff":false
       },
       "lethalBuff":{
@@ -5501,9 +5503,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":8,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-02-17",
+    "updated_at":"2026-12-11",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":10503,
     "link":false,
@@ -5519,10 +5521,10 @@
     "cost":8,
     "power":8,
     "effect_name1":"■攻撃成功時■",
-    "effect_text1":"相手の手札のランダムな1枚のコストを「自分の手札のメロウディアの枚数」分増やし、ドラゴンフィールドにする。",
+    "effect_text1":"相手の手札すべてのコストを「自分の手札のメロウディアの枚数×1（最大3まで）」増やし、ドラゴンフィールドにする。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"相手の手札のランダムな1枚のコストを「自分の手札のメロウディアの枚数」分増やし、ドラゴンフィールドにする。 ",
+    "effect_text_all":"相手の手札すべてのコストを「自分の手札のメロウディアの枚数×1（最大3まで）」増やし、ドラゴンフィールドにする。 ",
     "field":"ドラゴンフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -5740,9 +5742,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":8,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-02-17",
+    "updated_at":"2026-12-11",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":10506,
     "link":false,
@@ -5756,12 +5758,12 @@
     "type":"アタッカー",
     "name":"灼天竜  ヴァルフレア",
     "cost":12,
-    "power":8,
+    "power":10,
     "effect_name1":"■召喚時■",
-    "effect_text1":"ドラゴンフィールドであれば、相手の手札のランダムな2枚を燃焼にする。",
+    "effect_text1":"相手の手札を2枚選び、燃焼にする。",
     "effect_name2":"■攻撃成功時■",
     "effect_text2":"相手の手札の手札発動効果を全て削除し、ドラゴンフィールドにする。",
-    "effect_text_all":"ドラゴンフィールドであれば、相手の手札のランダムな2枚を燃焼にする。 相手の手札の手札発動効果を全て削除し、ドラゴンフィールドにする。",
+    "effect_text_all":"相手の手札を2枚選び、燃焼にする。 相手の手札の手札発動効果を全て削除し、ドラゴンフィールドにする。",
     "field":"ドラゴンフィールド",
     "BP_flag":false,
     "ability_burn":true,
@@ -5779,7 +5781,7 @@
     "lethal":{
       "attack":{
         "values":[
-          8
+          10
         ],
         "repeat":null,
         "defaultOff":false
@@ -5819,9 +5821,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":9,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-04-07",
+    "updated_at":"2026-12-11",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":10601,
     "link":false,
@@ -5834,13 +5836,13 @@
     "category":"聖焔龍（フォルティア）",
     "type":"アタッカー",
     "name":"聖焔龍の宗匠 ドーレ",
-    "cost":20,
+    "cost":18,
     "power":12,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分のBPが4以上であれば、自分の手札の聖焔龍を1枚選び、それのパワーを4増やし、コストを4減らす。",
+    "effect_text1":"自分のBPが3以上であれば、自分の手札の聖焔龍を1枚選び、パワーを4増やし、コストを4減らす。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分のBPが4以上であれば、自分の手札の聖焔龍を1枚選び、それのパワーを4増やし、コストを4減らす。 ",
+    "effect_text_all":"自分のBPが3以上であれば、自分の手札の聖焔龍を1枚選び、パワーを4増やし、コストを4減らす。 ",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -5898,9 +5900,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":9,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-04-07",
+    "updated_at":"2026-12-11",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":10602,
     "link":false,
@@ -5913,7 +5915,7 @@
     "category":"ドラゴライダー",
     "type":"アタッカー",
     "name":"ドラゴライダー・ティオ",
-    "cost":12,
+    "cost":10,
     "power":8,
     "effect_name1":"■召喚時■",
     "effect_text1":"ドラゴンフィールドであれば、相手の手札を1枚選び、それを燃焼にする。",
@@ -5958,9 +5960,7 @@
       },
       "freeBurn":{
         "values":[
-          2,
-          4,
-          6
+
         ],
         "repeat":null,
         "defaultOff":false
@@ -5969,7 +5969,9 @@
         "values":[
           2,
           4,
-          6
+          6,
+          8,
+          10
         ],
         "repeat":null,
         "defaultOff":false
@@ -6218,9 +6220,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":9,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-04-07",
+    "updated_at":"2026-12-11",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":10606,
     "link":false,
@@ -6233,7 +6235,7 @@
     "category":"ノーカテゴリ",
     "type":"アタッカー",
     "name":"封翼の竜術司",
-    "cost":10,
+    "cost":8,
     "power":8,
     "effect_name1":"■召喚時■",
     "effect_text1":"ドラゴンフィールドにする。",
@@ -6855,9 +6857,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":11,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-06-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Honor of the Brave Heart 「不屈の誇り」",
     "cd":10708,
     "link":false,
@@ -6871,7 +6873,7 @@
     "type":"アタッカー",
     "name":"翔舞士 サクス",
     "cost":8,
-    "power":6,
+    "power":7,
     "effect_name1":"■攻撃成功時■",
     "effect_text1":"自分のBPを1消費して発動する。自分の手札の翔舞士全てのパワーを3増やし、コストを3減らす。",
     "effect_name2":"■攻撃失敗時■",
@@ -6894,7 +6896,7 @@
     "lethal":{
       "attack":{
         "values":[
-          6
+          7
         ],
         "repeat":null,
         "defaultOff":false
@@ -6908,9 +6910,11 @@
       },
       "lethalBuff":{
         "values":[
-          3
+
         ],
-        "repeat":null,
+        "repeat":{
+          "value":3
+        },
         "defaultOff":false
       },
       "freeBurn":{
@@ -6934,9 +6938,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":11,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-06-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Honor of the Brave Heart 「不屈の誇り」",
     "cd":10709,
     "link":false,
@@ -6950,7 +6954,7 @@
     "type":"アタッカー",
     "name":"翔舞士 ファルクス",
     "cost":16,
-    "power":11,
+    "power":12,
     "effect_name1":"■攻撃成功時■",
     "effect_text1":"自分のBPを2消費して発動する。相手の戦場のカードよりパワーが低ければ、相手の戦場のカードのパワーを5減らす。高ければこれのパワーを2増やす。",
     "effect_name2":"■攻撃失敗時■",
@@ -6973,8 +6977,8 @@
     "lethal":{
       "attack":{
         "values":[
-          11,
-          13
+          12,
+          14
         ],
         "repeat":null,
         "defaultOff":false
@@ -7172,9 +7176,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":11,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-06-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Honor of the Brave Heart 「不屈の誇り」",
     "cd":10712,
     "link":false,
@@ -7189,11 +7193,11 @@
     "name":"焔天竜 アグニオル",
     "cost":8,
     "power":8,
-    "effect_name1":"■攻撃成功時■",
-    "effect_text1":"ドラゴンフィールドの時、相手の手札に燃焼のカードがあれば、相手の手札全てを燃焼にする。",
-    "effect_name2":null,
-    "effect_text2":null,
-    "effect_text_all":"ドラゴンフィールドの時、相手の手札に燃焼のカードがあれば、相手の手札全てを燃焼にする。 ",
+    "effect_name1":"■召喚時■",
+    "effect_text1":"ドラゴンフィールドにする。",
+    "effect_name2":"■攻撃成功時■",
+    "effect_text2":"ドラゴンフィールドの時、相手の手札に燃焼のカードがあれば、相手の手札全てを燃焼にする。",
+    "effect_text_all":"ドラゴンフィールドにする。 ドラゴンフィールドの時、相手の手札に燃焼のカードがあれば、相手の手札全てを燃焼にする。",
     "field":"ドラゴンフィールド",
     "BP_flag":false,
     "ability_burn":true,
@@ -7251,9 +7255,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":11,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-06-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Honor of the Brave Heart 「不屈の誇り」",
     "cd":10713,
     "link":false,
@@ -7269,12 +7273,12 @@
     "cost":12,
     "power":10,
     "effect_name1":"■召喚時■",
-    "effect_text1":"ドラゴンフィールドの時、自分の墓地にドラゴンが8枚以上あれば、相手の戦場と手札からカードを1枚選び、それを破壊する。",
+    "effect_text1":"ドラゴンフィールドであれば、自分のBPを3消費して発動する。相手の戦場と手札からカードを1枚選び、それを破壊する。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"ドラゴンフィールドの時、自分の墓地にドラゴンが8枚以上あれば、相手の戦場と手札からカードを1枚選び、それを破壊する。 ",
+    "effect_text_all":"ドラゴンフィールドであれば、自分のBPを3消費して発動する。相手の戦場と手札からカードを1枚選び、それを破壊する。 ",
     "field":"ドラゴンフィールド",
-    "BP_flag":false,
+    "BP_flag":true,
     "ability_burn":false,
     "ability_bind":false,
     "ability_silence":false,
@@ -7409,9 +7413,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":12,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-07-16",
+    "updated_at":"2026-12-11",
     "pack_name":"Illustrated Illusion 「描画された幻想」",
     "cd":10802,
     "link":false,
@@ -7427,10 +7431,10 @@
     "cost":4,
     "power":14,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分のBPが5以上であれば、自分の手札の竜竜を1枚選び、次のターンの終わりまでそれのパワーを4増やす。",
-    "effect_name2":null,
-    "effect_text2":null,
-    "effect_text_all":"自分のBPが5以上であれば、自分の手札の竜竜を1枚選び、次のターンの終わりまでそれのパワーを4増やす。 ",
+    "effect_text1":"自分のBPが5以上であれば自分の手札の電竜を1枚選び、選んだカードのパワーを4増やす。",
+    "effect_name2":"■防御成功時■",
+    "effect_text2":"自分の墓地から電竜を1枚選び、選んだカードを自分の手札に加える。",
+    "effect_text_all":"自分のBPが5以上であれば自分の手札の電竜を1枚選び、選んだカードのパワーを4増やす。 自分の墓地から電竜を1枚選び、選んだカードを自分の手札に加える。",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -7438,7 +7442,7 @@
     "ability_silence":false,
     "draw":false,
     "cardsearch":false,
-    "graveyard_recovery":false,
+    "graveyard_recovery":true,
     "destroy_target":"",
     "life_effect":"",
     "power_effect":"UP",
@@ -7567,9 +7571,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":12,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-07-16",
+    "updated_at":"2026-12-11",
     "pack_name":"Illustrated Illusion 「描画された幻想」",
     "cd":10804,
     "link":false,
@@ -7585,10 +7589,10 @@
     "cost":0,
     "power":7,
     "effect_name1":"■召喚時■",
-    "effect_text1":"山札の上から5枚見て、コスト12以上のドラゴンを1枚選び、手札に加える。次のターンの終わりまでそれのコストを3減らす。",
+    "effect_text1":"自分の山札の上から5枚見て、コスト12以上のドラゴンを1枚選び、自分の手札に加え、コストを3減らす。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"山札の上から5枚見て、コスト12以上のドラゴンを1枚選び、手札に加える。次のターンの終わりまでそれのコストを3減らす。 ",
+    "effect_text_all":"自分の山札の上から5枚見て、コスト12以上のドラゴンを1枚選び、自分の手札に加え、コストを3減らす。 ",
     "field":"フィールド関係なし",
     "BP_flag":false,
     "ability_burn":false,
@@ -7601,7 +7605,7 @@
     "life_effect":"",
     "power_effect":"",
     "mana_effect":"",
-    "cost_effect":"",
+    "cost_effect":"DOWN",
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -9390,9 +9394,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":16,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-10-31",
+    "updated_at":"2026-12-11",
     "pack_name":"Kryptos of the Abyss 「果てなき万象」",
     "cd":11006,
     "link":false,
@@ -9408,12 +9412,12 @@
     "cost":8,
     "power":8,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分のBPを1消費して発動する。これのパワーを4増やす。",
+    "effect_text1":"自分のBPを2消費して発動する。これのパワーを4増やす。",
     "effect_name2":"■攻撃成功時■",
     "effect_text2":"自分のBPを1増やす。自分の山札の上から5枚見てドラゴンを1枚選び、自分の手札に加え、パワーを2増やす。",
-    "effect_text_all":"自分のBPを1消費して発動する。これのパワーを4増やす。 自分のBPを1増やす。自分の山札の上から5枚見てドラゴンを1枚選び、自分の手札に加え、パワーを2増やす。",
+    "effect_text_all":"自分のBPを2消費して発動する。これのパワーを4増やす。 自分のBPを1増やす。自分の山札の上から5枚見てドラゴンを1枚選び、自分の手札に加え、パワーを2増やす。",
     "field":"フィールド関係なし",
-    "BP_flag":false,
+    "BP_flag":true,
     "ability_burn":false,
     "ability_bind":false,
     "ability_silence":false,
@@ -9707,9 +9711,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":1,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-05-30",
+    "updated_at":"2026-12-11",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":20003,
     "link":false,
@@ -9726,20 +9730,20 @@
     "power":6,
     "effect_name1":"■手札発動■",
     "effect_text1":"自分のメイドロボの攻撃成功時、自分の上から5枚見てメイドロボを1枚選び、手札に加え、アンドロイドフィールドにする。",
-    "effect_name2":null,
-    "effect_text2":null,
-    "effect_text_all":"自分のメイドロボの攻撃成功時、自分の上から5枚見てメイドロボを1枚選び、手札に加え、アンドロイドフィールドにする。 ",
+    "effect_name2":"■攻撃成功時■",
+    "effect_text2":"自分の山札の上から5枚見てメイドロボを1枚選び、手札に加え、加えたカードのパワーを2増やす。",
+    "effect_text_all":"自分のメイドロボの攻撃成功時、自分の上から5枚見てメイドロボを1枚選び、手札に加え、アンドロイドフィールドにする。 自分の山札の上から5枚見てメイドロボを1枚選び、手札に加え、加えたカードのパワーを2増やす。",
     "field":"アンドロイドフィールド",
     "BP_flag":false,
     "ability_burn":false,
     "ability_bind":false,
     "ability_silence":false,
     "draw":false,
-    "cardsearch":false,
+    "cardsearch":true,
     "graveyard_recovery":false,
     "destroy_target":"",
     "life_effect":"",
-    "power_effect":"",
+    "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
     "CHECK":"OK",
@@ -9760,7 +9764,7 @@
       },
       "lethalBuff":{
         "values":[
-
+          2
         ],
         "repeat":null,
         "defaultOff":false
@@ -10740,9 +10744,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":1,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-05-30",
+    "updated_at":"2026-12-11",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":20016,
     "link":false,
@@ -10755,7 +10759,7 @@
     "category":"アドミラルシップ",
     "type":"ブロッカー",
     "name":"アドミラルシップ セイル",
-    "cost":6,
+    "cost":10,
     "power":16,
     "effect_name1":"■召喚時■",
     "effect_text1":"自分の墓地にあるアドミラルシップを1枚選び、手札に加え、自分のBPを1増やす。",
@@ -12165,9 +12169,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":2,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-07-16",
+    "updated_at":"2026-12-11",
     "pack_name":"Beyond the Sanctuary 「聖域の先へ」",
     "cd":20104,
     "link":false,
@@ -12183,10 +12187,10 @@
     "cost":8,
     "power":8,
     "effect_name1":"■攻撃成功時■",
-    "effect_text1":"自分のライフが15以下であれば、カードを4枚引く。",
+    "effect_text1":"自分のライフが25以下であれば、カードを4枚引く。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分のライフが15以下であれば、カードを4枚引く。 ",
+    "effect_text_all":"自分のライフが25以下であれば、カードを4枚引く。 ",
     "field":"フィールド関係なし",
     "BP_flag":false,
     "ability_burn":false,
@@ -12244,9 +12248,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":2,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-07-16",
+    "updated_at":"2026-12-11",
     "pack_name":"Beyond the Sanctuary 「聖域の先へ」",
     "cd":20105,
     "link":false,
@@ -12262,10 +12266,10 @@
     "cost":16,
     "power":20,
     "effect_name1":"■召喚時■",
-    "effect_text1":"アンドロイドフィールドであれば、両者の手札のアンドロイドではないカードをすべて破壊する。",
+    "effect_text1":"アンドロイドフィールドであれば、両者の手札のアンドロイドではないカードをランダムに3枚ずつ破壊する。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"アンドロイドフィールドであれば、両者の手札のアンドロイドではないカードをすべて破壊する。 ",
+    "effect_text_all":"アンドロイドフィールドであれば、両者の手札のアンドロイドではないカードをランダムに3枚ずつ破壊する。 ",
     "field":"アンドロイドフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -12718,9 +12722,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":3,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-10-21",
+    "updated_at":"2026-12-11",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":20205,
     "link":false,
@@ -12736,10 +12740,10 @@
     "cost":8,
     "power":8,
     "effect_name1":"■召喚時■",
-    "effect_text1":"『ノイズ』を1枚自分の手札に加える。",
+    "effect_text1":"「ノイズ」を1枚自分の手札に加える。自分の手札に「ノイズ」が2枚以上あれば、これのパワーを4増やす。",
     "effect_name2":"■攻撃成功時■",
-    "effect_text2":"アンドロイドフィールドであれば、手札のテックノイズアタッカーのパワーを『自分の手札の「ノイズ』の枚数分」増やす。",
-    "effect_text_all":"『ノイズ』を1枚自分の手札に加える。 アンドロイドフィールドであれば、手札のテックノイズアタッカーのパワーを『自分の手札の「ノイズ』の枚数分」増やす。",
+    "effect_text2":"アンドロイドフィールドにする。自分の手札の「ノイズ」をランダムに1枚破壊し、自分の手札すべてのパワーを2増やす。",
+    "effect_text_all":"「ノイズ」を1枚自分の手札に加える。自分の手札に「ノイズ」が2枚以上あれば、これのパワーを4増やす。 アンドロイドフィールドにする。自分の手札の「ノイズ」をランダムに1枚破壊し、自分の手札すべてのパワーを2増やす。",
     "field":"アンドロイドフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -12748,7 +12752,7 @@
     "draw":false,
     "cardsearch":false,
     "graveyard_recovery":false,
-    "destroy_target":"",
+    "destroy_target":"SELF",
     "life_effect":"",
     "power_effect":"UP",
     "mana_effect":"",
@@ -12757,7 +12761,8 @@
     "lethal":{
       "attack":{
         "values":[
-          8
+          8,
+          12
         ],
         "repeat":null,
         "defaultOff":false
@@ -12771,12 +12776,11 @@
       },
       "lethalBuff":{
         "values":[
-          1,
-          2,
-          3,
-          4
+
         ],
-        "repeat":null,
+        "repeat":{
+          "value":2
+        },
         "defaultOff":false
       },
       "freeBurn":{
@@ -12800,9 +12804,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":3,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-10-21",
+    "updated_at":"2026-12-11",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":20206,
     "link":false,
@@ -12818,10 +12822,10 @@
     "cost":8,
     "power":8,
     "effect_name1":"■召喚時■",
-    "effect_text1":"『ノイズ』を1枚自分の手札に加える。",
+    "effect_text1":"「ノイズ」を1枚自分の手札に加える。自分の手札に「ノイズ」が2枚以上あれば、相手の戦場のカードのパワーを3減らす。",
     "effect_name2":"■攻撃成功時■",
-    "effect_text2":"アンドロイドフィールドであれば、次のターンの終わりまで相手の手札すべてのパワーを「自分の手札の『ノイズ』の枚数」減らす。",
-    "effect_text_all":"『ノイズ』を1枚自分の手札に加える。 アンドロイドフィールドであれば、次のターンの終わりまで相手の手札すべてのパワーを「自分の手札の『ノイズ』の枚数」減らす。",
+    "effect_text2":"アンドロイドフィールドにする。自分の手札の「ノイズ」をランダムに1枚破壊し、相手の手札すべてのパワーを2減らす。",
+    "effect_text_all":"「ノイズ」を1枚自分の手札に加える。自分の手札に「ノイズ」が2枚以上あれば、相手の戦場のカードのパワーを3減らす。 アンドロイドフィールドにする。自分の手札の「ノイズ」をランダムに1枚破壊し、相手の手札すべてのパワーを2減らす。",
     "field":"アンドロイドフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -12830,7 +12834,7 @@
     "draw":false,
     "cardsearch":false,
     "graveyard_recovery":false,
-    "destroy_target":"",
+    "destroy_target":"SELF",
     "life_effect":"",
     "power_effect":"DOWN",
     "mana_effect":"",
@@ -13120,9 +13124,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":3,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-09-15",
+    "updated_at":"2026-12-11",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":20210,
     "link":false,
@@ -13138,10 +13142,10 @@
     "cost":4,
     "power":6,
     "effect_name1":"■攻撃成功時■",
-    "effect_text1":"相手の手札をランダムに2枚、沈黙状態にする。",
+    "effect_text1":"相手の手札をランダムに2枚、2ターン後の終わりまで沈黙にする。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"相手の手札をランダムに2枚、沈黙状態にする。 ",
+    "effect_text_all":"相手の手札をランダムに2枚、2ターン後の終わりまで沈黙にする。 ",
     "field":"フィールド関係なし",
     "BP_flag":false,
     "ability_burn":false,
@@ -13518,9 +13522,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":6,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-10-23",
+    "updated_at":"2026-12-11",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":20302,
     "link":false,
@@ -13534,12 +13538,12 @@
     "type":"チャージャー",
     "name":"魔導書怪盗",
     "cost":0,
-    "power":5,
+    "power":6,
     "effect_name1":"■召喚時■",
-    "effect_text1":"これのパワーを「相手の手札のレジェンドの枚数×3」増やす。",
+    "effect_text1":"これのパワーを「相手の手札のレジェンドの枚数×4」増やす。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"これのパワーを「相手の手札のレジェンドの枚数×3」増やす。 ",
+    "effect_text_all":"これのパワーを「相手の手札のレジェンドの枚数×4」増やす。 ",
     "field":"フィールド関係なし",
     "BP_flag":false,
     "ability_burn":false,
@@ -13913,9 +13917,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":7,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-01-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":20402,
     "link":false,
@@ -13931,10 +13935,10 @@
     "cost":0,
     "power":6,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分のBPを3消費して発動する。自分の手札を1枚を選び、破壊する。自分の山札からアドミラルシップを1枚選び、自分の手札に加える。",
+    "effect_text1":"自分のBPを2消費して発動する。自分の手札を1枚選び、破壊する。自分の山札からアドミラルシップを1枚選び、自分の手札に加える。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分のBPを3消費して発動する。自分の手札を1枚を選び、破壊する。自分の山札からアドミラルシップを1枚選び、自分の手札に加える。 ",
+    "effect_text_all":"自分のBPを2消費して発動する。自分の手札を1枚選び、破壊する。自分の山札からアドミラルシップを1枚選び、自分の手札に加える。 ",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -14309,9 +14313,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":8,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-02-17",
+    "updated_at":"2026-12-11",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":20501,
     "link":false,
@@ -14327,10 +14331,10 @@
     "cost":0,
     "power":4,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分の山札の上から3枚見て星装を1枚選び、手札に加える。自分のBPを2消費して発動する。これのパワーを相手の墓地の「星装の木馬の枚数」×3増やす。",
+    "effect_text1":"自分の山札の上から3枚見て星装を1枚選び、手札に加える。自分のBPを2消費して発動する。これのパワーを相手の墓地の「星装の木馬の枚数×3」増やす。",
     "effect_name2":"■手札発動■",
-    "effect_text2":"相手の「星装の木馬」が破壊された時、これをアタッカーにし、コストを12増やす。この効果はカード1枚につき1回しか発動しない。",
-    "effect_text_all":"自分の山札の上から3枚見て星装を1枚選び、手札に加える。自分のBPを2消費して発動する。これのパワーを相手の墓地の「星装の木馬の枚数」×3増やす。 相手の「星装の木馬」が破壊された時、これをアタッカーにし、コストを12増やす。この効果はカード1枚につき1回しか発動しない。",
+    "effect_text2":"相手の「星装の木馬」が破壊された時、これをアタッカーにし、コストを10増やす。この効果を削除する。",
+    "effect_text_all":"自分の山札の上から3枚見て星装を1枚選び、手札に加える。自分のBPを2消費して発動する。これのパワーを相手の墓地の「星装の木馬の枚数×3」増やす。 相手の「星装の木馬」が破壊された時、これをアタッカーにし、コストを10増やす。この効果を削除する。",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -14343,11 +14347,13 @@
     "life_effect":"",
     "power_effect":"UP",
     "mana_effect":"",
-    "cost_effect":"UP",
+    "cost_effect":"DOWN",
     "CHECK":"OK",
     "lethal":{
       "attack":{
         "values":[
+          4,
+          7,
           10,
           13,
           16,
@@ -14391,9 +14397,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":8,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-02-17",
+    "updated_at":"2026-12-11",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":20502,
     "link":false,
@@ -14409,10 +14415,10 @@
     "cost":0,
     "power":6,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分のBPを1増やす。相手の墓地に「星装の木馬」が2枚以上あれば自分のBPを1増やす。",
+    "effect_text1":"自分のBPを1増やす。さらに、相手の墓地に「星装の木馬」があれば自分のBPを1増やす。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分のBPを1増やす。相手の墓地に「星装の木馬」が2枚以上あれば自分のBPを1増やす。 ",
+    "effect_text_all":"自分のBPを1増やす。さらに、相手の墓地に「星装の木馬」があれば自分のBPを1増やす。 ",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -14549,9 +14555,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":8,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-02-17",
+    "updated_at":"2026-12-11",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":20504,
     "link":false,
@@ -14567,10 +14573,10 @@
     "cost":4,
     "power":8,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分のマナを相手の墓地の「星装の木馬の枚数×1」増やす。相手の手札に「星装の木馬」1枚を加える。",
+    "effect_text1":"相手の戦場のカードのパワーを「相手の墓地の星装の木馬の枚数×1（最大5まで）」減らす。相手の手札に「星装の木馬」1枚を加える。",
     "effect_name2":"■手札発動■",
-    "effect_text2":"相手の「星装の木馬」が破壊された時、これをアタッカーにし、コストを6増やす。この効果はカード1枚につき1回しか発動しない。",
-    "effect_text_all":"自分のマナを相手の墓地の「星装の木馬の枚数×1」増やす。相手の手札に「星装の木馬」1枚を加える。 相手の「星装の木馬」が破壊された時、これをアタッカーにし、コストを6増やす。この効果はカード1枚につき1回しか発動しない。",
+    "effect_text2":"相手の「星装の木馬」が破壊された時、これをアタッカーにし、コストを4増やす。この効果を削除する。",
+    "effect_text_all":"相手の戦場のカードのパワーを「相手の墓地の星装の木馬の枚数×1（最大5まで）」減らす。相手の手札に「星装の木馬」1枚を加える。 相手の「星装の木馬」が破壊された時、これをアタッカーにし、コストを4増やす。この効果を削除する。",
     "field":"フィールド関係なし",
     "BP_flag":false,
     "ability_burn":false,
@@ -14581,14 +14587,14 @@
     "graveyard_recovery":false,
     "destroy_target":"",
     "life_effect":"",
-    "power_effect":"",
-    "mana_effect":"UP",
-    "cost_effect":"UP",
+    "power_effect":"DOWN",
+    "mana_effect":"",
+    "cost_effect":"DOWN",
     "CHECK":"OK",
     "lethal":{
       "attack":{
         "values":[
-
+          8
         ],
         "repeat":null,
         "defaultOff":false
@@ -14867,9 +14873,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":8,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-02-17",
+    "updated_at":"2026-12-11",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":20508,
     "link":false,
@@ -14885,10 +14891,10 @@
     "cost":4,
     "power":16,
     "effect_name1":"■防御成功時■",
-    "effect_text1":"相手の手札に「星装の木馬」を1枚加える。",
+    "effect_text1":"相手の手札に「星装の木馬」を1枚加える。自分の墓地から星装を1枚選び、自分の手札に加える。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"相手の手札に「星装の木馬」を1枚加える。 ",
+    "effect_text_all":"相手の手札に「星装の木馬」を1枚加える。自分の墓地から星装を1枚選び、自分の手札に加える。 ",
     "field":"フィールド関係なし",
     "BP_flag":false,
     "ability_burn":false,
@@ -14896,7 +14902,7 @@
     "ability_silence":false,
     "draw":false,
     "cardsearch":false,
-    "graveyard_recovery":false,
+    "graveyard_recovery":true,
     "destroy_target":"",
     "life_effect":"",
     "power_effect":"",
@@ -15025,9 +15031,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":8,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-02-17",
+    "updated_at":"2026-12-11",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":20510,
     "link":false,
@@ -15043,11 +15049,11 @@
     "cost":0,
     "power":7,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分のBPを3消費して発動する。自分の山札からアドミラルシップチャージャーをランダムに2枚自分の手札に加える。",
+    "effect_text1":"自分のBPを1消費して発動する。自分の山札からアドミラルシップチャージャーをランダムに2枚、自分の手札に加える。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分のBPを3消費して発動する。自分の山札からアドミラルシップチャージャーをランダムに2枚自分の手札に加える。 ",
-    "field":true,
+    "effect_text_all":"自分のBPを1消費して発動する。自分の山札からアドミラルシップチャージャーをランダムに2枚、自分の手札に加える。 ",
+    "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
     "ability_bind":false,
@@ -15104,9 +15110,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":8,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-02-17",
+    "updated_at":"2026-12-11",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":20511,
     "link":false,
@@ -15120,12 +15126,12 @@
     "type":"チャージャー",
     "name":"妹型 アンドロイドアマエル",
     "cost":0,
-    "power":4,
+    "power":6,
     "effect_name1":"■召喚時■",
-    "effect_text1":"アンドロイドフィールドであれば、自分のライフとマナを「自分の手札のアタッカーの枚数」分増やす。",
+    "effect_text1":"アンドロイドフィールドであれば、自分のライフとマナを「自分の手札のアタッカーの枚数×1」増やす。そうでなければ、アンドロイドフィールドにする。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"アンドロイドフィールドであれば、自分のライフとマナを「自分の手札のアタッカーの枚数」分増やす。 ",
+    "effect_text_all":"アンドロイドフィールドであれば、自分のライフとマナを「自分の手札のアタッカーの枚数×1」増やす。そうでなければ、アンドロイドフィールドにする。 ",
     "field":"アンドロイドフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -15343,9 +15349,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":9,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-04-07",
+    "updated_at":"2026-12-11",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":20601,
     "link":false,
@@ -15363,8 +15369,8 @@
     "effect_name1":"■攻撃成功時■",
     "effect_text1":"アンドロイドフィールドであれば、相手のマナを4減らす。",
     "effect_name2":"■手札発動■",
-    "effect_text2":"自分のメイドロボの攻撃成功時、アンドロイドフィールドであれば相手のマナを2減らす。",
-    "effect_text_all":"アンドロイドフィールドであれば、相手のマナを4減らす。 自分のメイドロボの攻撃成功時、アンドロイドフィールドであれば相手のマナを2減らす。",
+    "effect_text2":"自分のメイドロボの攻撃成功時、相手のマナを2減らす。",
+    "effect_text_all":"アンドロイドフィールドであれば、相手のマナを4減らす。 自分のメイドロボの攻撃成功時、相手のマナを2減らす。",
     "field":"アンドロイドフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -15422,9 +15428,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":9,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-04-07",
+    "updated_at":"2026-12-11",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":20602,
     "link":false,
@@ -15440,10 +15446,10 @@
     "cost":8,
     "power":8,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分の手札に「ノイズ」を1枚加える。自分の手札のテックノイズを1枚選び、それのコストを「自分の手札のノイズの枚数×2」減らす。",
+    "effect_text1":"自分の手札に「ノイズ」を1枚加える。自分の手札のテックノイズを1枚選び、それのコストを「自分の手札のノイズの枚数×3」減らす。",
     "effect_name2":"■攻撃成功時■",
     "effect_text2":"アンドロイドフィールドにする。",
-    "effect_text_all":"自分の手札に「ノイズ」を1枚加える。自分の手札のテックノイズを1枚選び、それのコストを「自分の手札のノイズの枚数×2」減らす。 アンドロイドフィールドにする。",
+    "effect_text_all":"自分の手札に「ノイズ」を1枚加える。自分の手札のテックノイズを1枚選び、それのコストを「自分の手札のノイズの枚数×3」減らす。 アンドロイドフィールドにする。",
     "field":"アンドロイドフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -15580,9 +15586,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":9,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-04-07",
+    "updated_at":"2026-12-11",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":20604,
     "link":false,
@@ -15598,10 +15604,10 @@
     "cost":0,
     "power":6,
     "effect_name1":"■召喚時■",
-    "effect_text1":"相手の戦場のカードがチャージャーであれば、カードを2枚引き、自分のBPを1増やす。",
+    "effect_text1":"カードを2枚引き、自分のBPを1増やす。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"相手の戦場のカードがチャージャーであれば、カードを2枚引き、自分のBPを1増やす。 ",
+    "effect_text_all":"カードを2枚引き、自分のBPを1増やす。 ",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -15659,9 +15665,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":9,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-04-07",
+    "updated_at":"2026-12-11",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":20605,
     "link":false,
@@ -15674,13 +15680,13 @@
     "category":"ノーカテゴリ",
     "type":"アタッカー",
     "name":"戦闘型機械兵・α-01",
-    "cost":12,
+    "cost":10,
     "power":8,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分のBPが3以上であれば、相手の戦場のカードのパワーを5減らす。",
+    "effect_text1":"自分のBPが1以上であれば、相手の戦場のカードのパワーを5減らす。",
     "effect_name2":"■戦場発動■",
-    "effect_text2":"ターン終了時、相手の戦場のカードのパワーがこれより低ければ、これを自分の手札に戻す。この効果はカード1枚につき1回しか発動しない。",
-    "effect_text_all":"自分のBPが3以上であれば、相手の戦場のカードのパワーを5減らす。 ターン終了時、相手の戦場のカードのパワーがこれより低ければ、これを自分の手札に戻す。この効果はカード1枚につき1回しか発動しない。",
+    "effect_text2":"ターン終了時、相手の戦場のカードのパワーがこれより低ければ、これを自分の手札に戻す。この効果を削除する。",
+    "effect_text_all":"自分のBPが1以上であれば、相手の戦場のカードのパワーを5減らす。 ターン終了時、相手の戦場のカードのパワーがこれより低ければ、これを自分の手札に戻す。この効果を削除する。",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -16212,9 +16218,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":11,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-06-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Honor of the Brave Heart 「不屈の誇り」",
     "cd":20706,
     "link":false,
@@ -16232,8 +16238,8 @@
     "effect_name1":"■召喚時■",
     "effect_text1":"アンドロイドフィールドにする。",
     "effect_name2":"■手札発動■",
-    "effect_text2":"ターン終了時、自分の戦場にカードが無ければ、自分のライフを2増やす。さらに、アンドロイドフィールドであれば、相手の手札全てのパワーを1減らす。その後、これを破壊する。このカード名のこの効果は1ターンに1回しか発動しない。",
-    "effect_text_all":"アンドロイドフィールドにする。 ターン終了時、自分の戦場にカードが無ければ、自分のライフを2増やす。さらに、アンドロイドフィールドであれば、相手の手札全てのパワーを1減らす。その後、これを破壊する。このカード名のこの効果は1ターンに1回しか発動しない。",
+    "effect_text2":"ターン終了時、自分の戦場にカードが無ければ、自分のライフを1増やす。さらに、アンドロイドフィールドであれば、相手の手札全てのパワーを1減らす。その後、これを破壊する。このカード名のこの効果は1ターンに1回しか発動しない。",
+    "effect_text_all":"アンドロイドフィールドにする。 ターン終了時、自分の戦場にカードが無ければ、自分のライフを1増やす。さらに、アンドロイドフィールドであれば、相手の手札全てのパワーを1減らす。その後、これを破壊する。このカード名のこの効果は1ターンに1回しか発動しない。",
     "field":"アンドロイドフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -16370,9 +16376,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":11,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-06-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Honor of the Brave Heart 「不屈の誇り」",
     "cd":20708,
     "link":false,
@@ -16388,10 +16394,10 @@
     "cost":4,
     "power":6,
     "effect_name1":"■攻撃成功時■",
-    "effect_text1":"アンドロイドフィールドにする。その後、自分の手札に発命家が2枚以上あれば、自分のマナを4増やし、これを破壊する。",
+    "effect_text1":"自分の手札に発命家が3枚以上あれば、アンドロイドフィールドにし、自分のマナを4増やす。その後、これを破壊する。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"アンドロイドフィールドにする。その後、自分の手札に発命家が2枚以上あれば、自分のマナを4増やし、これを破壊する。 ",
+    "effect_text_all":"自分の手札に発命家が3枚以上あれば、アンドロイドフィールドにし、自分のマナを4増やす。その後、これを破壊する。 ",
     "field":"アンドロイドフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -16403,7 +16409,7 @@
     "destroy_target":"SELF",
     "life_effect":"",
     "power_effect":"",
-    "mana_effect":"UP",
+    "mana_effect":"DOWN",
     "cost_effect":"",
     "CHECK":"OK",
     "lethal":{
@@ -16528,9 +16534,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":11,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-06-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Honor of the Brave Heart 「不屈の誇り」",
     "cd":20710,
     "link":false,
@@ -16543,13 +16549,13 @@
     "category":"発明家（ラベンダー）",
     "type":"ブロッカー",
     "name":"発命家・クオレク",
-    "cost":4,
+    "cost":6,
     "power":14,
     "effect_name1":"■防御成功時■",
     "effect_text1":"アンドロイドフィールドにする。自分の墓地から発命家を1枚選び、それを自分の手札に加える。",
     "effect_name2":"■防御失敗時■",
-    "effect_text2":"アンドロイドフィールドにする。これを破壊する。",
-    "effect_text_all":"アンドロイドフィールドにする。自分の墓地から発命家を1枚選び、それを自分の手札に加える。 アンドロイドフィールドにする。これを破壊する。",
+    "effect_text2":"自分の手札に発命家が2枚以上あれば、アンドロイドフィールドにする。これを破壊する。",
+    "effect_text_all":"アンドロイドフィールドにする。自分の墓地から発命家を1枚選び、それを自分の手札に加える。 自分の手札に発命家が2枚以上あれば、アンドロイドフィールドにする。これを破壊する。",
     "field":"アンドロイドフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -16607,9 +16613,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":11,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-06-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Honor of the Brave Heart 「不屈の誇り」",
     "cd":20711,
     "link":false,
@@ -16623,7 +16629,7 @@
     "type":"チャージャー",
     "name":"ノーレコード",
     "cost":0,
-    "power":5,
+    "power":7,
     "effect_name1":"■召喚時■",
     "effect_text1":"相手の戦場のカードのステータスを元に戻し、アンドロイドフィールドにする。",
     "effect_name2":"■戦場発動■",
@@ -16844,9 +16850,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":12,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-07-16",
+    "updated_at":"2026-12-11",
     "pack_name":"Illustrated Illusion 「描画された幻想」",
     "cd":20801,
     "link":false,
@@ -16860,7 +16866,7 @@
     "type":"チャージャー",
     "name":"テックノイズ エコー",
     "cost":0,
-    "power":5,
+    "power":7,
     "effect_name1":"■召喚時■",
     "effect_text1":"自分の手札のランダムな「ノイズ」を1枚破壊し、相手の手札全てを次のターンの終わりまでチャージャーにする。",
     "effect_name2":null,
@@ -17397,9 +17403,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":13,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-09-04",
+    "updated_at":"2026-12-11",
     "pack_name":"Juggernaut Incarnate 「神威の顕現」",
     "cd":20902,
     "link":false,
@@ -17415,10 +17421,10 @@
     "cost":4,
     "power":16,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分のBPを1消費して発動する。相手の墓地に「星装の木馬」が3枚以上あれば、相手の手札を1枚選び、それを破壊する。",
+    "effect_text1":"相手の墓地に「星装の木馬」が3枚以上あれば、自分のBPを1消費して発動する。相手の手札を1枚選び、破壊する。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分のBPを1消費して発動する。相手の墓地に「星装の木馬」が3枚以上あれば、相手の手札を1枚選び、それを破壊する。 ",
+    "effect_text_all":"相手の墓地に「星装の木馬」が3枚以上あれば、自分のBPを1消費して発動する。相手の手札を1枚選び、破壊する。 ",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -18351,9 +18357,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":16,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-10-31",
+    "updated_at":"2026-12-11",
     "pack_name":"Kryptos of the Abyss 「果てなき万象」",
     "cd":21007,
     "link":false,
@@ -18366,15 +18372,15 @@
     "category":"ノーカテゴリ",
     "type":"アタッカー",
     "name":"黒翼の双剣・アルテナ",
-    "cost":10,
-    "power":8,
+    "cost":12,
+    "power":10,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分のBPを1消費して発動する。自分の手札を1枚選び、コストを4減らす。その後、自分の手札を1枚選び、パワーを3増やす。",
+    "effect_text1":"自分のBPを1消費して発動する。自分の手札を1枚選び、コストを4減らす。その後、自分の手札を1枚選び、パワーを4増やす。",
     "effect_name2":"■攻撃成功時■",
     "effect_text2":"自分のBPを1増やす。",
-    "effect_text_all":"自分のBPを1消費して発動する。自分の手札を1枚選び、コストを4減らす。その後、自分の手札を1枚選び、パワーを3増やす。 自分のBPを1増やす。",
+    "effect_text_all":"自分のBPを1消費して発動する。自分の手札を1枚選び、コストを4減らす。その後、自分の手札を1枚選び、パワーを4増やす。 自分のBPを1増やす。",
     "field":"フィールド関係なし",
-    "BP_flag":false,
+    "BP_flag":true,
     "ability_burn":false,
     "ability_bind":false,
     "ability_silence":false,
@@ -18390,14 +18396,14 @@
     "lethal":{
       "attack":{
         "values":[
-          8
+          10
         ],
         "repeat":null,
         "defaultOff":false
       },
       "freeBuff":{
         "values":[
-          3
+          4
         ],
         "repeat":null,
         "defaultOff":false
@@ -27951,9 +27957,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":1,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-05-30",
+    "updated_at":"2026-12-11",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":40001,
     "link":false,
@@ -27969,10 +27975,10 @@
     "cost":66,
     "power":8,
     "effect_name1":"■召喚時■",
-    "effect_text1":"両者の手札のアタッカーとブロッカーを全て拘束する。",
+    "effect_text1":"両者の手札のアタッカーとブロッカーをランダムに1枚ずつ拘束する。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"両者の手札のアタッカーとブロッカーを全て拘束する。 ",
+    "effect_text_all":"両者の手札のアタッカーとブロッカーをランダムに1枚ずつ拘束する。 ",
     "field":"フィールド関係なし",
     "BP_flag":false,
     "ability_burn":false,
@@ -28267,9 +28273,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":1,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-05-30",
+    "updated_at":"2026-12-11",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":40005,
     "link":false,
@@ -28283,7 +28289,7 @@
     "type":"チャージャー",
     "name":"ロスリスビースト シャメフ",
     "cost":0,
-    "power":6,
+    "power":5,
     "effect_name1":"■召喚時■",
     "effect_text1":"相手の手札を1枚選び拘束し、BPを1増やす。",
     "effect_name2":null,
@@ -28583,9 +28589,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":1,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-05-30",
+    "updated_at":"2026-12-11",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":40009,
     "link":false,
@@ -28598,8 +28604,8 @@
     "category":"白騎士",
     "type":"ブロッカー",
     "name":"白騎士団長 ユートピア",
-    "cost":10,
-    "power":14,
+    "cost":8,
+    "power":16,
     "effect_name1":"■召喚時■",
     "effect_text1":"ルミナスフィールドであれば、2ターン後の終わりまで、自分の手札の白騎士ブロッカーを全てアタッカーにする。",
     "effect_name2":null,
@@ -28622,7 +28628,7 @@
     "lethal":{
       "attack":{
         "values":[
-          14
+
         ],
         "repeat":null,
         "defaultOff":false
@@ -29215,9 +29221,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":1,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-05-30",
+    "updated_at":"2026-12-11",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":40017,
     "link":false,
@@ -29233,10 +29239,10 @@
     "cost":8,
     "power":8,
     "effect_name1":"■召喚時■",
-    "effect_text1":"ルミナスフィールドであれば、相手の手札のアタッカー全てのコストを3増やす。",
-    "effect_name2":null,
-    "effect_text2":null,
-    "effect_text_all":"ルミナスフィールドであれば、相手の手札のアタッカー全てのコストを3増やす。 ",
+    "effect_text1":"ルミナスフィールドであれば、相手の手札のアタッカーすべてのコストを4増やす。",
+    "effect_name2":"■攻撃成功時■",
+    "effect_text2":"次のターンの終わりまで、相手の手札のアタッカーすべてのコストを2増やす。",
+    "effect_text_all":"ルミナスフィールドであれば、相手の手札のアタッカーすべてのコストを4増やす。 次のターンの終わりまで、相手の手札のアタッカーすべてのコストを2増やす。",
     "field":"ルミナスフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -29294,9 +29300,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":1,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-05-30",
+    "updated_at":"2026-12-11",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":40018,
     "link":false,
@@ -29312,10 +29318,10 @@
     "cost":8,
     "power":8,
     "effect_name1":"■攻撃成功時■",
-    "effect_text1":"相手の手札を1枚選び、2ターン後の終わりまで、ブロッカーにする。ルミナスフィールドにする。",
+    "effect_text1":"相手の手札を1枚選び、ブロッカーにする。相手の手札のブロッカーすべてのコストを8増やし、ルミナスフィールドにする。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"相手の手札を1枚選び、2ターン後の終わりまで、ブロッカーにする。ルミナスフィールドにする。 ",
+    "effect_text_all":"相手の手札を1枚選び、ブロッカーにする。相手の手札のブロッカーすべてのコストを8増やし、ルミナスフィールドにする。 ",
     "field":"ルミナスフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -29328,7 +29334,7 @@
     "life_effect":"",
     "power_effect":"",
     "mana_effect":"",
-    "cost_effect":"",
+    "cost_effect":"UP",
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -30321,9 +30327,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":4,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-09-18",
+    "updated_at":"2026-12-11",
     "pack_name":"Beyond the Sanctuary 「聖域の先へ」",
     "cd":40101,
     "link":false,
@@ -30339,10 +30345,10 @@
     "cost":10,
     "power":16,
     "effect_name1":"■手札発動■",
-    "effect_text1":"自分の戦場のカードが自分のBPを増やした時、自分のライフを2増やす。",
+    "effect_text1":"自分の戦場のカードが自分のBPを増やした時、自分のBPが3以上であれば、自分のライフを2増やす。このカード名のこの効果は1ターンに1回しか発動しない。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分の戦場のカードが自分のBPを増やした時、自分のライフを2増やす。 ",
+    "effect_text_all":"自分の戦場のカードが自分のBPを増やした時、自分のBPが3以上であれば、自分のライフを2増やす。このカード名のこの効果は1ターンに1回しか発動しない。 ",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -31511,9 +31517,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":3,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-09-15",
+    "updated_at":"2026-12-11",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":40203,
     "link":false,
@@ -31529,14 +31535,14 @@
     "cost":8,
     "power":8,
     "effect_name1":"■攻撃成功時■",
-    "effect_text1":"相手のBPを1減らす。",
+    "effect_text1":"相手のBPを2減らす。ルミナスフィールドにし、相手の手札をランダムに2枚拘束する。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"相手のBPを1減らす。 ",
-    "field":"フィールド関係なし",
+    "effect_text_all":"相手のBPを2減らす。ルミナスフィールドにし、相手の手札をランダムに2枚拘束する。 ",
+    "field":"ルミナスフィールド",
     "BP_flag":true,
     "ability_burn":false,
-    "ability_bind":false,
+    "ability_bind":true,
     "ability_silence":false,
     "draw":false,
     "cardsearch":false,
@@ -32541,9 +32547,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":6,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-10-23",
+    "updated_at":"2026-12-11",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":40310,
     "link":false,
@@ -32559,10 +32565,10 @@
     "cost":4,
     "power":9,
     "effect_name1":"■召喚時■",
-    "effect_text1":"以下の効果のうちからランダムで1つ発動する。「山札から2枚ドローする」「両者の手札をそれぞれ持ち主の山札に戻し、カードを4枚引く。」「相手の手札をランダムに1枚パワーを4減らす。」「マナを9増やす」",
+    "effect_text1":"以下の効果からランダムに1つ発動する。「カードを4枚引く」「両者の手札をそれぞれ持ち主の山札に戻し、両者はカードを4枚ずつ引く」「相手の手札のランダムな2枚のパワーを4減らす」「自分のマナを9増やす」",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"以下の効果のうちからランダムで1つ発動する。「山札から2枚ドローする」「両者の手札をそれぞれ持ち主の山札に戻し、カードを4枚引く。」「相手の手札をランダムに1枚パワーを4減らす。」「マナを9増やす」 ",
+    "effect_text_all":"以下の効果からランダムに1つ発動する。「カードを4枚引く」「両者の手札をそれぞれ持ち主の山札に戻し、両者はカードを4枚ずつ引く」「相手の手札のランダムな2枚のパワーを4減らす」「自分のマナを9増やす」 ",
     "field":"フィールド関係なし",
     "BP_flag":false,
     "ability_burn":false,
@@ -32620,9 +32626,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":6,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2025-10-23",
+    "updated_at":"2026-12-11",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":40311,
     "link":false,
@@ -32637,11 +32643,11 @@
     "name":"宣教師光明のフランシス",
     "cost":8,
     "power":8,
-    "effect_name1":"■攻撃成功時■",
-    "effect_text1":"ルミナスフィールドであれば、拘束状態のカードをすべて破壊する。",
-    "effect_name2":null,
-    "effect_text2":null,
-    "effect_text_all":"ルミナスフィールドであれば、拘束状態のカードをすべて破壊する。 ",
+    "effect_name1":"■召喚時■",
+    "effect_text1":"ルミナスフィールドであれば、相手の手札を1枚選び拘束する。",
+    "effect_name2":"■攻撃成功時■",
+    "effect_text2":"ルミナスフィールドであれば、拘束状態のカードをすべて破壊する。",
+    "effect_text_all":"ルミナスフィールドであれば、相手の手札を1枚選び拘束する。 ルミナスフィールドであれば、拘束状態のカードをすべて破壊する。",
     "field":"ルミナスフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -33178,9 +33184,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":7,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-01-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":40405,
     "link":false,
@@ -33196,10 +33202,10 @@
     "cost":4,
     "power":10,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分の墓地からランダムな「異貌の神申兵」1枚を自分の手札に加える",
+    "effect_text1":"自分の墓地から「異貌の神申兵」をランダムに1枚、自分の手札に加え、パワーを2増やす。",
     "effect_name2":"■手札発動■",
     "effect_text2":"自分の「異貌の神申兵」が召喚された時、自分の山札からランダムな「異貌の神申兵」1枚を自分の手札に加え、これを破壊する。",
-    "effect_text_all":"自分の墓地からランダムな「異貌の神申兵」1枚を自分の手札に加える 自分の「異貌の神申兵」が召喚された時、自分の山札からランダムな「異貌の神申兵」1枚を自分の手札に加え、これを破壊する。",
+    "effect_text_all":"自分の墓地から「異貌の神申兵」をランダムに1枚、自分の手札に加え、パワーを2増やす。 自分の「異貌の神申兵」が召喚された時、自分の山札からランダムな「異貌の神申兵」1枚を自分の手札に加え、これを破壊する。",
     "field":"フィールド関係なし",
     "BP_flag":false,
     "ability_burn":false,
@@ -33210,7 +33216,7 @@
     "graveyard_recovery":true,
     "destroy_target":"SELF",
     "life_effect":"",
-    "power_effect":"",
+    "power_effect":"UP",
     "mana_effect":"",
     "cost_effect":"",
     "CHECK":"OK",
@@ -33224,7 +33230,7 @@
       },
       "freeBuff":{
         "values":[
-
+          2
         ],
         "repeat":null,
         "defaultOff":false
@@ -33257,9 +33263,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":7,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-01-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":40406,
     "link":false,
@@ -33275,10 +33281,10 @@
     "cost":12,
     "power":10,
     "effect_name1":"■攻撃成功時■",
-    "effect_text1":"自分の墓地からランダムな「教会管理協会」1枚を手札に加え、自分の手札全ての「異貌の神申兵」のコストを4減らす。",
-    "effect_name2":null,
-    "effect_text2":null,
-    "effect_text_all":"自分の墓地からランダムな「教会管理協会」1枚を手札に加え、自分の手札全ての「異貌の神申兵」のコストを4減らす。 ",
+    "effect_text1":"自分の手札の「異貌の神申兵」すべてのコストを4減らす。",
+    "effect_name2":"■召喚時■",
+    "effect_text2":"自分の墓地から「教会管理協会」をランダムに1枚、自分の手札に加える。",
+    "effect_text_all":"自分の手札の「異貌の神申兵」すべてのコストを4減らす。 自分の墓地から「教会管理協会」をランダムに1枚、自分の手札に加える。",
     "field":"フィールド関係なし",
     "BP_flag":false,
     "ability_burn":false,
@@ -33494,9 +33500,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":8,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-02-17",
+    "updated_at":"2026-12-11",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":40503,
     "link":false,
@@ -33510,12 +33516,12 @@
     "type":"チャージャー",
     "name":"蒼ノ刀・紗々",
     "cost":0,
-    "power":6,
+    "power":7,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分のBPを1消費して発動する。相手の手札の拘束されているカード全てのパワーを2減らす。",
+    "effect_text1":"自分のBPを1消費して発動する。自分の手札の蒼ノ刀すべてのコストを2減らし、相手の手札をランダムに2枚拘束する。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分のBPを1消費して発動する。相手の手札の拘束されているカード全てのパワーを2減らす。 ",
+    "effect_text_all":"自分のBPを1消費して発動する。自分の手札の蒼ノ刀すべてのコストを2減らし、相手の手札をランダムに2枚拘束する。 ",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -33526,9 +33532,9 @@
     "graveyard_recovery":false,
     "destroy_target":"",
     "life_effect":"",
-    "power_effect":"DOWN",
+    "power_effect":"",
     "mana_effect":"",
-    "cost_effect":"",
+    "cost_effect":"DOWN",
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -33573,9 +33579,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":8,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-02-17",
+    "updated_at":"2026-12-11",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":40504,
     "link":false,
@@ -33591,10 +33597,10 @@
     "cost":0,
     "power":6,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分のBPを1消費して発動する。自分のライフを4増やす。",
+    "effect_text1":"自分のBPが3以上であれば、自分のライフを4増やす。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分のBPを1消費して発動する。自分のライフを4増やす。 ",
+    "effect_text_all":"自分のBPが3以上であれば、自分のライフを4増やす。 ",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -34205,9 +34211,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":9,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-04-07",
+    "updated_at":"2026-12-11",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":40606,
     "link":false,
@@ -34225,8 +34231,8 @@
     "effect_name1":"■召喚時■",
     "effect_text1":"ルミナスフィールドであれば、次のターンの終わりまで両者の手札全てのコストを8増やし、フィールドをリセットする。そうでなければ、ルミナスフィールドにする。",
     "effect_name2":"■戦場発動■",
-    "effect_text2":"ターン終了時、自分の手札にコスト8以上の歪祝が2枚以上ある時、ルミナスフィールドであれば、相手のライフを4減らし、ノーマルフィールドであれば、自分の手札の歪魂を1枚選び、コストを0にする。",
-    "effect_text_all":"ルミナスフィールドであれば、次のターンの終わりまで両者の手札全てのコストを8増やし、フィールドをリセットする。そうでなければ、ルミナスフィールドにする。 ターン終了時、自分の手札にコスト8以上の歪祝が2枚以上ある時、ルミナスフィールドであれば、相手のライフを4減らし、ノーマルフィールドであれば、自分の手札の歪魂を1枚選び、コストを0にする。",
+    "effect_text2":"ターン終了時、自分の手札にコスト8以上の歪祝が2枚以上ある時、ルミナスフィールドであれば、相手のライフを5減らし、そうでなければ、自分の手札の歪祝を1枚選び、コストを0にする。",
+    "effect_text_all":"ルミナスフィールドであれば、次のターンの終わりまで両者の手札全てのコストを8増やし、フィールドをリセットする。そうでなければ、ルミナスフィールドにする。 ターン終了時、自分の手札にコスト8以上の歪祝が2枚以上ある時、ルミナスフィールドであれば、相手のライフを5減らし、そうでなければ、自分の手札の歪祝を1枚選び、コストを0にする。",
     "field":"ルミナスフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -34265,14 +34271,14 @@
       },
       "freeBurn":{
         "values":[
-
+          5
         ],
         "repeat":null,
         "defaultOff":false
       },
       "lethalBurn":{
         "values":[
-          4
+
         ],
         "repeat":null,
         "defaultOff":false
@@ -34284,9 +34290,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":9,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-04-07",
+    "updated_at":"2026-12-11",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":40607,
     "link":false,
@@ -34299,13 +34305,13 @@
     "category":"歪祝（エヴァル）",
     "type":"アタッカー",
     "name":"歪祝の狂喜者 エクスタシス",
-    "cost":16,
+    "cost":12,
     "power":8,
-    "effect_name1":"■攻撃成功時■",
-    "effect_text1":"ルミナスフィールドであれば、これのパワーを「自分の手札のコスト4以上の歪祝×2」増やす。そうでなければ、2ターン後の終わりまで両者の手札のコスト0のカードのコストを4増やす。",
+    "effect_name1":"■召喚時■",
+    "effect_text1":"ルミナスフィールドであれば、これのパワーを「自分の手札のコスト4以上の歪祝の枚数×2」増やす。そうでなければ、ルミナスフィールドにし、自分のマナを4増やす。",
     "effect_name2":"■戦場発動■",
-    "effect_text2":"ターン終了時、自分の手札にコスト4以上の歪祝が3枚以上あれば、相手の手札を1枚選び、破壊する。",
-    "effect_text_all":"ルミナスフィールドであれば、これのパワーを「自分の手札のコスト4以上の歪祝×2」増やす。そうでなければ、2ターン後の終わりまで両者の手札のコスト0のカードのコストを4増やす。 ターン終了時、自分の手札にコスト4以上の歪祝が3枚以上あれば、相手の手札を1枚選び、破壊する。",
+    "effect_text2":"ターン終了時、自分の手札にコスト4以上の歪祝が2枚以上あれば、相手の手札を1枚選び、破壊する。",
+    "effect_text_all":"ルミナスフィールドであれば、これのパワーを「自分の手札のコスト4以上の歪祝の枚数×2」増やす。そうでなければ、ルミナスフィールドにし、自分のマナを4増やす。 ターン終了時、自分の手札にコスト4以上の歪祝が2枚以上あれば、相手の手札を1枚選び、破壊する。",
     "field":"ルミナスフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -34317,8 +34323,8 @@
     "destroy_target":"OPPONENT",
     "life_effect":"",
     "power_effect":"UP",
-    "mana_effect":"",
-    "cost_effect":"UP",
+    "mana_effect":"UP",
+    "cost_effect":"",
     "CHECK":"OK",
     "lethal":{
       "attack":{
@@ -34326,7 +34332,9 @@
           8,
           10,
           12,
-          14
+          14,
+          16,
+          18
         ],
         "repeat":null,
         "defaultOff":false
@@ -34524,9 +34532,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":9,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-04-07",
+    "updated_at":"2026-12-11",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":40610,
     "link":false,
@@ -34539,13 +34547,13 @@
     "category":"白騎士",
     "type":"ブロッカー",
     "name":"白騎士 エデン",
-    "cost":10,
+    "cost":8,
     "power":14,
     "effect_name1":"■召喚時■",
     "effect_text1":"ルミナスフィールドにする。",
     "effect_name2":"■戦場発動■",
-    "effect_text2":"ターン終了時、ルミナスフィールドであれば、次のターンの終わりまでこれをアタッカーにし、自分の手札に戻す。この効果はカード1枚につき1回しか発動しない。",
-    "effect_text_all":"ルミナスフィールドにする。 ターン終了時、ルミナスフィールドであれば、次のターンの終わりまでこれをアタッカーにし、自分の手札に戻す。この効果はカード1枚につき1回しか発動しない。",
+    "effect_text2":"ターン終了時、ルミナスフィールドであれば、次のターンの終わりまでこれをアタッカーにし、自分の手札に戻す。この効果を削除する。",
+    "effect_text_all":"ルミナスフィールドにする。 ターン終了時、ルミナスフィールドであれば、次のターンの終わりまでこれをアタッカーにし、自分の手札に戻す。この効果を削除する。",
     "field":"ルミナスフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -34563,7 +34571,7 @@
     "lethal":{
       "attack":{
         "values":[
-          14
+
         ],
         "repeat":null,
         "defaultOff":false
@@ -35077,9 +35085,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":11,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-06-01",
+    "updated_at":"2026-12-11",
     "pack_name":"Honor of the Brave Heart 「不屈の誇り」",
     "cd":40704,
     "link":false,
@@ -35095,10 +35103,10 @@
     "cost":0,
     "power":6,
     "effect_name1":"■召喚時■",
-    "effect_text1":"カードを1枚引く。引いたカードがチャージャーであれば、これを手札に戻し、引いたカードを召喚する。",
+    "effect_text1":"カードを1枚引く。引いたカードがコスト0のチャージャーであれば、これを手札に戻し、引いたカードを召喚する。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"カードを1枚引く。引いたカードがチャージャーであれば、これを手札に戻し、引いたカードを召喚する。 ",
+    "effect_text_all":"カードを1枚引く。引いたカードがコスト0のチャージャーであれば、これを手札に戻し、引いたカードを召喚する。 ",
     "field":"フィールド関係なし",
     "BP_flag":false,
     "ability_burn":false,
@@ -35314,9 +35322,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":12,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-07-16",
+    "updated_at":"2026-12-11",
     "pack_name":"Illustrated Illusion 「描画された幻想」",
     "cd":40801,
     "link":false,
@@ -35329,13 +35337,13 @@
     "category":"ロスリス",
     "type":"チャージャー",
     "name":"ロスリスハーミット ヨード",
-    "cost":8,
+    "cost":6,
     "power":12,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分のBPを1消費して発動する。相手の戦場のカードがチャージャーであれば、これを破壊し、自分の手札のコスト12以下のロスリスを1枚選び、召喚する。",
+    "effect_text1":"相手の戦場のカードがチャージャーであれば、自分のBPを1消費して発動する。これを破壊し、自分の手札のコスト12以下のロスリスを1枚選び、召喚する。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分のBPを1消費して発動する。相手の戦場のカードがチャージャーであれば、これを破壊し、自分の手札のコスト12以下のロスリスを1枚選び、召喚する。 ",
+    "effect_text_all":"相手の戦場のカードがチャージャーであれば、自分のBPを1消費して発動する。これを破壊し、自分の手札のコスト12以下のロスリスを1枚選び、召喚する。 ",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -35552,9 +35560,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":12,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-07-16",
+    "updated_at":"2026-12-11",
     "pack_name":"Illustrated Illusion 「描画された幻想」",
     "cd":40804,
     "link":false,
@@ -35570,10 +35578,10 @@
     "cost":0,
     "power":7,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分のBPを1消費して発動する。相手の手札を1枚選び、次のターンの終わりまで、その召喚時効果を削除し、パワーを1減らす。",
+    "effect_text1":"自分のBPを1消費して発動する。相手の手札を1枚選び、パワーを3減らす。さらに、次のターンの終わりまで、召喚時効果を削除する。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分のBPを1消費して発動する。相手の手札を1枚選び、次のターンの終わりまで、その召喚時効果を削除し、パワーを1減らす。 ",
+    "effect_text_all":"自分のBPを1消費して発動する。相手の手札を1枚選び、パワーを3減らす。さらに、次のターンの終わりまで、召喚時効果を削除する。 ",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -35870,9 +35878,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":12,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-07-16",
+    "updated_at":"2026-12-11",
     "pack_name":"Illustrated Illusion 「描画された幻想」",
     "cd":40808,
     "link":false,
@@ -35886,7 +35894,7 @@
     "type":"アタッカー",
     "name":"アルテアス ヨハネス",
     "cost":8,
-    "power":6,
+    "power":7,
     "effect_name1":"■召喚時■",
     "effect_text1":"相手の戦場のカードに召喚時効果が無ければ、相手の手札を1枚選び、それと入れ替える。",
     "effect_name2":"■攻撃成功時■",
@@ -35909,7 +35917,7 @@
     "lethal":{
       "attack":{
         "values":[
-          6
+          7
         ],
         "repeat":null,
         "defaultOff":false
@@ -36187,9 +36195,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":12,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-07-16",
+    "updated_at":"2026-12-11",
     "pack_name":"Illustrated Illusion 「描画された幻想」",
     "cd":40812,
     "link":false,
@@ -36205,10 +36213,10 @@
     "cost":6,
     "power":12,
     "effect_name1":"■召喚時■",
-    "effect_text1":"自分のBPを2消費して発動する。相手の戦場のカードの役割以外の相手の手札を全て拘束する。",
+    "effect_text1":"自分のBPを2消費して発動する。相手の手札のうち、相手の戦場のカードと異なる役割のカードをすべて拘束する。自分のBPを「相手の手札の拘束の枚数÷2」増やす。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"自分のBPを2消費して発動する。相手の戦場のカードの役割以外の相手の手札を全て拘束する。 ",
+    "effect_text_all":"自分のBPを2消費して発動する。相手の手札のうち、相手の戦場のカードと異なる役割のカードをすべて拘束する。自分のBPを「相手の手札の拘束の枚数÷2」増やす。 ",
     "field":"フィールド関係なし",
     "BP_flag":true,
     "ability_burn":false,
@@ -36348,9 +36356,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":13,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-09-04",
+    "updated_at":"2026-12-11",
     "pack_name":"Juggernaut Incarnate 「神威の顕現」",
     "cd":40901,
     "link":false,
@@ -36366,10 +36374,10 @@
     "cost":10,
     "power":16,
     "effect_name1":"■召喚時■",
-    "effect_text1":"ルミナスフィールドであれば、自分の手札の白騎士全てを山札に戻し、自分のライフを「戻した枚数×1」増やす。戻した枚数が3枚以上であれば、自分の山札から白騎士を1枚選び、それを自分の手札に加える。",
+    "effect_text1":"ルミナスフィールドであれば、自分の手札の白騎士すべてを自分の山札に戻し、自分のライフを「戻した枚数×1」増やす。戻した枚数が2枚以上であれば、自分の山札から白騎士を1枚選び、自分の手札に加える。",
     "effect_name2":"■戦場発動■",
     "effect_text2":"ターン終了時、ルミナスフィールドであれば、自分の手札の白騎士ブロッカーを1枚選び、それをアタッカーにする。",
-    "effect_text_all":"ルミナスフィールドであれば、自分の手札の白騎士全てを山札に戻し、自分のライフを「戻した枚数×1」増やす。戻した枚数が3枚以上であれば、自分の山札から白騎士を1枚選び、それを自分の手札に加える。 ターン終了時、ルミナスフィールドであれば、自分の手札の白騎士ブロッカーを1枚選び、それをアタッカーにする。",
+    "effect_text_all":"ルミナスフィールドであれば、自分の手札の白騎士すべてを自分の山札に戻し、自分のライフを「戻した枚数×1」増やす。戻した枚数が2枚以上であれば、自分の山札から白騎士を1枚選び、自分の手札に加える。 ターン終了時、ルミナスフィールドであれば、自分の手札の白騎士ブロッカーを1枚選び、それをアタッカーにする。",
     "field":"ルミナスフィールド",
     "BP_flag":false,
     "ability_burn":false,
@@ -36822,9 +36830,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":13,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-09-04",
+    "updated_at":"2026-12-11",
     "pack_name":"Juggernaut Incarnate 「神威の顕現」",
     "cd":40907,
     "link":false,
@@ -36838,7 +36846,7 @@
     "type":"ブロッカー",
     "name":"白冠の石像",
     "cost":8,
-    "power":10,
+    "power":14,
     "effect_name1":"■召喚時■",
     "effect_text1":"相手の手札を1枚選び、拘束する。自分の手札にチャージャーが2枚以上あれば、相手の手札をもう1枚選び、拘束する。",
     "effect_name2":null,
@@ -37382,9 +37390,9 @@
     "has_pre_adjustment_image":false
   },
   {
-    "version":16,
+    "version":17,
     "is_latest":true,
-    "updated_at":"2026-10-31",
+    "updated_at":"2026-12-11",
     "pack_name":"Kryptos of the Abyss 「果てなき万象」",
     "cd":41007,
     "link":false,
@@ -37400,12 +37408,12 @@
     "cost":14,
     "power":10,
     "effect_name1":"■召喚時■",
-    "effect_text1":"相手の戦場のカードがブロッカーであれば、自分のBPを2消費して発動する。相手の戦場のカードを破壊する。",
+    "effect_text1":"相手の戦場のカードがブロッカーであれば、自分のBPを1消費して発動する。相手の戦場のカードを破壊する。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"相手の戦場のカードがブロッカーであれば、自分のBPを2消費して発動する。相手の戦場のカードを破壊する。 ",
+    "effect_text_all":"相手の戦場のカードがブロッカーであれば、自分のBPを1消費して発動する。相手の戦場のカードを破壊する。 ",
     "field":"フィールド関係なし",
-    "BP_flag":false,
+    "BP_flag":true,
     "ability_burn":false,
     "ability_bind":false,
     "ability_silence":false,
@@ -38901,10 +38909,10 @@
     "cost":12,
     "power":6,
     "effect_name1":"■召喚時■",
-    "effect_text1":"シェイドフィールドにする。相手の戦場のカードのコストが6以上であれば、それを破壊する。",
+    "effect_text1":"シェイドフィールドにする。相手の戦場のカードのコストが5以上であれば、それを破壊する。",
     "effect_name2":null,
     "effect_text2":null,
-    "effect_text_all":"シェイドフィールドにする。相手の戦場のカードのコストが6以上であれば、それを破壊する。 ",
+    "effect_text_all":"シェイドフィールドにする。相手の戦場のカードのコストが5以上であれば、それを破壊する。 ",
     "field":"シェイドフィールド",
     "BP_flag":false,
     "ability_burn":false,

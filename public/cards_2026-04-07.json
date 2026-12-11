@@ -83,7 +83,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":10002,
@@ -1194,7 +1194,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":10016,
@@ -1273,7 +1273,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":10017,
@@ -3345,7 +3345,7 @@
   },
   {
     "version":6,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-23",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":10302,
@@ -3418,9 +3418,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/10302.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/10302.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":6,
@@ -4303,7 +4303,7 @@
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":10401,
@@ -4382,7 +4382,7 @@
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":10402,
@@ -4543,7 +4543,7 @@
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":10404,
@@ -4784,7 +4784,7 @@
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":10407,
@@ -5026,7 +5026,7 @@
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":10410,
@@ -5100,13 +5100,13 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/10410.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/10410.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":10411,
@@ -5179,13 +5179,13 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/10411.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/10411.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":10412,
@@ -5422,7 +5422,7 @@
   },
   {
     "version":8,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-02-17",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":10502,
@@ -5495,13 +5495,13 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/10502.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/10502.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":8,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-02-17",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":10503,
@@ -5740,7 +5740,7 @@
   },
   {
     "version":8,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-02-17",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":10506,
@@ -5813,13 +5813,13 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/10506.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/10506.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":9,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-04-07",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":10601,
@@ -5892,13 +5892,13 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/10601.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/10601.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":9,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-04-07",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":10602,
@@ -5975,9 +5975,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/10602.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/10602.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":9,
@@ -6218,7 +6218,7 @@
   },
   {
     "version":9,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-04-07",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":10606,
@@ -6291,9 +6291,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/10606.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/10606.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":1,
@@ -6455,7 +6455,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":20003,
@@ -7488,7 +7488,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":20016,
@@ -7561,9 +7561,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/20016.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/20016.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":1,
@@ -8913,7 +8913,7 @@
   },
   {
     "version":2,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-07-16",
     "pack_name":"Beyond the Sanctuary 「聖域の先へ」",
     "cd":20104,
@@ -8992,7 +8992,7 @@
   },
   {
     "version":2,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-07-16",
     "pack_name":"Beyond the Sanctuary 「聖域の先へ」",
     "cd":20105,
@@ -9466,7 +9466,7 @@
   },
   {
     "version":3,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-21",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":20205,
@@ -9548,7 +9548,7 @@
   },
   {
     "version":3,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-21",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":20206,
@@ -9868,7 +9868,7 @@
   },
   {
     "version":3,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-09-15",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":20210,
@@ -10266,7 +10266,7 @@
   },
   {
     "version":6,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-23",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":20302,
@@ -10339,9 +10339,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/20302.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/20302.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":6,
@@ -10661,7 +10661,7 @@
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":20402,
@@ -11057,7 +11057,7 @@
   },
   {
     "version":8,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-02-17",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":20501,
@@ -11139,7 +11139,7 @@
   },
   {
     "version":8,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-02-17",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":20502,
@@ -11297,7 +11297,7 @@
   },
   {
     "version":8,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-02-17",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":20504,
@@ -11615,7 +11615,7 @@
   },
   {
     "version":8,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-02-17",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":20508,
@@ -11773,7 +11773,7 @@
   },
   {
     "version":8,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-02-17",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":20510,
@@ -11852,7 +11852,7 @@
   },
   {
     "version":8,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-02-17",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":20511,
@@ -11925,9 +11925,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/20511.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/20511.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":8,
@@ -12091,7 +12091,7 @@
   },
   {
     "version":9,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-04-07",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":20601,
@@ -12170,7 +12170,7 @@
   },
   {
     "version":9,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-04-07",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":20602,
@@ -12328,7 +12328,7 @@
   },
   {
     "version":9,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-04-07",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":20604,
@@ -12407,7 +12407,7 @@
   },
   {
     "version":9,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-04-07",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":20605,
@@ -12480,9 +12480,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/20605.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/20605.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":9,
@@ -19385,7 +19385,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":40001,
@@ -19701,7 +19701,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":40005,
@@ -19774,9 +19774,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/40005.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/40005.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":1,
@@ -20017,7 +20017,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":40009,
@@ -20090,9 +20090,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/40009.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/40009.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":9,
@@ -20649,7 +20649,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":40017,
@@ -20728,7 +20728,7 @@
   },
   {
     "version":1,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-05-30",
     "pack_name":"Awakening The Oracle「神託者の覚醒」",
     "cd":40018,
@@ -21755,7 +21755,7 @@
   },
   {
     "version":4,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-09-18",
     "pack_name":"Beyond the Sanctuary 「聖域の先へ」",
     "cd":40101,
@@ -22945,7 +22945,7 @@
   },
   {
     "version":3,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-09-15",
     "pack_name":"Creeping Souls「忍び寄る魂達」",
     "cd":40203,
@@ -23972,7 +23972,7 @@
   },
   {
     "version":6,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-23",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":40310,
@@ -24051,7 +24051,7 @@
   },
   {
     "version":6,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2025-10-23",
     "pack_name":"Drawn Sword「引き抜かれた剣」",
     "cd":40311,
@@ -24609,7 +24609,7 @@
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":40405,
@@ -24688,7 +24688,7 @@
   },
   {
     "version":7,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-01-01",
     "pack_name":"Ensemble of Slience 「無音の合唱曲」",
     "cd":40406,
@@ -24925,7 +24925,7 @@
   },
   {
     "version":8,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-02-17",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":40503,
@@ -24998,13 +24998,13 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/40503.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/40503.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":8,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-02-17",
     "pack_name":"Fallen Fate 「堕ちた宿命」",
     "cd":40504,
@@ -25636,7 +25636,7 @@
   },
   {
     "version":9,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-04-07",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":40606,
@@ -25715,7 +25715,7 @@
   },
   {
     "version":9,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-04-07",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":40607,
@@ -25791,9 +25791,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/40607.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/40607.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":9,
@@ -25955,7 +25955,7 @@
   },
   {
     "version":9,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-04-07",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":40610,
@@ -26028,9 +26028,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/40610.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/40610.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":9,
