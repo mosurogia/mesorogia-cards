@@ -116,6 +116,15 @@
       "kind": "balance",
       "note": "130種類以上のカードが修正",
       "is_enabled": true
+    },
+    {
+      "env_id": "2026-12-balance2",
+      "label": "紅の帝王調整後環境",
+      "start_at": "2026-12-14",
+      "end_at": "",
+      "kind": "balance",
+      "note": "旧神 紅の帝王が環境を荒らしていたために調整を受けました",
+      "is_enabled": true
     }
   ]
 }

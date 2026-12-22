@@ -50789,9 +50789,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/90601.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/90601.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":11,

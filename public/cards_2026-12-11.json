@@ -26968,7 +26968,7 @@
     "lethal":{
       "attack":{
         "values":[
-
+          6
         ],
         "repeat":null,
         "defaultOff":false
@@ -27047,7 +27047,7 @@
     "lethal":{
       "attack":{
         "values":[
-
+          6
         ],
         "repeat":null,
         "defaultOff":false
@@ -27126,7 +27126,7 @@
     "lethal":{
       "attack":{
         "values":[
-
+          7
         ],
         "repeat":null,
         "defaultOff":false
@@ -27205,7 +27205,7 @@
     "lethal":{
       "attack":{
         "values":[
-
+          6
         ],
         "repeat":null,
         "defaultOff":false
@@ -27284,7 +27284,7 @@
     "lethal":{
       "attack":{
         "values":[
-
+          7
         ],
         "repeat":null,
         "defaultOff":false
@@ -27364,7 +27364,7 @@
     "lethal":{
       "attack":{
         "values":[
-
+          7
         ],
         "repeat":null,
         "defaultOff":false
@@ -54591,7 +54591,7 @@
   },
   {
     "version":17,
-    "is_latest":true,
+    "is_latest":false,
     "updated_at":"2026-12-11",
     "pack_name":"Glory of the Gods 「神々の栄光」",
     "cd":90601,
@@ -54665,9 +54665,9 @@
       }
     },
     "cv_id":0,
-    "image_path":"img\/90601.webp",
-    "image_variant":"",
-    "has_pre_adjustment_image":false
+    "image_path":"img\/調整前\/90601.webp",
+    "image_variant":"pre_adjustment",
+    "has_pre_adjustment_image":true
   },
   {
     "version":11,
