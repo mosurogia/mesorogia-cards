@@ -634,8 +634,16 @@
       "current": {
         "cost": 12,
         "date": "2026-12-11",
-        "power": 8,
-        "sha256": "397a1979f9c3a7abba9a3dfc4548c36095677e4d471147c4a8e8ab86b75d8de3"
+        "power": 10,
+        "sha256": "44ab044ff49b761eefa2c6bd7f0b005de2e201b1cafc05882006c5fde2622b5b"
+      },
+      "history": {
+        "2026-12-11": {
+          "cost": 12,
+          "date": "2026-10-31",
+          "power": 8,
+          "sha256": "397a1979f9c3a7abba9a3dfc4548c36095677e4d471147c4a8e8ab86b75d8de3"
+        }
       }
     },
     "10601": {
@@ -4730,9 +4738,17 @@
     "50406": {
       "current": {
         "cost": 12,
-        "date": "2026-10-31",
-        "power": 8,
-        "sha256": "5d6ca4d871e4a9b4d3ade8555c021ea08f5f98e035ee5f2ffe8d0aa67b900635"
+        "date": "2026-12-11",
+        "power": 10,
+        "sha256": "25ad9034037ea67be913582d6c21170b486efcc24470922f55a6dab9f1a71a70"
+      },
+      "history": {
+        "2026-12-11": {
+          "cost": 12,
+          "date": "2026-10-31",
+          "power": 8,
+          "sha256": "5d6ca4d871e4a9b4d3ade8555c021ea08f5f98e035ee5f2ffe8d0aa67b900635"
+        }
       }
     },
     "50501": {
@@ -5185,10 +5201,18 @@
     },
     "51005": {
       "current": {
-        "cost": 10,
-        "date": "2026-10-31",
-        "power": 10,
-        "sha256": "61af27083af80d2bdde8f04b74e3f2df3a8c98dddcebea938dbcdf6bafc596c6"
+        "cost": 4,
+        "date": "2026-12-11",
+        "power": 8,
+        "sha256": "fc4a7d48ae3a383618aaa92f2f27229b07bac80ed6283a4924d5bcb592f0822d"
+      },
+      "history": {
+        "2026-12-11": {
+          "cost": 10,
+          "date": "2026-10-31",
+          "power": 10,
+          "sha256": "61af27083af80d2bdde8f04b74e3f2df3a8c98dddcebea938dbcdf6bafc596c6"
+        }
       }
     },
     "51006": {
@@ -5913,10 +5937,18 @@
     },
     "80903": {
       "current": {
-        "cost": 8,
-        "date": "2026-10-31",
+        "cost": 10,
+        "date": "2026-12-11",
         "power": 12,
-        "sha256": "3ecb57df23155d9694cb377a9f7f4c9acde50a14b0bbdd71224cc5d5c7423988"
+        "sha256": "3b8ceee4fc6827eaa340dc72128068485a5d516bbab01395a82a2c6f692b6c4d"
+      },
+      "history": {
+        "2026-12-11": {
+          "cost": 8,
+          "date": "2026-10-31",
+          "power": 12,
+          "sha256": "3ecb57df23155d9694cb377a9f7f4c9acde50a14b0bbdd71224cc5d5c7423988"
+        }
       }
     },
     "80904": {
@@ -5946,9 +5978,17 @@
     "81002": {
       "current": {
         "cost": 0,
-        "date": "2026-10-31",
-        "power": 8,
-        "sha256": "4381df350c4319999462b47a10c25a32bde2bb491c8bc7c41c9fd8c785f87798"
+        "date": "2026-12-11",
+        "power": 6,
+        "sha256": "b61f2aff3c579bc23cdb1a20e697276611172064fd257363d33061cace96a0db"
+      },
+      "history": {
+        "2026-12-11": {
+          "cost": 0,
+          "date": "2026-10-31",
+          "power": 8,
+          "sha256": "4381df350c4319999462b47a10c25a32bde2bb491c8bc7c41c9fd8c785f87798"
+        }
       }
     },
     "81003": {
